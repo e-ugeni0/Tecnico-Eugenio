@@ -23,7 +23,8 @@
       --line: #272a3a;
       --accent: #7c3aed;
       --accent-2: #38bdf8;
-      --header-bg: rgba(11, 11, 16, 0.9);
+      --ok: #22c55e;
+      --header-bg: rgba(11, 11, 16, 0.92);
       --header-line: rgba(255, 255, 255, 0.09);
       --wa: #15803d;
       --wa-hover: #166534;
@@ -38,7 +39,8 @@
       --line: #dbe2ec;
       --accent: #6d28d9;
       --accent-2: #0284c7;
-      --header-bg: rgba(255, 255, 255, 0.92);
+      --ok: #16a34a;
+      --header-bg: rgba(255, 255, 255, 0.94);
       --header-line: rgba(12, 21, 36, 0.09);
     }
 
@@ -57,6 +59,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      overflow-x: hidden;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -64,7 +67,7 @@
       color: inherit;
     }
 
-    /* Header alinhado */
+    /* Header alinhado (desktop + mobile) */
     header {
       position: sticky;
       top: 0;
@@ -186,7 +189,7 @@
       stroke-width: 2;
     }
 
-    /* Hero editorial escuro (referência 1) */
+    /* Hero */
     .hero {
       background:
         radial-gradient(circle at 78% 35%, rgba(124, 58, 237, 0.22), transparent 48%),
@@ -215,7 +218,7 @@
 
     .hero h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-size: clamp(2.4rem, 4.6vw, 3.9rem);
       line-height: 1.02;
       letter-spacing: -0.035em;
       font-weight: 700;
@@ -319,13 +322,13 @@
 
     .section-title {
       text-align: center;
-      max-width: 62ch;
+      max-width: 64ch;
       margin: 0 auto 2.5rem;
     }
 
     .section-title h2 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
@@ -336,7 +339,7 @@
       font-size: 0.98rem;
     }
 
-    /* Grade de Serviços (referência 2) */
+    /* Grade de Serviços */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -456,69 +459,186 @@
       margin-top: 0.25rem;
     }
 
-    /* Bancada interativa final (mouse + clique) */
-    .lab-box {
+    /* Simulador simplificado de montagem no quarto */
+    .mount-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 1.6rem;
+      padding: 1.5rem;
     }
 
-    .lab-controls {
+    .mount-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       margin-bottom: 1.1rem;
     }
 
-    .mode-group {
+    .mount-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
-    .mode-btn {
+    .mount-btn {
       padding: 0.55rem 0.95rem;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--ink);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .mode-btn[aria-pressed="true"] {
+    .mount-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
 
-    .lab-readout {
+    .mount-status {
       font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .lab-readout strong {
-      color: var(--ink);
+    .mount-status strong {
+      color: var(--ok);
     }
 
-    canvas#airflow-canvas {
+    .room-stage {
+      position: relative;
       width: 100%;
-      height: 310px;
-      display: block;
-      border-radius: 14px;
-      background: #070911;
+      height: 360px;
+      border-radius: 16px;
       border: 1px solid var(--line);
-      cursor: crosshair;
+      background:
+        linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+        var(--surface-2);
+      overflow: hidden;
+      user-select: none;
       touch-action: none;
     }
 
-    .lab-hint {
-      margin-top: 0.8rem;
+    .room-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      background: rgba(0, 0, 0, 0.16);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .room-window {
+      position: absolute;
+      top: 96px;
+      left: 8%;
+      width: 120px;
+      height: 112px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: rgba(56, 189, 248, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .slot-marker {
+      position: absolute;
+      border: 1.5px dashed rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.06);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .slot-evap {
+      top: 34px;
+      right: 10%;
+      width: 210px;
+      height: 74px;
+    }
+
+    .slot-cond {
+      bottom: 84px;
+      right: 10%;
+      width: 150px;
+      height: 104px;
+    }
+
+    .pipe-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .unit-piece {
+      position: absolute;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      font-weight: 700;
+      cursor: grab;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 5;
+    }
+
+    .unit-piece:active {
+      cursor: grabbing;
+      border-color: var(--accent-2);
+    }
+
+    .unit-piece.mounted {
+      border-color: var(--ok);
+    }
+
+    .unit-evap {
+      width: 210px;
+      height: 74px;
+    }
+
+    .unit-cond {
+      width: 150px;
+      height: 104px;
+    }
+
+    .unit-piece span {
       font-size: 0.85rem;
+    }
+
+    .unit-piece small {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mount-hint {
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
       color: var(--muted);
       text-align: center;
     }
@@ -580,6 +700,28 @@
       .services-grid,
       .gallery-grid {
         grid-template-columns: 1fr;
+      }
+
+      .room-stage {
+        height: 430px;
+      }
+
+      .slot-evap,
+      .unit-evap {
+        width: 170px;
+        height: 66px;
+      }
+
+      .slot-cond,
+      .unit-cond {
+        width: 126px;
+        height: 92px;
+      }
+
+      .room-window {
+        width: 92px;
+        height: 88px;
+        left: 5%;
       }
     }
 
@@ -776,24 +918,45 @@
 
     <section id="interativo">
       <div class="section-title">
-        <h2>Bancada Interativa de Fluxo</h2>
-        <p>Mova o mouse para direcionar o ar e clique no painel para emitir pulsos de diagnóstico.</p>
+        <h2>Montagem Simplificada no Quarto</h2>
+        <p>Arraste a evaporadora e a condensadora até os pontos tracejados — ou clique em montar para alinhar.</p>
       </div>
 
-      <div class="lab-box">
-        <div class="lab-controls">
-          <div class="mode-group" role="group" aria-label="Modo de simulação">
-            <button class="mode-btn" type="button" data-mode="inverter" aria-pressed="true">Inverter Eco</button>
-            <button class="mode-btn" type="button" data-mode="turbo" aria-pressed="false">Turbo Split</button>
-            <button class="mode-btn" type="button" data-mode="clean" aria-pressed="false">Pós-Limpeza</button>
+      <div class="mount-box">
+        <div class="mount-top">
+          <div class="mount-actions">
+            <button class="mount-btn primary" type="button" id="mount-auto">Montar conjunto</button>
+            <button class="mount-btn" type="button" id="mount-reset">Reiniciar</button>
           </div>
-          <div class="lab-readout" id="lab-readout">
-            Setor: <strong>22°C estável</strong> • Pulsos: <strong id="pulse-count">0</strong>
+          <div class="mount-status" id="mount-status">Peças encaixadas: <strong>0 / 2</strong></div>
+        </div>
+
+        <div class="room-stage" id="room-stage">
+          <svg class="pipe-svg" id="pipe-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+            <line id="pipe-line" x1="780" y1="72" x2="820" y2="280" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 6" opacity="0.35" />
+          </svg>
+
+          <div class="room-window">Janela</div>
+          <div class="slot-marker slot-evap" id="slot-evap">Ponto evaporadora</div>
+          <div class="slot-marker slot-cond" id="slot-cond">Ponto condensadora</div>
+
+          <div class="unit-piece unit-evap" id="piece-evap" data-piece="evap">
+            <span>Evaporadora</span>
+            <small>Parede interna</small>
+          </div>
+
+          <div class="unit-piece unit-cond" id="piece-cond" data-piece="cond">
+            <span>Condensadora</span>
+            <small>Área externa / dreno</small>
+          </div>
+
+          <div class="room-floor">
+            <span>Piso do quarto</span>
+            <span>Queda de dreno conferida</span>
           </div>
         </div>
 
-        <canvas id="airflow-canvas" aria-label="Simulador interativo de fluxo de ar"></canvas>
-        <p class="lab-hint">Passe o mouse sobre a tela para curvar as linhas de ar • Clique para disparar onda de verificação</p>
+        <p class="mount-hint">Arraste com mouse ou dedo • Clique duplo em uma peça para encaixar rápido</p>
       </div>
     </section>
 
@@ -840,163 +1003,154 @@
       lightBtn.addEventListener("click", () => setTheme("light"));
       darkBtn.addEventListener("click", () => setTheme("dark"));
 
-      /* Tilt suave no quadro da foto do hero */
+      /* Tilt suave no hero */
       const tiltCard = document.getElementById("hero-tilt");
       if (tiltCard) {
         tiltCard.addEventListener("mousemove", (e) => {
           const r = tiltCard.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - 0.5;
           const y = (e.clientY - r.top) / r.height - 0.5;
-          tiltCard.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
+          tiltCard.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
         });
         tiltCard.addEventListener("mouseleave", () => {
           tiltCard.style.transform = "rotateX(0deg) rotateY(0deg)";
         });
       }
 
-      /* Bancada interativa de fluxo (mouse + clique) */
-      const canvas = document.getElementById("airflow-canvas");
-      const ctx = canvas.getContext("2d");
-      const readout = document.getElementById("lab-readout");
-      const modeButtons = document.querySelectorAll(".mode-btn");
+      /* Simulador de montagem no quarto */
+      const stage = document.getElementById("room-stage");
+      const evapEl = document.getElementById("piece-evap");
+      const condEl = document.getElementById("piece-cond");
+      const slotEvap = document.getElementById("slot-evap");
+      const slotCond = document.getElementById("slot-cond");
+      const pipeLine = document.getElementById("pipe-line");
+      const statusEl = document.getElementById("mount-status");
+      const autoBtn = document.getElementById("mount-auto");
+      const resetBtn = document.getElementById("mount-reset");
 
-      const modes = {
-        inverter: { label: "22°C estável", speed: 1.4, color: "#38bdf8", count: 44 },
-        turbo:    { label: "18°C pico",    speed: 3.1, color: "#a78bfa", count: 68 },
-        clean:    { label: "100% vazão",   speed: 2.1, color: "#34d399", count: 56 }
+      const state = {
+        evap: { x: 24, y: 215, mounted: false },
+        cond: { x: 255, y: 205, mounted: false }
       };
 
-      let activeMode = "inverter";
-      let pulses = [];
-      let pulseCount = 0;
-      let pointer = { x: 0.5, y: 0.5, active: false };
-      let particles = [];
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      function getTarget(key) {
+        const slot = key === "evap" ? slotEvap : slotCond;
+        return { x: slot.offsetLeft, y: slot.offsetTop };
       }
 
-      function initParticles() {
-        const rect = canvas.getBoundingClientRect();
-        particles = Array.from({ length: 70 }, () => ({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          r: 1.5 + Math.random() * 2.2,
-          offset: Math.random() * Math.PI * 2
-        }));
+      function renderPieces() {
+        evapEl.style.left = state.evap.x + "px";
+        evapEl.style.top = state.evap.y + "px";
+        condEl.style.left = state.cond.x + "px";
+        condEl.style.top = state.cond.y + "px";
+
+        evapEl.classList.toggle("mounted", state.evap.mounted);
+        condEl.classList.toggle("mounted", state.cond.mounted);
+
+        const count = (state.evap.mounted ? 1 : 0) + (state.cond.mounted ? 1 : 0);
+        statusEl.innerHTML = count === 2
+          ? "Peças encaixadas: <strong>2 / 2 • Pronto para teste</strong>"
+          : `Peças encaixadas: <strong>${count} / 2</strong>`;
+
+        const sw = stage.clientWidth || 1000;
+        const sh = stage.clientHeight || 360;
+        pipeLine.setAttribute("viewBox", `0 0 ${sw} ${sh}`);
+        const x1 = state.evap.x + evapEl.offsetWidth * 0.5;
+        const y1 = state.evap.y + evapEl.offsetHeight * 0.5;
+        const x2 = state.cond.x + condEl.offsetWidth * 0.5;
+        const y2 = state.cond.y + condEl.offsetHeight * 0.5;
+        pipeLine.setAttribute("x1", x1);
+        pipeLine.setAttribute("y1", y1);
+        pipeLine.setAttribute("x2", x2);
+        pipeLine.setAttribute("y2", y2);
+        pipeLine.setAttribute("opacity", count === 2 ? "1" : "0.35");
+        pipeLine.setAttribute("stroke", count === 2 ? "#22c55e" : "#38bdf8");
       }
 
-      function updateReadout() {
-        const m = modes[activeMode];
-        readout.innerHTML = `Setor: <strong>${m.label}</strong> • Pulsos: <strong>${pulseCount}</strong>`;
+      function snapIfNear(key) {
+        const target = getTarget(key);
+        const cur = state[key];
+        const dist = Math.hypot(cur.x - target.x, cur.y - target.y);
+        if (dist < 62) {
+          cur.x = target.x;
+          cur.y = target.y;
+          cur.mounted = true;
+        } else {
+          cur.mounted = false;
+        }
       }
 
-      modeButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeMode = btn.dataset.mode;
-          modeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          updateReadout();
+      function bindDrag(el, key) {
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        el.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          el.setPointerCapture(e.pointerId);
+          const rect = stage.getBoundingClientRect();
+          offsetX = e.clientX - rect.left - state[key].x;
+          offsetY = e.clientY - rect.top - state[key].y;
         });
-      });
 
-      canvas.addEventListener("pointermove", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = (e.clientX - rect.left) / rect.width;
-        pointer.y = (e.clientY - rect.top) / rect.height;
-        pointer.active = true;
-      });
-
-      canvas.addEventListener("pointerleave", () => {
-        pointer.active = false;
-      });
-
-      canvas.addEventListener("click", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        pulses.push({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-          radius: 6,
-          alpha: 0.95
+        el.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const rect = stage.getBoundingClientRect();
+          const maxX = rect.width - el.offsetWidth;
+          const maxY = rect.height - el.offsetHeight - 68;
+          state[key].x = Math.max(8, Math.min(maxX - 8, e.clientX - rect.left - offsetX));
+          state[key].y = Math.max(8, Math.min(maxY - 6, e.clientY - rect.top - offsetY));
+          snapIfNear(key);
+          renderPieces();
         });
-        pulseCount += 1;
-        updateReadout();
+
+        el.addEventListener("pointerup", () => {
+          dragging = false;
+          snapIfNear(key);
+          renderPieces();
+        });
+
+        el.addEventListener("dblclick", () => {
+          const target = getTarget(key);
+          state[key].x = target.x;
+          state[key].y = target.y;
+          state[key].mounted = true;
+          renderPieces();
+        });
+      }
+
+      bindDrag(evapEl, "evap");
+      bindDrag(condEl, "cond");
+
+      autoBtn.addEventListener("click", () => {
+        ["evap", "cond"].forEach((key) => {
+          const target = getTarget(key);
+          state[key].x = target.x;
+          state[key].y = target.y;
+          state[key].mounted = true;
+        });
+        renderPieces();
       });
 
-      resizeCanvas();
-      initParticles();
+      resetBtn.addEventListener("click", () => {
+        const sw = stage.clientWidth || 800;
+        state.evap = { x: 18, y: 215, mounted: false };
+        state.cond = { x: Math.min(240, sw * 0.35), y: 205, mounted: false };
+        renderPieces();
+      });
+
       window.addEventListener("resize", () => {
-        resizeCanvas();
-        initParticles();
+        ["evap", "cond"].forEach((key) => {
+          if (state[key].mounted) {
+            const target = getTarget(key);
+            state[key].x = target.x;
+            state[key].y = target.y;
+          }
+        });
+        renderPieces();
       });
 
-      let t = 0;
-      function frame() {
-        const rect = canvas.getBoundingClientRect();
-        const w = rect.width;
-        const h = rect.height;
-        const m = modes[activeMode];
-        t += 0.02 * m.speed;
-
-        ctx.clearRect(0, 0, w, h);
-
-        // Grade sutil
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 48) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-        }
-        for (let y = 0; y < h; y += 48) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-        }
-
-        const targetY = pointer.active ? pointer.y * h : h * 0.5;
-        const steer = pointer.active ? (pointer.x - 0.5) * 2.2 : 0;
-
-        // Partículas de fluxo
-        for (let i = 0; i < m.count; i++) {
-          const p = particles[i % particles.length];
-          const wave = Math.sin(t + p.offset) * 14;
-          const pull = (targetY - p.y) * 0.012;
-          p.x += m.speed * (1.2 + steer * 0.35);
-          p.y += pull + Math.cos(t + p.offset) * 0.45;
-
-          if (p.x > w + 10) {
-            p.x = -10;
-            p.y = Math.random() * h;
-          } else if (p.x < -10) {
-            p.x = w + 10;
-          }
-
-          ctx.fillStyle = m.color;
-          ctx.globalAlpha = 0.72;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y + wave * 0.25, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Ondas de clique
-        ctx.globalAlpha = 1;
-        pulses = pulses.filter((pulse) => {
-          pulse.radius += 3.6;
-          pulse.alpha *= 0.96;
-          ctx.strokeStyle = m.color;
-          ctx.globalAlpha = pulse.alpha;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(pulse.x, pulse.y, pulse.radius, 0, Math.PI * 2);
-          ctx.stroke();
-          return pulse.alpha > 0.04;
-        });
-        ctx.globalAlpha = 1;
-
-        requestAnimationFrame(frame);
-      }
-
-      requestAnimationFrame(frame);
+      renderPieces();
     })();
   </script>
 
