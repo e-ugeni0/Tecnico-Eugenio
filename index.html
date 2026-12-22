@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eugênio Refrigerações | Refrigeração Técnica em Nova Cruz - RN</title>
-  <meta name="description" content="Instalação, limpeza antes e depois e manutenção de ar-condicionado Split e Inverter em Nova Cruz - RN.">
+  <meta name="description" content="Instalação, higienização e manutenção de ar-condicionado Split e Inverter em Nova Cruz - RN.">
   <meta property="og:title" content="Eugênio Refrigerações — Nova Cruz, RN">
   <meta property="og:description" content="Serviços técnicos de refrigeração residencial e comercial em Nova Cruz - RN.">
   <meta property="og:type" content="website">
@@ -23,9 +23,29 @@
       --line: #d4dee8;
       --navy: #091d36;
       --navy-2: #123257;
+      --header-bg: rgba(9, 29, 54, 0.94);
+      --header-line: rgba(255, 255, 255, 0.09);
       --accent: #0b6e8a;
+      --placeholder-bg: linear-gradient(135deg, #e3eaf1 0%, #cfd9e3 100%);
+      --placeholder-border: rgba(74, 92, 115, 0.38);
       --wa: #15803d;
       --wa-hover: #166534;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #07111e;
+      --surface: #0d1d31;
+      --surface-tint: #132842;
+      --ink: #eef4fa;
+      --muted: #9fb2c8;
+      --line: #1e3552;
+      --navy: #06101c;
+      --navy-2: #0d233d;
+      --header-bg: rgba(6, 16, 28, 0.95);
+      --header-line: rgba(147, 197, 253, 0.14);
+      --accent: #38bdf8;
+      --placeholder-bg: linear-gradient(135deg, #10233a 0%, #17304d 100%);
+      --placeholder-border: rgba(147, 197, 253, 0.35);
     }
 
     * {
@@ -44,6 +64,7 @@
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     a {
@@ -55,19 +76,19 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 29, 54, 0.94);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid var(--header-line);
     }
 
     .nav {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0.95rem 1.35rem;
+      padding: 0.85rem 1.35rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     .brand {
@@ -76,6 +97,7 @@
       gap: 0.7rem;
       text-decoration: none;
       color: #fff;
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -87,36 +109,94 @@
       flex-shrink: 0;
     }
 
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
     .brand strong {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       letter-spacing: -0.02em;
       font-weight: 800;
     }
 
     .brand span {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: #93c5fd;
       font-weight: 600;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
     .nav-links {
       display: flex;
-      gap: 1.75rem;
+      align-items: center;
+      gap: 1.5rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: #dbe6f2;
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      color: #e2ecf7;
       text-decoration: none;
-      font-size: 0.89rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: #fff;
+      color: #7dd3fc;
+    }
+
+    /* Seletor Sol / Lua */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      border-radius: 999px;
+      padding: 2px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 30px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: #38bdf8;
+      color: #07111e;
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Hero */
@@ -143,7 +223,7 @@
 
     .hero-inner {
       position: relative;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.86fr);
@@ -265,7 +345,7 @@
 
     /* Estrutura principal */
     main {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 4.25rem 1.35rem;
     }
@@ -288,7 +368,7 @@
     .section-head h2 {
       font-family: "Fraunces", Georgia, serif;
       font-size: clamp(1.65rem, 3vw, 2.2rem);
-      color: var(--navy);
+      color: var(--ink);
       letter-spacing: -0.02em;
       line-height: 1.14;
     }
@@ -296,7 +376,7 @@
     .section-head p {
       color: var(--muted);
       font-size: 0.94rem;
-      max-width: 45ch;
+      max-width: 48ch;
     }
 
     /* Serviços */
@@ -329,7 +409,7 @@
 
     .service-card h3 {
       font-size: 1.2rem;
-      color: var(--navy);
+      color: var(--ink);
       letter-spacing: -0.015em;
     }
 
@@ -387,7 +467,7 @@
     .process-step strong {
       display: block;
       font-size: 1.06rem;
-      color: var(--navy);
+      color: var(--ink);
       margin-bottom: 0.35rem;
     }
 
@@ -396,11 +476,11 @@
       color: var(--muted);
     }
 
-    /* Galeria em espera das fotos */
+    /* Trabalhos Realizados */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.4rem;
+      gap: 1.5rem;
     }
 
     .gallery-card {
@@ -412,8 +492,8 @@
 
     .photo-frame {
       position: relative;
-      height: 235px;
-      background: linear-gradient(135deg, #e3eaf1 0%, #cfd9e3 100%);
+      height: 310px;
+      background: var(--placeholder-bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -440,45 +520,42 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      padding: 1rem;
+      gap: 0.35rem;
+      padding: 1.25rem;
       text-align: center;
       color: var(--muted);
-      border: 1px dashed rgba(74, 92, 115, 0.38);
-      margin: 0.75rem;
+      border: 1px dashed var(--placeholder-border);
+      margin: 0.85rem;
       border-radius: 10px;
     }
 
     .frame-placeholder span {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--navy-2);
-    }
-
-    .frame-placeholder code {
-      font-size: 0.8rem;
-      background: rgba(255, 255, 255, 0.8);
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
+      letter-spacing: 0.04em;
       color: var(--ink);
     }
 
+    .frame-placeholder small {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 24ch;
+    }
+
     .gallery-meta {
-      padding: 1.05rem 1.2rem;
+      padding: 1.15rem 1.25rem;
     }
 
     .gallery-meta figcaption {
       font-weight: 700;
-      color: var(--navy);
-      font-size: 0.99rem;
+      color: var(--ink);
+      font-size: 1.02rem;
     }
 
     .gallery-meta p {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 0.22rem;
+      margin-top: 0.25rem;
     }
 
     /* FAQ técnico */
@@ -497,7 +574,7 @@
 
     .faq-item h3 {
       font-size: 0.99rem;
-      color: var(--navy);
+      color: var(--ink);
       margin-bottom: 0.4rem;
     }
 
@@ -510,6 +587,7 @@
     .closing-note {
       background: var(--navy);
       color: #fff;
+      border: 1px solid var(--header-line);
       border-radius: 16px;
       padding: 2.35rem 2.1rem;
       display: grid;
@@ -546,12 +624,15 @@
       font-size: 0.88rem;
     }
 
-    /* Único botão de contato */
+    /* Único botão de contato (visível em mobile e desktop) */
     .whatsapp-float {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 20px;
+      bottom: 20px;
       z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       background: var(--wa);
       color: #fff;
       text-decoration: none;
@@ -568,7 +649,7 @@
       transform: translateY(-2px);
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 980px) {
       .hero-inner,
       .closing-note,
       .faq-grid {
@@ -588,6 +669,10 @@
         grid-template-columns: 1fr;
       }
 
+      .photo-frame {
+        height: 250px;
+      }
+
       .process-step {
         border-right: 0;
         border-bottom: 1px solid var(--line);
@@ -598,7 +683,7 @@
       }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 740px) {
       .nav-links {
         display: none;
       }
@@ -611,17 +696,33 @@
     <nav class="nav" aria-label="Navegação principal">
       <a class="brand" href="#topo">
         <span class="brand-mark" aria-hidden="true"></span>
-        <div>
+        <span class="brand-text">
           <strong>Eugênio Refrigerações</strong>
           <span>Nova Cruz • RN</span>
-        </div>
+        </span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#processo">Método</a></li>
-        <li><a href="#trabalhos">Registro</a></li>
-        <li><a href="#duvidas">Dúvidas</a></li>
-      </ul>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#trabalhos">Trabalhos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="theme-switch" role="group" aria-label="Alternar tema da página">
+          <button class="theme-btn" id="theme-light" type="button" aria-label="Tema claro" aria-pressed="true" title="Tema claro">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
+          <button class="theme-btn" id="theme-dark" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -639,13 +740,13 @@
         </div>
       </div>
 
-      <aside class="spec-panel" aria-label="Resumo operacional">
-        <div class="spec-panel-title">Resumo operacional</div>
+      <aside class="spec-panel" aria-label="Escopo de atendimento">
+        <div class="spec-panel-title">Escopo de atendimento</div>
         <ul class="spec-list">
           <li><span>Praça</span><strong>Nova Cruz e arredores</strong></li>
           <li><span>Sistemas</span><strong>Split Hi-Wall e Inverter</strong></li>
-          <li><span>Higienização</span><strong>Antes e depois técnico</strong></li>
-          <li><span>Abordagem</span><strong>Sem improviso de obra</strong></li>
+          <li><span>Higienização</span><strong>Remoção de poeira e mofo</strong></li>
+          <li><span>WhatsApp</span><strong>Disponível em todas as telas</strong></li>
         </ul>
       </aside>
     </div>
@@ -730,8 +831,8 @@
 
     <section id="trabalhos">
       <div class="section-head">
-        <h2>Registro fotográfico</h2>
-        <p>Espaços já configurados para <code>img/instalacao.jpg</code>, <code>img/limpeza.jpg</code> e <code>img/manutencao.jpg</code>.</p>
+        <h2>Trabalhos Realizados</h2>
+        <p>Registros de montagem, higienização e revisão técnica em residências e comércios.</p>
       </div>
 
       <div class="gallery-grid">
@@ -745,8 +846,8 @@
               data-empty="true"
             >
             <div class="frame-placeholder">
-              <span>Aguardando foto</span>
-              <code>img/instalacao.jpg</code>
+              <span>Registro de instalação</span>
+              <small>Foto em atualização para exibição neste espaço.</small>
             </div>
           </div>
           <div class="gallery-meta">
@@ -765,8 +866,8 @@
               data-empty="true"
             >
             <div class="frame-placeholder">
-              <span>Aguardando foto</span>
-              <code>img/limpeza.jpg</code>
+              <span>Antes e depois da limpeza</span>
+              <small>Comparativo em atualização para exibição neste espaço.</small>
             </div>
           </div>
           <div class="gallery-meta">
@@ -785,8 +886,8 @@
               data-empty="true"
             >
             <div class="frame-placeholder">
-              <span>Aguardando foto</span>
-              <code>img/manutencao.jpg</code>
+              <span>Registro de manutenção</span>
+              <small>Foto em atualização para exibição neste espaço.</small>
             </div>
           </div>
           <div class="gallery-meta">
@@ -823,7 +924,7 @@
       </div>
     </section>
 
-    <section class="closing-note">
+    <section class="closing-note" id="contato">
       <div>
         <h2>Atendimento direto em Nova Cruz.</h2>
         <p>
@@ -849,6 +950,33 @@
   >
     Contatar o profissional
   </a>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const lightBtn = document.getElementById("theme-light");
+      const darkBtn = document.getElementById("theme-dark");
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        root.setAttribute("data-theme", isDark ? "dark" : "light");
+        lightBtn.setAttribute("aria-pressed", String(!isDark));
+        darkBtn.setAttribute("aria-pressed", String(isDark));
+        try {
+          localStorage.setItem("eugenio_theme", isDark ? "dark" : "light");
+        } catch (e) {}
+      }
+
+      let saved = "light";
+      try {
+        saved = localStorage.getItem("eugenio_theme") || "light";
+      } catch (e) {}
+      applyTheme(saved);
+
+      lightBtn.addEventListener("click", () => applyTheme("light"));
+      darkBtn.addEventListener("click", () => applyTheme("dark"));
+    })();
+  </script>
 
 </body>
 </html>
