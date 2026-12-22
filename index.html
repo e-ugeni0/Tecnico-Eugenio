@@ -459,188 +459,214 @@
       margin-top: 0.25rem;
     }
 
-    /* Simulador simplificado de montagem no quarto */
-    .mount-box {
+    /* Comparador estilo RT OFF / RT ON (arrastável) */
+    .compare-wrap {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 1.5rem;
+      padding: 1.35rem;
     }
 
-    .mount-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .mount-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .mount-btn {
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mount-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .mount-status {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .mount-status strong {
-      color: var(--ok);
-    }
-
-    .room-stage {
+    .compare-stage {
       position: relative;
       width: 100%;
-      height: 360px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
-        var(--surface-2);
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      max-height: 540px;
+      border-radius: 15px;
       overflow: hidden;
+      border: 1px solid var(--line);
       user-select: none;
       touch-action: none;
+      --split: 50%;
     }
 
-    .room-floor {
+    .room-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* Camada DEPOIS (fundo completo: quarto gelando + Split funcionando) */
+    .room-after {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.24), transparent 55%),
+        linear-gradient(180deg, #0c2238 0%, #101929 66%, #182132 66%, #111622 100%);
+    }
+
+    /* Camada ANTES (recortada pela barra: quarto quente + filtro saturado) */
+    .room-before {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(180deg, #2b1d17 0%, #221916 66%, #2c221d 66%, #1c1614 100%);
+    }
+
+    .room-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wall-bed {
+      position: absolute;
+      left: 11%;
+      bottom: 18%;
+      width: 34%;
+      height: 22%;
+      border-radius: 10px 10px 4px 4px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .wall-window {
+      position: absolute;
+      right: 11%;
+      top: 28%;
+      width: 20%;
+      height: 33%;
+      border-radius: 10px;
+      border: 2px solid rgba(186, 230, 253, 0.28);
+      background: rgba(125, 211, 252, 0.09);
+    }
+
+    .split-unit {
+      position: absolute;
+      left: 50%;
+      top: 13%;
+      transform: translateX(-50%);
+      width: min(310px, 52%);
+      height: 62px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      color: #0f172a;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .split-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+    }
+
+    .room-after .split-led {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .room-before .split-led {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .air-waves {
+      position: absolute;
+      left: 50%;
+      top: calc(13% + 60px);
+      transform: translateX(-50%);
+      width: min(360px, 60%);
+      height: 155px;
+      pointer-events: none;
+    }
+
+    .air-wave {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
-      height: 68px;
-      background: rgba(0, 0, 0, 0.16);
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.25rem;
-      font-size: 0.8rem;
-      color: var(--muted);
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.85), transparent);
+      animation: blowDown 2.1s linear infinite;
+      opacity: 0;
     }
 
-    .room-window {
+    .room-before .air-wave {
+      background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.35), transparent);
+      animation-duration: 4.5s;
+    }
+
+    .air-wave:nth-child(2) { top: 28px; animation-delay: 0.45s; }
+    .air-wave:nth-child(3) { top: 56px; animation-delay: 0.9s; }
+    .air-wave:nth-child(4) { top: 84px; animation-delay: 1.35s; }
+    .air-wave:nth-child(5) { top: 112px; animation-delay: 1.8s; }
+
+    @keyframes blowDown {
+      0% { transform: translateY(-6px) scaleX(0.75); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(34px) scaleX(1.08); opacity: 0; }
+    }
+
+    .compare-tag {
       position: absolute;
-      top: 96px;
-      left: 8%;
-      width: 120px;
-      height: 112px;
-      border-radius: 10px;
-      border: 2px solid var(--line);
-      background: rgba(56, 189, 248, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      top: 14px;
+      z-index: 4;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
       font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .slot-marker {
-      position: absolute;
-      border: 1.5px dashed rgba(56, 189, 248, 0.55);
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.06);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
       pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--accent-2);
     }
 
-    .slot-evap {
-      top: 34px;
-      right: 10%;
-      width: 210px;
-      height: 74px;
+    .tag-before {
+      left: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.4);
     }
 
-    .slot-cond {
-      bottom: 84px;
-      right: 10%;
-      width: 150px;
-      height: 104px;
+    .tag-after {
+      right: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    .pipe-svg {
+    .divider-line {
       position: absolute;
-      inset: 0;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 3px;
+      background: #fff;
+      transform: translateX(-50%);
+      z-index: 6;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+
+    .divider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #fff;
+      color: #0b0b10;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      cursor: ew-resize;
+      pointer-events: auto;
+    }
+
+    .compare-range {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .unit-piece {
-      position: absolute;
-      border-radius: 12px;
-      border: 2px solid var(--ink);
-      background: var(--surface);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.15rem;
-      font-weight: 700;
-      cursor: grab;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-      z-index: 5;
-    }
-
-    .unit-piece:active {
-      cursor: grabbing;
-      border-color: var(--accent-2);
-    }
-
-    .unit-piece.mounted {
-      border-color: var(--ok);
-    }
-
-    .unit-evap {
-      width: 210px;
-      height: 74px;
-    }
-
-    .unit-cond {
-      width: 150px;
-      height: 104px;
-    }
-
-    .unit-piece span {
-      font-size: 0.85rem;
-    }
-
-    .unit-piece small {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .mount-hint {
-      margin-top: 0.8rem;
-      font-size: 0.86rem;
-      color: var(--muted);
-      text-align: center;
+      margin-top: 0.9rem;
+      accent-color: var(--accent);
+      cursor: ew-resize;
     }
 
     /* Encerramento */
@@ -702,26 +728,8 @@
         grid-template-columns: 1fr;
       }
 
-      .room-stage {
-        height: 430px;
-      }
-
-      .slot-evap,
-      .unit-evap {
-        width: 170px;
-        height: 66px;
-      }
-
-      .slot-cond,
-      .unit-cond {
-        width: 126px;
-        height: 92px;
-      }
-
-      .room-window {
-        width: 92px;
-        height: 88px;
-        left: 5%;
+      .compare-stage {
+        aspect-ratio: 4 / 3;
       }
     }
 
@@ -918,45 +926,64 @@
 
     <section id="interativo">
       <div class="section-title">
-        <h2>Montagem Simplificada no Quarto</h2>
-        <p>Arraste a evaporadora e a condensadora até os pontos tracejados — ou clique em montar para alinhar.</p>
+        <h2>Quarto em Operação — Antes vs. Depois</h2>
+        <p>Arraste a divisória no estilo RT OFF / RT ON para comparar o quarto antes da revisão com o Split gelando.</p>
       </div>
 
-      <div class="mount-box">
-        <div class="mount-top">
-          <div class="mount-actions">
-            <button class="mount-btn primary" type="button" id="mount-auto">Montar conjunto</button>
-            <button class="mount-btn" type="button" id="mount-reset">Reiniciar</button>
+      <div class="compare-wrap">
+        <div class="compare-stage" id="compare-stage" style="--split: 50%;">
+          <!-- DEPOIS (quarto climatizado e gelando) -->
+          <div class="room-layer room-after">
+            <span class="compare-tag tag-after">Depois • 21°C gelando</span>
+            <div class="room-scene">
+              <div class="split-unit">
+                <span>SPLIT INVERTER</span>
+                <span class="split-led"></span>
+              </div>
+              <div class="air-waves">
+                <div class="air-wave"></div>
+                <div class="air-wave"></div>
+                <div class="air-wave"></div>
+                <div class="air-wave"></div>
+                <div class="air-wave"></div>
+              </div>
+              <div class="wall-bed"></div>
+              <div class="wall-window"></div>
+            </div>
           </div>
-          <div class="mount-status" id="mount-status">Peças encaixadas: <strong>0 / 2</strong></div>
+
+          <!-- ANTES (quarto abafado / sem higienização) -->
+          <div class="room-layer room-before">
+            <span class="compare-tag tag-before">Antes • Sem revisão</span>
+            <div class="room-scene">
+              <div class="split-unit">
+                <span>SPLIT SUJO</span>
+                <span class="split-led"></span>
+              </div>
+              <div class="air-waves">
+                <div class="air-wave"></div>
+                <div class="air-wave"></div>
+                <div class="air-wave"></div>
+              </div>
+              <div class="wall-bed"></div>
+              <div class="wall-window"></div>
+            </div>
+          </div>
+
+          <div class="divider-line">
+            <div class="divider-handle" id="compare-handle" aria-hidden="true">↔</div>
+          </div>
         </div>
 
-        <div class="room-stage" id="room-stage">
-          <svg class="pipe-svg" id="pipe-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
-            <line id="pipe-line" x1="780" y1="72" x2="820" y2="280" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 6" opacity="0.35" />
-          </svg>
-
-          <div class="room-window">Janela</div>
-          <div class="slot-marker slot-evap" id="slot-evap">Ponto evaporadora</div>
-          <div class="slot-marker slot-cond" id="slot-cond">Ponto condensadora</div>
-
-          <div class="unit-piece unit-evap" id="piece-evap" data-piece="evap">
-            <span>Evaporadora</span>
-            <small>Parede interna</small>
-          </div>
-
-          <div class="unit-piece unit-cond" id="piece-cond" data-piece="cond">
-            <span>Condensadora</span>
-            <small>Área externa / dreno</small>
-          </div>
-
-          <div class="room-floor">
-            <span>Piso do quarto</span>
-            <span>Queda de dreno conferida</span>
-          </div>
-        </div>
-
-        <p class="mount-hint">Arraste com mouse ou dedo • Clique duplo em uma peça para encaixar rápido</p>
+        <input
+          class="compare-range"
+          id="compare-range"
+          type="range"
+          min="5"
+          max="95"
+          value="50"
+          aria-label="Arrastar comparação entre antes e depois"
+        >
       </div>
     </section>
 
@@ -1017,140 +1044,41 @@
         });
       }
 
-      /* Simulador de montagem no quarto */
-      const stage = document.getElementById("room-stage");
-      const evapEl = document.getElementById("piece-evap");
-      const condEl = document.getElementById("piece-cond");
-      const slotEvap = document.getElementById("slot-evap");
-      const slotCond = document.getElementById("slot-cond");
-      const pipeLine = document.getElementById("pipe-line");
-      const statusEl = document.getElementById("mount-status");
-      const autoBtn = document.getElementById("mount-auto");
-      const resetBtn = document.getElementById("mount-reset");
+      /* Comparador arrastável estilo RT OFF / RT ON */
+      const stage = document.getElementById("compare-stage");
+      const range = document.getElementById("compare-range");
+      let dragging = false;
 
-      const state = {
-        evap: { x: 24, y: 215, mounted: false },
-        cond: { x: 255, y: 205, mounted: false }
-      };
-
-      function getTarget(key) {
-        const slot = key === "evap" ? slotEvap : slotCond;
-        return { x: slot.offsetLeft, y: slot.offsetTop };
+      function setSplit(pct) {
+        const clamped = Math.max(5, Math.min(95, pct));
+        stage.style.setProperty("--split", clamped.toFixed(1) + "%");
+        range.value = String(Math.round(clamped));
       }
 
-      function renderPieces() {
-        evapEl.style.left = state.evap.x + "px";
-        evapEl.style.top = state.evap.y + "px";
-        condEl.style.left = state.cond.x + "px";
-        condEl.style.top = state.cond.y + "px";
-
-        evapEl.classList.toggle("mounted", state.evap.mounted);
-        condEl.classList.toggle("mounted", state.cond.mounted);
-
-        const count = (state.evap.mounted ? 1 : 0) + (state.cond.mounted ? 1 : 0);
-        statusEl.innerHTML = count === 2
-          ? "Peças encaixadas: <strong>2 / 2 • Pronto para teste</strong>"
-          : `Peças encaixadas: <strong>${count} / 2</strong>`;
-
-        const sw = stage.clientWidth || 1000;
-        const sh = stage.clientHeight || 360;
-        pipeLine.setAttribute("viewBox", `0 0 ${sw} ${sh}`);
-        const x1 = state.evap.x + evapEl.offsetWidth * 0.5;
-        const y1 = state.evap.y + evapEl.offsetHeight * 0.5;
-        const x2 = state.cond.x + condEl.offsetWidth * 0.5;
-        const y2 = state.cond.y + condEl.offsetHeight * 0.5;
-        pipeLine.setAttribute("x1", x1);
-        pipeLine.setAttribute("y1", y1);
-        pipeLine.setAttribute("x2", x2);
-        pipeLine.setAttribute("y2", y2);
-        pipeLine.setAttribute("opacity", count === 2 ? "1" : "0.35");
-        pipeLine.setAttribute("stroke", count === 2 ? "#22c55e" : "#38bdf8");
+      function updateFromPointer(clientX) {
+        const rect = stage.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSplit(pct);
       }
 
-      function snapIfNear(key) {
-        const target = getTarget(key);
-        const cur = state[key];
-        const dist = Math.hypot(cur.x - target.x, cur.y - target.y);
-        if (dist < 62) {
-          cur.x = target.x;
-          cur.y = target.y;
-          cur.mounted = true;
-        } else {
-          cur.mounted = false;
-        }
-      }
-
-      function bindDrag(el, key) {
-        let dragging = false;
-        let offsetX = 0;
-        let offsetY = 0;
-
-        el.addEventListener("pointerdown", (e) => {
-          dragging = true;
-          el.setPointerCapture(e.pointerId);
-          const rect = stage.getBoundingClientRect();
-          offsetX = e.clientX - rect.left - state[key].x;
-          offsetY = e.clientY - rect.top - state[key].y;
-        });
-
-        el.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const rect = stage.getBoundingClientRect();
-          const maxX = rect.width - el.offsetWidth;
-          const maxY = rect.height - el.offsetHeight - 68;
-          state[key].x = Math.max(8, Math.min(maxX - 8, e.clientX - rect.left - offsetX));
-          state[key].y = Math.max(8, Math.min(maxY - 6, e.clientY - rect.top - offsetY));
-          snapIfNear(key);
-          renderPieces();
-        });
-
-        el.addEventListener("pointerup", () => {
-          dragging = false;
-          snapIfNear(key);
-          renderPieces();
-        });
-
-        el.addEventListener("dblclick", () => {
-          const target = getTarget(key);
-          state[key].x = target.x;
-          state[key].y = target.y;
-          state[key].mounted = true;
-          renderPieces();
-        });
-      }
-
-      bindDrag(evapEl, "evap");
-      bindDrag(condEl, "cond");
-
-      autoBtn.addEventListener("click", () => {
-        ["evap", "cond"].forEach((key) => {
-          const target = getTarget(key);
-          state[key].x = target.x;
-          state[key].y = target.y;
-          state[key].mounted = true;
-        });
-        renderPieces();
+      stage.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        updateFromPointer(e.clientX);
       });
 
-      resetBtn.addEventListener("click", () => {
-        const sw = stage.clientWidth || 800;
-        state.evap = { x: 18, y: 215, mounted: false };
-        state.cond = { x: Math.min(240, sw * 0.35), y: 205, mounted: false };
-        renderPieces();
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        updateFromPointer(e.clientX);
       });
 
-      window.addEventListener("resize", () => {
-        ["evap", "cond"].forEach((key) => {
-          if (state[key].mounted) {
-            const target = getTarget(key);
-            state[key].x = target.x;
-            state[key].y = target.y;
-          }
-        });
-        renderPieces();
+      stage.addEventListener("pointerup", () => {
+        dragging = false;
       });
 
-      renderPieces();
+      range.addEventListener("input", () => {
+        setSplit(Number(range.value));
+      });
     })();
   </script>
 
