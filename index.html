@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eugênio Refrigerações | Refrigeração Técnica em Nova Cruz - RN</title>
-  <meta name="description" content="Instalação, limpeza antes e depois e manutenção preventiva de ar-condicionado Split e Inverter em Nova Cruz - RN.">
+  <meta name="description" content="Instalação, limpeza antes e depois e manutenção de ar-condicionado Split e Inverter em Nova Cruz - RN.">
   <meta property="og:title" content="Eugênio Refrigerações — Nova Cruz, RN">
   <meta property="og:description" content="Serviços técnicos de refrigeração residencial e comercial em Nova Cruz - RN.">
   <meta property="og:type" content="website">
@@ -15,16 +15,15 @@
 
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f2f5f8;
       --surface: #ffffff;
-      --surface-alt: #eef2f6;
-      --ink: #0b192c;
-      --muted: #4b5d73;
-      --line: #d9e2ec;
-      --navy: #0c2340;
-      --navy-2: #14365d;
-      --accent: #0e7490;
-      --accent-soft: #e0f2fe;
+      --surface-tint: #e8eef4;
+      --ink: #0a1728;
+      --muted: #4a5c73;
+      --line: #d4dee8;
+      --navy: #091d36;
+      --navy-2: #123257;
+      --accent: #0b6e8a;
       --wa: #15803d;
       --wa-hover: #166534;
     }
@@ -56,15 +55,15 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(12, 35, 64, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 29, 54, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .nav {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0.95rem 1.25rem;
+      padding: 0.95rem 1.35rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -73,36 +72,45 @@
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 0.65rem;
+      align-items: center;
+      gap: 0.7rem;
       text-decoration: none;
       color: #fff;
     }
 
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #38bdf8;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
     .brand strong {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       letter-spacing: -0.02em;
       font-weight: 800;
     }
 
     .brand span {
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #7dd3fc;
+      color: #93c5fd;
       font-weight: 600;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.6rem;
+      gap: 1.75rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: #dce6f2;
+      color: #dbe6f2;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 500;
       transition: color 0.15s ease;
     }
@@ -115,10 +123,10 @@
     .hero {
       position: relative;
       background:
-        radial-gradient(circle at 85% 20%, rgba(14, 116, 144, 0.35), transparent 50%),
-        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+        radial-gradient(circle at 82% 18%, rgba(14, 116, 144, 0.34), transparent 52%),
+        linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
-      padding: 4.5rem 1.25rem 4rem;
+      padding: 4.75rem 1.35rem 4.25rem;
       overflow: hidden;
     }
 
@@ -127,68 +135,71 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 44px 44px;
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
       pointer-events: none;
     }
 
     .hero-inner {
       position: relative;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-      gap: 2.25rem;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.86fr);
+      gap: 2.5rem;
       align-items: end;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
+      gap: 0.55rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: #7dd3fc;
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
     }
 
     .eyebrow::before {
       content: "";
-      width: 18px;
-      height: 2px;
+      width: 20px;
+      height: 1.5px;
       background: #38bdf8;
     }
 
     .hero h1 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
       font-weight: 700;
       max-width: 17ch;
     }
 
     .hero-copy {
-      margin-top: 1.15rem;
+      margin-top: 1.2rem;
       color: #cbd5e1;
       font-size: 1.02rem;
-      max-width: 52ch;
+      max-width: 53ch;
     }
 
     .hero-action {
-      margin-top: 1.65rem;
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
     }
 
     .btn-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.75rem 1.15rem;
+      padding: 0.78rem 1.2rem;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #fff;
       text-decoration: none;
       font-size: 0.9rem;
@@ -197,38 +208,43 @@
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.45);
     }
 
+    .hero-note {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
     .spec-panel {
-      background: rgba(8, 20, 36, 0.58);
+      background: rgba(6, 17, 32, 0.62);
       border: 1px solid rgba(186, 230, 253, 0.18);
       border-radius: 14px;
-      padding: 1.4rem;
+      padding: 1.5rem;
     }
 
     .spec-panel-title {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
       color: #7dd3fc;
       font-weight: 700;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
     }
 
     .spec-list {
       list-style: none;
       display: grid;
-      gap: 0.75rem;
+      gap: 0.78rem;
     }
 
     .spec-list li {
       display: flex;
       justify-content: space-between;
       gap: 1rem;
-      font-size: 0.9rem;
-      padding-bottom: 0.65rem;
+      font-size: 0.89rem;
+      padding-bottom: 0.68rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
@@ -249,13 +265,13 @@
 
     /* Estrutura principal */
     main {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 4rem 1.25rem;
+      padding: 4.25rem 1.35rem;
     }
 
     section {
-      margin-bottom: 4.5rem;
+      margin-bottom: 4.75rem;
     }
 
     .section-head {
@@ -264,53 +280,57 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 1rem;
-      padding-bottom: 1rem;
+      padding-bottom: 1.05rem;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 2rem;
+      margin-bottom: 2.1rem;
     }
 
     .section-head h2 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
       color: var(--navy);
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.14;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 44ch;
+      font-size: 0.94rem;
+      max-width: 45ch;
     }
 
     /* Serviços */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.35rem;
+      gap: 1.4rem;
     }
 
     .service-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1.65rem;
+      padding: 1.7rem;
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
     }
 
-    .service-num {
-      font-size: 0.78rem;
-      font-weight: 800;
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--accent);
       letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .service-card h3 {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .service-card p {
@@ -321,10 +341,10 @@
     .service-bullets {
       list-style: none;
       margin-top: auto;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--surface-alt);
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--surface-tint);
       display: grid;
-      gap: 0.4rem;
+      gap: 0.45rem;
       font-size: 0.86rem;
       color: var(--ink);
     }
@@ -346,7 +366,7 @@
     }
 
     .process-step {
-      padding: 1.6rem;
+      padding: 1.65rem;
       border-right: 1px solid var(--line);
     }
 
@@ -356,17 +376,17 @@
 
     .process-step small {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--accent);
       margin-bottom: 0.45rem;
     }
 
     .process-step strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--navy);
       margin-bottom: 0.35rem;
     }
@@ -380,7 +400,7 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.35rem;
+      gap: 1.4rem;
     }
 
     .gallery-card {
@@ -392,9 +412,8 @@
 
     .photo-frame {
       position: relative;
-      height: 230px;
-      background:
-        linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      height: 235px;
+      background: linear-gradient(135deg, #e3eaf1 0%, #cfd9e3 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -421,63 +440,88 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0.38rem;
       padding: 1rem;
       text-align: center;
       color: var(--muted);
-      border: 1px dashed rgba(75, 93, 115, 0.35);
+      border: 1px dashed rgba(74, 92, 115, 0.38);
       margin: 0.75rem;
       border-radius: 10px;
     }
 
     .frame-placeholder span {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--navy-2);
     }
 
     .frame-placeholder code {
       font-size: 0.8rem;
-      background: rgba(255, 255, 255, 0.75);
-      padding: 0.2rem 0.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.22rem 0.55rem;
       border-radius: 6px;
       color: var(--ink);
     }
 
     .gallery-meta {
-      padding: 1rem 1.15rem;
+      padding: 1.05rem 1.2rem;
     }
 
     .gallery-meta figcaption {
       font-weight: 700;
       color: var(--navy);
-      font-size: 0.98rem;
+      font-size: 0.99rem;
     }
 
     .gallery-meta p {
       font-size: 0.86rem;
       color: var(--muted);
-      margin-top: 0.2rem;
+      margin-top: 0.22rem;
     }
 
-    /* Bloco de encerramento sem CTA duplicado */
+    /* FAQ técnico */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem 1.45rem;
+    }
+
+    .faq-item h3 {
+      font-size: 0.99rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .faq-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Bloco de encerramento */
     .closing-note {
       background: var(--navy);
       color: #fff;
       border-radius: 16px;
-      padding: 2.25rem 2rem;
+      padding: 2.35rem 2.1rem;
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+      gap: 1.6rem;
       align-items: center;
     }
 
     .closing-note h2 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.5rem, 2.8vw, 2rem);
-      line-height: 1.15;
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      line-height: 1.14;
       margin-bottom: 0.5rem;
     }
 
@@ -498,7 +542,7 @@
       background: var(--surface);
       color: var(--muted);
       text-align: center;
-      padding: 1.5rem 1.25rem 5.25rem;
+      padding: 1.55rem 1.25rem 5.4rem;
       font-size: 0.88rem;
     }
 
@@ -513,7 +557,7 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.92rem;
-      padding: 0.9rem 1.3rem;
+      padding: 0.92rem 1.35rem;
       border-radius: 999px;
       box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
       transition: transform 0.18s ease, background 0.18s ease;
@@ -524,9 +568,10 @@
       transform: translateY(-2px);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .hero-inner,
-      .closing-note {
+      .closing-note,
+      .faq-grid {
         grid-template-columns: 1fr;
       }
 
@@ -565,13 +610,17 @@
   <header>
     <nav class="nav" aria-label="Navegação principal">
       <a class="brand" href="#topo">
-        <strong>Eugênio Refrigerações</strong>
-        <span>Nova Cruz • RN</span>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Eugênio Refrigerações</strong>
+          <span>Nova Cruz • RN</span>
+        </div>
       </a>
       <ul class="nav-links">
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#processo">Método</a></li>
         <li><a href="#trabalhos">Registro</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
       </ul>
     </nav>
   </header>
@@ -585,17 +634,18 @@
           Atendimento direto com foco em Split e Inverter para casas, salas comerciais e consultórios — do dimensionamento ao teste final de rendimento.
         </p>
         <div class="hero-action">
-          <a class="btn-ghost" href="#servicos">Explorar serviços</a>
+          <a class="btn-ghost" href="#servicos">Ver escopo técnico</a>
+          <span class="hero-note">Contato único no canto inferior direito</span>
         </div>
       </div>
 
       <aside class="spec-panel" aria-label="Resumo operacional">
-        <div class="spec-panel-title">Escopo de atendimento</div>
+        <div class="spec-panel-title">Resumo operacional</div>
         <ul class="spec-list">
           <li><span>Praça</span><strong>Nova Cruz e arredores</strong></li>
           <li><span>Sistemas</span><strong>Split Hi-Wall e Inverter</strong></li>
           <li><span>Higienização</span><strong>Antes e depois técnico</strong></li>
-          <li><span>Canal direto</span><strong>Botão fixo no canto</strong></li>
+          <li><span>Abordagem</span><strong>Sem improviso de obra</strong></li>
         </ul>
       </aside>
     </div>
@@ -610,9 +660,12 @@
 
       <div class="services-grid">
         <article class="service-card">
-          <span class="service-num">01</span>
+          <div class="service-top">
+            <span>01</span>
+            <span>Montagem</span>
+          </div>
           <h3>Instalação de Split e Inverter</h3>
-          <p>Montagem alinhada ao ambiente, respeitando altura de troca térmica e integridade do conjunto.</p>
+          <p>Posicionamento alinhado ao ambiente, respeitando troca térmica e integridade do conjunto.</p>
           <ul class="service-bullets">
             <li>Fixação nivelada de evaporadora e condensadora</li>
             <li>Conexões conferidas contra vazamento</li>
@@ -621,7 +674,10 @@
         </article>
 
         <article class="service-card">
-          <span class="service-num">02</span>
+          <div class="service-top">
+            <span>02</span>
+            <span>Higienização</span>
+          </div>
           <h3>Limpeza (Antes e Depois)</h3>
           <p>Remoção de acúmulo em serpentina, turbina e calha para restaurar vazão e reduzir odores.</p>
           <ul class="service-bullets">
@@ -632,7 +688,10 @@
         </article>
 
         <article class="service-card">
-          <span class="service-num">03</span>
+          <div class="service-top">
+            <span>03</span>
+            <span>Confiabilidade</span>
+          </div>
           <h3>Manutenção Preventiva e Corretiva</h3>
           <p>Leitura de falhas, ruídos anormais e quedas de rendimento antes que virem parada total.</p>
           <ul class="service-bullets">
@@ -647,19 +706,19 @@
     <section id="processo">
       <div class="section-head">
         <h2>Como o serviço acontece</h2>
-        <p>Sem improviso na visita: alinhamento rápido antes de deslocar ferramenta.</p>
+        <p>Alinhamento objetivo antes de deslocar ferramenta para o local.</p>
       </div>
 
       <div class="process-strip">
         <div class="process-step">
           <small>Etapa 1</small>
           <strong>Triagem do aparelho</strong>
-          <p>Você informa marca, capacidade aproximada e o sintoma ou necessidade do local.</p>
+          <p>Você informa marca, capacidade aproximada e o sintoma ou necessidade do ambiente.</p>
         </div>
         <div class="process-step">
           <small>Etapa 2</small>
           <strong>Execução protegida</strong>
-          <p>Intervenção técnica com cuidado sobre paredes, piso e pontos de energia.</p>
+          <p>Intervenção técnica com cuidado sobre paredes, piso, móveis e pontos de energia.</p>
         </div>
         <div class="process-step">
           <small>Etapa 3</small>
@@ -738,11 +797,37 @@
       </div>
     </section>
 
+    <section id="duvidas">
+      <div class="section-head">
+        <h2>Perguntas frequentes</h2>
+        <p>Respostas diretas para alinhar o atendimento antes da visita.</p>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>Com que frequência vale fazer limpeza?</h3>
+          <p>Em uso residencial comum, costuma variar entre 6 e 12 meses; em locais com mais poeira ou fluxo intenso, o intervalo tende a ser menor.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Preciso preparar algo antes da chegada?</h3>
+          <p>Apenas liberar o acesso ao aparelho e à tomada ou disjuntor. A proteção local é feita no início do serviço.</p>
+        </article>
+        <article class="faq-item">
+          <h3>O que ajuda a adiantar o retorno no WhatsApp?</h3>
+          <p>Informar o bairro em Nova Cruz, o tipo de serviço (instalação, limpeza ou reparo) e, se souber, a capacidade em BTUs.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Atendem apenas aparelhos Inverter?</h3>
+          <p>Não — o atendimento cobre tanto modelos Inverter quanto Split convencionais.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="closing-note">
       <div>
         <h2>Atendimento direto em Nova Cruz.</h2>
         <p>
-          Para combinar visita ou tirar dúvida técnica sobre o seu equipamento, use o botão fixo no canto da tela.
+          Para combinar visita ou tirar dúvida técnica sobre o seu equipamento, utilize o botão fixo no canto da tela.
         </p>
       </div>
       <div class="closing-aside">
@@ -755,7 +840,13 @@
     <p>Eugênio Refrigerações • Nova Cruz, RN</p>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/558494291732" target="_blank" rel="noopener" aria-label="Contatar o profissional">
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio!%20Vi%20o%20site%20da%20Eug%C3%AAnio%20Refrigera%C3%A7%C3%B5es%20e%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o."
+    target="_blank"
+    rel="noopener"
+    aria-label="Contatar o profissional"
+  >
     Contatar o profissional
   </a>
 
