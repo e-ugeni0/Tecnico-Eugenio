@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eugênio Refrigerações | Ar-Condicionado em Nova Cruz - RN</title>
+  <meta name="description" content="Instalação, limpeza, higienização e manutenção de ar-condicionado Split e Inverter em Nova Cruz - RN. Atendimento rápido pelo WhatsApp.">
+  <meta property="og:title" content="Eugênio Refrigerações — Nova Cruz, RN">
+  <meta property="og:description" content="Serviços técnicos de refrigeração residencial e comercial em Nova Cruz - RN.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul-escuro: #081c36;
+      --azul-profundo: #0f355c;
+      --ciano: #0284c7;
+      --ciano-claro: #e0f2fe;
+      --texto: #1e293b;
+      --texto-suave: #475569;
+      --fundo: #f8fafc;
+      --superficie: #ffffff;
+      --borda: #e2e8f0;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Cabeçalho */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 28, 54, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand strong {
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.75rem;
+      color: #7dd3fc;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #7dd3fc;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0.85rem 1.35rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(8, 28, 54, 0.94) 0%, rgba(15, 53, 92, 0.88) 60%, rgba(2, 132, 199, 0.72) 100%),
+        url("img/capa.jpg") center / cover no-repeat;
+      color: #fff;
+      padding: 4.5rem 1.25rem 4rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(125, 211, 252, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      max-width: 56ch;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Conteúdo */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--azul-escuro);
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--texto-suave);
+      margin-top: 0.35rem;
+    }
+
+    /* Serviços */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(8, 28, 54, 0.04);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ciano);
+      background: var(--ciano-claro);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      color: var(--azul-escuro);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    /* Diferenciais */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .highlight {
+      background: var(--superficie);
+      border-left: 4px solid var(--ciano);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      border-top: 1px solid var(--borda);
+      border-right: 1px solid var(--borda);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .highlight strong {
+      display: block;
+      color: var(--azul-escuro);
+      margin-bottom: 0.2rem;
+    }
+
+    .highlight span {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+    }
+
+    /* Galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(8, 28, 54, 0.05);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #dbeafe;
+    }
+
+    .gallery-item figcaption {
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--azul-profundo);
+    }
+
+    /* Chamada final */
+    .cta-box {
+      background: linear-gradient(135deg, var(--azul-escuro), var(--azul-profundo));
+      color: #fff;
+      border-radius: 18px;
+      padding: 2.25rem 1.75rem;
+    }
+
+    .cta-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      max-width: 56ch;
+    }
+
+    /* Rodapé */
+    footer {
+      background: var(--azul-escuro);
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.75rem 1.25rem 5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Botão flutuante WhatsApp (único) */
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.38);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#topo">
+        <strong>Eugênio Refrigerações</strong>
+        <span>Nova Cruz • RN</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="hero-inner">
+      <span class="badge">Atendimento técnico em Nova Cruz e região</span>
+      <h1>Ar-condicionado gelando certo, sem dor de cabeça.</h1>
+      <p>
+        Instalação profissional, higienização completa e manutenção preventiva para equipamentos Split e Inverter em residências, consultórios e comércios.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="#trabalhos">Ver serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="servicos">
+      <div class="section-header">
+        <h2>Serviços Especializados</h2>
+        <p>Soluções técnicas com foco em desempenho, economia de energia e vida útil do aparelho.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-tag">Instalação</span>
+          <h3>Split e Inverter</h3>
+          <p>Posicionamento técnico, nivelamento, tubulação adequada e testes completos de funcionamento.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Higienização</span>
+          <h3>Limpeza Profunda</h3>
+          <p>Remoção de poeira, mofo e odores para melhorar a qualidade do ar e reduzir o consumo elétrico.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Manutenção</span>
+          <h3>Diagnóstico e Reparo</h3>
+          <p>Avaliação de falhas, vazamentos, ruídos e troca de componentes com transparência.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="highlights">
+        <div class="highlight">
+          <strong>Compromisso com o prazo</strong>
+          <span>Agendamento claro e respeito ao seu tempo.</span>
+        </div>
+        <div class="highlight">
+          <strong>Ambiente limpo</strong>
+          <span>Cuidado na proteção de paredes, pisos e móveis.</span>
+        </div>
+        <div class="highlight">
+          <strong>Foco em Nova Cruz - RN</strong>
+          <span>Atendimento local rápido e direto com o técnico.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="trabalhos">
+      <div class="section-header">
+        <h2>Trabalhos Realizados</h2>
+        <p>Fotos de serviços executados — basta enviar as imagens para a pasta <code>img/</code> no GitHub.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="img/instalacao.jpg" alt="Instalação de ar-condicionado Split em Nova Cruz - RN" onerror="this.style.opacity='0.25'">
+          <figcaption>Instalação Split e Inverter</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="img/limpeza.jpg" alt="Limpeza e higienização de evaporadora" onerror="this.style.opacity='0.25'">
+          <figcaption>Limpeza e Higienização</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="img/manutencao.jpg" alt="Manutenção preventiva em unidade condensadora" onerror="this.style.opacity='0.25'">
+          <figcaption>Manutenção Preventiva</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cta-box" id="contato">
+      <div>
+        <h2>Precisa de atendimento hoje?</h2>
+        <p>Informe o modelo do aparelho e o bairro em Nova Cruz - RN usando o botão de contato no canto da tela.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Eugênio Refrigerações • Nova Cruz, RN</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/558494291732" target="_blank" rel="noopener" aria-label="Contatar o profissional">
+    Contatar o profissional
+  </a>
+
+</body>
+</html>
