@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eugênio Refrigerações | Ar-Condicionado em Nova Cruz - RN</title>
-  <meta name="description" content="Instalação, limpeza, higienização e manutenção de ar-condicionado Split e Inverter em Nova Cruz - RN. Atendimento rápido pelo WhatsApp.">
+  <title>Eugênio Refrigerações | Refrigeração Técnica em Nova Cruz - RN</title>
+  <meta name="description" content="Instalação, limpeza antes e depois e manutenção preventiva de ar-condicionado Split e Inverter em Nova Cruz - RN.">
   <meta property="og:title" content="Eugênio Refrigerações — Nova Cruz, RN">
   <meta property="og:description" content="Serviços técnicos de refrigeração residencial e comercial em Nova Cruz - RN.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --azul-escuro: #081c36;
-      --azul-profundo: #0f355c;
-      --ciano: #0284c7;
-      --ciano-claro: #e0f2fe;
-      --texto: #1e293b;
-      --texto-suave: #475569;
-      --fundo: #f8fafc;
-      --superficie: #ffffff;
-      --borda: #e2e8f0;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --ink: #0b192c;
+      --muted: #4b5d73;
+      --line: #d9e2ec;
+      --navy: #0c2340;
+      --navy-2: #14365d;
+      --accent: #0e7490;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
     }
 
     * {
@@ -40,9 +41,10 @@
 
     body {
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: var(--fundo);
-      color: var(--texto);
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -54,299 +56,504 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(8, 28, 54, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(12, 35, 64, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .nav {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.95rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.5rem;
     }
 
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: baseline;
+      gap: 0.65rem;
       text-decoration: none;
       color: #fff;
     }
 
     .brand strong {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: -0.02em;
+      font-weight: 800;
     }
 
     .brand span {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: #7dd3fc;
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
-      align-items: center;
-      gap: 1.25rem;
+      gap: 1.6rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: #e2e8f0;
+      color: #dce6f2;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: #7dd3fc;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 10px;
-      padding: 0.85rem 1.35rem;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255, 255, 255, 0.35);
       color: #fff;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.14);
     }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-profundo) 60%, var(--ciano) 100%);
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(14, 116, 144, 0.35), transparent 50%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
       padding: 4.5rem 1.25rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
     }
 
     .hero-inner {
-      max-width: 1100px;
+      position: relative;
+      max-width: 1140px;
       margin: 0 auto;
       display: grid;
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 2.25rem;
+      align-items: end;
     }
 
-    .badge {
-      display: inline-block;
-      width: fit-content;
-      background: rgba(125, 211, 252, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #bae6fd;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: #38bdf8;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      max-width: 18ch;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      max-width: 17ch;
     }
 
-    .hero p {
-      color: #e2e8f0;
-      max-width: 56ch;
-      font-size: 1.05rem;
+    .hero-copy {
+      margin-top: 1.15rem;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 52ch;
     }
 
-    .hero-actions {
+    .hero-action {
+      margin-top: 1.65rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .spec-panel {
+      background: rgba(8, 20, 36, 0.58);
+      border: 1px solid rgba(186, 230, 253, 0.18);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .spec-panel-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .spec-list li {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 0.4rem;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
-    /* Conteúdo */
+    .spec-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .spec-list span {
+      color: #94a3b8;
+    }
+
+    .spec-list strong {
+      color: #f8fafc;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Estrutura principal */
     main {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 3.5rem 1.25rem;
+      padding: 4rem 1.25rem;
     }
 
     section {
-      margin-bottom: 4rem;
+      margin-bottom: 4.5rem;
     }
 
-    .section-header {
-      margin-bottom: 1.75rem;
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      color: var(--azul-escuro);
+    .section-head h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      color: var(--navy);
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .section-header p {
-      color: var(--texto-suave);
-      margin-top: 0.35rem;
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 44ch;
     }
 
     /* Serviços */
-    .cards-grid {
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
     }
 
-    .card {
-      background: var(--superficie);
-      border: 1px solid var(--borda);
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 14px rgba(8, 28, 54, 0.04);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
-    .card-tag {
-      display: inline-block;
+    .service-num {
       font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .service-card h3 {
+      font-size: 1.18rem;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .service-bullets {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--surface-alt);
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .service-bullets li::before {
+      content: "— ";
+      color: var(--accent);
       font-weight: 700;
-      color: var(--ciano);
-      background: var(--ciano-claro);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.8rem;
     }
 
-    .card h3 {
-      color: var(--azul-escuro);
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--texto-suave);
-      font-size: 0.95rem;
-    }
-
-    /* Diferenciais */
-    .highlights {
+    /* Processo */
+    .process-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-    }
-
-    .highlight {
-      background: var(--superficie);
-      border-left: 4px solid var(--ciano);
-      border-radius: 10px;
-      padding: 1.1rem 1.2rem;
-      border-top: 1px solid var(--borda);
-      border-right: 1px solid var(--borda);
-      border-bottom: 1px solid var(--borda);
-    }
-
-    .highlight strong {
-      display: block;
-      color: var(--azul-escuro);
-      margin-bottom: 0.2rem;
-    }
-
-    .highlight span {
-      font-size: 0.9rem;
-      color: var(--texto-suave);
-    }
-
-    /* Galeria */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .gallery-item {
-      background: var(--superficie);
-      border: 1px solid var(--borda);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(8, 28, 54, 0.05);
     }
 
-    .gallery-item img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
+    .process-step {
+      padding: 1.6rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .process-step:last-child {
+      border-right: 0;
+    }
+
+    .process-step small {
       display: block;
-      background: #dbeafe;
-    }
-
-    .gallery-item figcaption {
-      padding: 0.9rem 1rem;
-      font-size: 0.95rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--azul-profundo);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
     }
 
-    /* Chamada final */
-    .cta-box {
-      background: linear-gradient(135deg, var(--azul-escuro), var(--azul-profundo));
-      color: #fff;
-      border-radius: 18px;
-      padding: 2.25rem 1.75rem;
-    }
-
-    .cta-box h2 {
-      font-size: 1.65rem;
+    .process-step strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--navy);
       margin-bottom: 0.35rem;
     }
 
-    .cta-box p {
-      color: #cbd5e1;
-      max-width: 56ch;
-    }
-
-    /* Rodapé */
-    footer {
-      background: var(--azul-escuro);
-      color: #94a3b8;
-      text-align: center;
-      padding: 1.75rem 1.25rem 5rem;
+    .process-step p {
       font-size: 0.9rem;
+      color: var(--muted);
     }
 
-    /* Botão flutuante WhatsApp (único) */
+    /* Galeria em espera das fotos */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      position: relative;
+      height: 230px;
+      background:
+        linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-frame img[data-empty="true"] {
+      opacity: 0;
+    }
+
+    .frame-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed rgba(75, 93, 115, 0.35);
+      margin: 0.75rem;
+      border-radius: 10px;
+    }
+
+    .frame-placeholder span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-2);
+    }
+
+    .frame-placeholder code {
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    .gallery-meta {
+      padding: 1rem 1.15rem;
+    }
+
+    .gallery-meta figcaption {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.98rem;
+    }
+
+    .gallery-meta p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Bloco de encerramento sem CTA duplicado */
+    .closing-note {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .closing-note h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .closing-note p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .closing-aside {
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      padding-left: 1.5rem;
+      font-size: 0.9rem;
+      color: #bae6fd;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+      padding: 1.5rem 1.25rem 5.25rem;
+      font-size: 0.88rem;
+    }
+
+    /* Único botão de contato */
     .whatsapp-float {
       position: fixed;
       right: 18px;
       bottom: 18px;
       z-index: 999;
-      background: var(--whatsapp);
+      background: var(--wa);
       color: #fff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.92rem;
-      padding: 0.85rem 1.25rem;
+      padding: 0.9rem 1.3rem;
       border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.38);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
     .whatsapp-float:hover {
-      background: var(--whatsapp-hover);
+      background: var(--wa-hover);
       transform: translateY(-2px);
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 900px) {
+      .hero-inner,
+      .closing-note {
+        grid-template-columns: 1fr;
+      }
+
+      .closing-aside {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding-left: 0;
+        padding-top: 1rem;
+      }
+
+      .services-grid,
+      .gallery-grid,
+      .process-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .process-step:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
       .nav-links {
         display: none;
       }
@@ -361,101 +568,185 @@
         <strong>Eugênio Refrigerações</strong>
         <span>Nova Cruz • RN</span>
       </a>
-
       <ul class="nav-links">
         <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#trabalhos">Trabalhos</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#processo">Método</a></li>
+        <li><a href="#trabalhos">Registro</a></li>
       </ul>
     </nav>
   </header>
 
   <section class="hero" id="topo">
     <div class="hero-inner">
-      <span class="badge">Atendimento técnico em Nova Cruz e região</span>
-      <h1>Ar-condicionado gelando certo, sem dor de cabeça.</h1>
-      <p>
-        Instalação profissional, higienização completa e manutenção preventiva para equipamentos Split e Inverter em residências, consultórios e comércios.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-outline" href="#trabalhos">Ver serviços</a>
+      <div>
+        <div class="eyebrow">Refrigeração técnica • Nova Cruz, RN</div>
+        <h1>Climatização limpa, estável e bem instalada.</h1>
+        <p class="hero-copy">
+          Atendimento direto com foco em Split e Inverter para casas, salas comerciais e consultórios — do dimensionamento ao teste final de rendimento.
+        </p>
+        <div class="hero-action">
+          <a class="btn-ghost" href="#servicos">Explorar serviços</a>
+        </div>
       </div>
+
+      <aside class="spec-panel" aria-label="Resumo operacional">
+        <div class="spec-panel-title">Escopo de atendimento</div>
+        <ul class="spec-list">
+          <li><span>Praça</span><strong>Nova Cruz e arredores</strong></li>
+          <li><span>Sistemas</span><strong>Split Hi-Wall e Inverter</strong></li>
+          <li><span>Higienização</span><strong>Antes e depois técnico</strong></li>
+          <li><span>Canal direto</span><strong>Botão fixo no canto</strong></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
   <main>
     <section id="servicos">
-      <div class="section-header">
-        <h2>Serviços Especializados</h2>
-        <p>Soluções técnicas com foco em desempenho, economia de energia e vida útil do aparelho.</p>
+      <div class="section-head">
+        <h2>Serviços</h2>
+        <p>Execução pensada para evitar retrabalho, gotejamento e perda de eficiência.</p>
       </div>
 
-      <div class="cards-grid">
-        <article class="card">
-          <span class="card-tag">Instalação</span>
-          <h3>Split e Inverter</h3>
-          <p>Posicionamento técnico, nivelamento, tubulação adequada e testes completos de funcionamento.</p>
+      <div class="services-grid">
+        <article class="service-card">
+          <span class="service-num">01</span>
+          <h3>Instalação de Split e Inverter</h3>
+          <p>Montagem alinhada ao ambiente, respeitando altura de troca térmica e integridade do conjunto.</p>
+          <ul class="service-bullets">
+            <li>Fixação nivelada de evaporadora e condensadora</li>
+            <li>Conexões conferidas contra vazamento</li>
+            <li>Partida e medição de funcionamento</li>
+          </ul>
         </article>
 
-        <article class="card">
-          <span class="card-tag">Higienização</span>
-          <h3>Limpeza Profunda</h3>
-          <p>Remoção de poeira, mofo e odores para melhorar a qualidade do ar e reduzir o consumo elétrico.</p>
+        <article class="service-card">
+          <span class="service-num">02</span>
+          <h3>Limpeza (Antes e Depois)</h3>
+          <p>Remoção de acúmulo em serpentina, turbina e calha para restaurar vazão e reduzir odores.</p>
+          <ul class="service-bullets">
+            <li>Proteção do entorno durante a lavagem</li>
+            <li>Desobstrução do dreno</li>
+            <li>Registro visual do estado do aparelho</li>
+          </ul>
         </article>
 
-        <article class="card">
-          <span class="card-tag">Manutenção</span>
-          <h3>Diagnóstico e Reparo</h3>
-          <p>Avaliação de falhas, vazamentos, ruídos e troca de componentes com transparência.</p>
+        <article class="service-card">
+          <span class="service-num">03</span>
+          <h3>Manutenção Preventiva e Corretiva</h3>
+          <p>Leitura de falhas, ruídos anormais e quedas de rendimento antes que virem parada total.</p>
+          <ul class="service-bullets">
+            <li>Revisão elétrica e de sensores</li>
+            <li>Avaliação de carga e vedação</li>
+            <li>Orientação clara sobre peças necessárias</li>
+          </ul>
         </article>
       </div>
     </section>
 
-    <section>
-      <div class="highlights">
-        <div class="highlight">
-          <strong>Compromisso com o prazo</strong>
-          <span>Agendamento claro e respeito ao seu tempo.</span>
+    <section id="processo">
+      <div class="section-head">
+        <h2>Como o serviço acontece</h2>
+        <p>Sem improviso na visita: alinhamento rápido antes de deslocar ferramenta.</p>
+      </div>
+
+      <div class="process-strip">
+        <div class="process-step">
+          <small>Etapa 1</small>
+          <strong>Triagem do aparelho</strong>
+          <p>Você informa marca, capacidade aproximada e o sintoma ou necessidade do local.</p>
         </div>
-        <div class="highlight">
-          <strong>Ambiente limpo</strong>
-          <span>Cuidado na proteção de paredes, pisos e móveis.</span>
+        <div class="process-step">
+          <small>Etapa 2</small>
+          <strong>Execução protegida</strong>
+          <p>Intervenção técnica com cuidado sobre paredes, piso e pontos de energia.</p>
         </div>
-        <div class="highlight">
-          <strong>Foco em Nova Cruz - RN</strong>
-          <span>Atendimento local rápido e direto com o técnico.</span>
+        <div class="process-step">
+          <small>Etapa 3</small>
+          <strong>Entrega conferida</strong>
+          <p>Teste de operação e orientações práticas de uso diário e próxima revisão.</p>
         </div>
       </div>
     </section>
 
     <section id="trabalhos">
-      <div class="section-header">
-        <h2>Trabalhos Realizados</h2>
-        <p>Fotos de serviços executados — envie <code>instalacao.jpg</code>, <code>limpeza.jpg</code> e <code>manutencao.jpg</code> para a pasta <code>img/</code> no GitHub.</p>
+      <div class="section-head">
+        <h2>Registro fotográfico</h2>
+        <p>Espaços já configurados para <code>img/instalacao.jpg</code>, <code>img/limpeza.jpg</code> e <code>img/manutencao.jpg</code>.</p>
       </div>
 
       <div class="gallery-grid">
-        <figure class="gallery-item">
-          <img src="img/instalacao.jpg" alt="Instalação de ar-condicionado Split em Nova Cruz - RN" onerror="this.style.opacity='0.25'">
-          <figcaption>Instalação Split e Inverter</figcaption>
+        <figure class="gallery-card">
+          <div class="photo-frame">
+            <img
+              src="img/instalacao.jpg"
+              alt="Instalação de ar-condicionado Split em Nova Cruz - RN"
+              onload="this.dataset.empty='false'"
+              onerror="this.dataset.empty='true'"
+              data-empty="true"
+            >
+            <div class="frame-placeholder">
+              <span>Aguardando foto</span>
+              <code>img/instalacao.jpg</code>
+            </div>
+          </div>
+          <div class="gallery-meta">
+            <figcaption>Instalação</figcaption>
+            <p>Conjunto montado e alinhado em ambiente residencial ou comercial.</p>
+          </div>
         </figure>
 
-        <figure class="gallery-item">
-          <img src="img/limpeza.jpg" alt="Limpeza e higienização antes e depois de evaporadora" onerror="this.style.opacity='0.25'">
-          <figcaption>Limpeza (Antes e Depois)</figcaption>
+        <figure class="gallery-card">
+          <div class="photo-frame">
+            <img
+              src="img/limpeza.jpg"
+              alt="Limpeza antes e depois de evaporadora"
+              onload="this.dataset.empty='false'"
+              onerror="this.dataset.empty='true'"
+              data-empty="true"
+            >
+            <div class="frame-placeholder">
+              <span>Aguardando foto</span>
+              <code>img/limpeza.jpg</code>
+            </div>
+          </div>
+          <div class="gallery-meta">
+            <figcaption>Limpeza (Antes e Depois)</figcaption>
+            <p>Comparativo visual de higienização interna e recuperação do fluxo.</p>
+          </div>
         </figure>
 
-        <figure class="gallery-item">
-          <img src="img/manutencao.jpg" alt="Manutenção preventiva em unidade condensadora" onerror="this.style.opacity='0.25'">
-          <figcaption>Manutenção Preventiva</figcaption>
+        <figure class="gallery-card">
+          <div class="photo-frame">
+            <img
+              src="img/manutencao.jpg"
+              alt="Manutenção preventiva em unidade condensadora"
+              onload="this.dataset.empty='false'"
+              onerror="this.dataset.empty='true'"
+              data-empty="true"
+            >
+            <div class="frame-placeholder">
+              <span>Aguardando foto</span>
+              <code>img/manutencao.jpg</code>
+            </div>
+          </div>
+          <div class="gallery-meta">
+            <figcaption>Manutenção</figcaption>
+            <p>Revisão técnica de componentes e estabilidade operacional.</p>
+          </div>
         </figure>
       </div>
     </section>
 
-    <section class="cta-box" id="contato">
+    <section class="closing-note">
       <div>
-        <h2>Precisa de atendimento hoje?</h2>
-        <p>Informe o modelo do aparelho e o bairro em Nova Cruz - RN usando o botão de contato no canto da tela.</p>
+        <h2>Atendimento direto em Nova Cruz.</h2>
+        <p>
+          Para combinar visita ou tirar dúvida técnica sobre o seu equipamento, use o botão fixo no canto da tela.
+        </p>
+      </div>
+      <div class="closing-aside">
+        Eugênio Refrigerações — foco em durabilidade, limpeza de obra e diagnóstico honesto.
       </div>
     </section>
   </main>
