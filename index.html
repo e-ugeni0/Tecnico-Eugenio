@@ -516,6 +516,201 @@
       font-size: 0.93rem;
     }
 
+    /* Precisa de mais ajuda? + Ajuda rápida (HTML + CSS puro) */
+    .help-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+    }
+
+    .help-header {
+      max-width: 66ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .help-header h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .help-header p {
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .help-message-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .help-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .help-textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.95rem 1.05rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .help-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .help-send-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .help-send-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--wa);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 10px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .help-send-btn:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    .help-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .quick-help {
+      border-top: 1px solid var(--line);
+      padding-top: 1.8rem;
+    }
+
+    .quick-help-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .quick-help-sub {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .quick-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-step {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .quick-step-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .step-order {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .choice-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .choice-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice-chip span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-chip input:checked + span {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btu-label-install {
+      display: none;
+    }
+
+    .quick-help:has(input[name="servico"][value="Instalação"]:checked) .btu-label-existing {
+      display: none;
+    }
+
+    .quick-help:has(input[name="servico"][value="Instalação"]:checked) .btu-label-install {
+      display: inline;
+    }
+
     /* Comparador Full-Width */
     .compare-section {
       width: 100%;
@@ -739,11 +934,13 @@
       .hero-inner,
       .services-grid,
       .gallery-grid,
-      .faq-grid {
+      .faq-grid,
+      .quick-steps {
         grid-template-columns: 1fr;
       }
 
-      .terms-card {
+      .terms-card,
+      .help-box {
         padding: 1.7rem 1.35rem;
       }
     }
@@ -981,6 +1178,150 @@
           <h3>Como adiantar o orçamento?</h3>
           <p>Envie pelo botão de contato o bairro em Nova Cruz, a capacidade aproximada em BTUs e o sintoma ou serviço desejado.</p>
         </article>
+      </div>
+    </section>
+
+    <section id="mais-ajuda">
+      <div class="help-box">
+        <div class="help-header">
+          <h2>Precisa de mais ajuda?</h2>
+          <p>Coloque aqui sua mensagem e envie diretamente o problema para o técnico</p>
+        </div>
+
+        <form class="help-message-box" action="https://wa.me/558494291732" method="get" target="_blank" rel="noopener">
+          <label class="help-label" for="mensagem-tecnico">Mensagem personalizada</label>
+          <textarea
+            id="mensagem-tecnico"
+            name="text"
+            class="help-textarea"
+            placeholder="Ex.: O aparelho está pingando na sala e demorando para gelar, preciso de atendimento em Nova Cruz."
+          ></textarea>
+          <div class="help-send-row">
+            <button type="submit" class="help-send-btn">Enviar mensagem ao técnico</button>
+            <span class="help-note">Abre o WhatsApp com a mensagem digitada.</span>
+          </div>
+        </form>
+
+        <div class="quick-help">
+          <h3 class="quick-help-title">Ajuda rápida</h3>
+          <p class="quick-help-sub">Marque as opções na ordem de prioridade para orientar o atendimento.</p>
+
+          <div class="quick-steps">
+            <div class="quick-step">
+              <div class="quick-step-head">
+                <span class="step-order">1</span>
+                <span>O que seu ar-condicionado precisa?</span>
+              </div>
+              <div class="choice-row">
+                <label class="choice-chip">
+                  <input type="radio" name="servico" value="Limpeza" checked>
+                  <span>Limpeza</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="servico" value="Manutenção">
+                  <span>Manutenção</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="servico" value="Instalação">
+                  <span>Instalação</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="servico" value="Diagnóstico">
+                  <span>Diagnóstico</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-step-head">
+                <span class="step-order">2</span>
+                <span class="btu-label-existing">Quantos BTUs tem seu ar-condicionado?</span>
+                <span class="btu-label-install">Quantos BTUs planeja instalar?</span>
+              </div>
+              <div class="choice-row">
+                <label class="choice-chip">
+                  <input type="radio" name="btus" value="9.000 BTUs" checked>
+                  <span>9.000</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="btus" value="12.000 BTUs">
+                  <span>12.000</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="btus" value="18.000 BTUs">
+                  <span>18.000</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="btus" value="24.000+ BTUs">
+                  <span>24.000+</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-step-head">
+                <span class="step-order">3</span>
+                <span>Qual é o tipo do aparelho?</span>
+              </div>
+              <div class="choice-row">
+                <label class="choice-chip">
+                  <input type="radio" name="tipo" value="Split Inverter" checked>
+                  <span>Split Inverter</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="tipo" value="Split Convencional">
+                  <span>Split Convencional</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="tipo" value="Ainda não sei">
+                  <span>Ainda não sei</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-step-head">
+                <span class="step-order">4</span>
+                <span>Qual é o sintoma principal ou urgência?</span>
+              </div>
+              <div class="choice-row">
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Não gela" checked>
+                  <span>Não gela</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Pingando / Dreno">
+                  <span>Pingando</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Barulho / Odor">
+                  <span>Barulho / Odor</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Rotina / Sem falha">
+                  <span>Rotina</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-step-head">
+                <span class="step-order">5</span>
+                <span>Onde fica o local em Nova Cruz?</span>
+              </div>
+              <div class="choice-row">
+                <label class="choice-chip">
+                  <input type="radio" name="local" value="Residência" checked>
+                  <span>Residência</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="local" value="Comércio / Sala">
+                  <span>Comércio / Sala</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
