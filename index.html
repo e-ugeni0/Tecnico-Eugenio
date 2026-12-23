@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -55,7 +55,7 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
@@ -322,7 +322,7 @@
 
     .section-title {
       text-align: center;
-      max-width: 64ch;
+      max-width: 66ch;
       margin: 0 auto 2.5rem;
       padding: 0 1.25rem;
     }
@@ -338,6 +338,41 @@
       margin-top: 0.65rem;
       color: var(--muted);
       font-size: 0.98rem;
+    }
+
+    /* Checklist técnico de bancada */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.25rem 1.3rem;
+    }
+
+    .check-card span {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 0.35rem;
+    }
+
+    .check-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .check-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
     /* Grade de Serviços */
@@ -471,7 +506,7 @@
       width: 100vw;
       left: 50%;
       transform: translateX(-50%);
-      height: clamp(320px, 54vw, 600px);
+      height: clamp(360px, 56vw, 660px);
       overflow: hidden;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
@@ -497,26 +532,70 @@
       display: block;
     }
 
+    /* Efeitos atmosféricos de frio e calor */
+    .frost-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.24), transparent 52%),
+        inset 0 0 110px rgba(125, 211, 252, 0.14);
+      mix-blend-mode: screen;
+    }
+
+    .heat-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(251, 146, 60, 0.22), transparent 58%),
+        inset 0 0 110px rgba(234, 88, 12, 0.18);
+      animation: heatPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes heatPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
     .air-stream {
-      stroke-dasharray: 12 10;
-      animation: airFlow 1.6s linear infinite;
+      stroke-dasharray: 14 11;
+      animation: airFlow 1.55s linear infinite;
     }
 
     .air-stream-slow {
-      stroke-dasharray: 8 14;
-      animation: airFlow 3.4s linear infinite;
+      stroke-dasharray: 7 15;
+      animation: airFlow 3.8s linear infinite;
+    }
+
+    .mote-cool {
+      animation: floatCool 4.2s ease-in-out infinite;
+    }
+
+    .mote-warm {
+      animation: floatWarm 5.4s ease-in-out infinite;
     }
 
     @keyframes airFlow {
-      from { stroke-dashoffset: 44; }
+      from { stroke-dashoffset: 50; }
       to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes floatCool {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(16px); opacity: 0.9; }
+    }
+
+    @keyframes floatWarm {
+      0%, 100% { transform: translateY(0px); opacity: 0.25; }
+      50% { transform: translateY(-14px); opacity: 0.75; }
     }
 
     .compare-tag {
       position: absolute;
       top: 18px;
       z-index: 4;
-      padding: 0.42rem 0.9rem;
+      padding: 0.44rem 0.95rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
@@ -528,16 +607,16 @@
 
     .tag-before {
       left: 18px;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.84);
       color: #fdba74;
-      border: 1px solid rgba(251, 146, 60, 0.45);
+      border: 1px solid rgba(251, 146, 60, 0.5);
     }
 
     .tag-after {
       right: 18px;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.84);
       color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.48);
+      border: 1px solid rgba(56, 189, 248, 0.5);
     }
 
     .divider-line {
@@ -549,7 +628,7 @@
       background: #fff;
       transform: translateX(-50%);
       z-index: 6;
-      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
       pointer-events: none;
     }
 
@@ -558,8 +637,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 999px;
       background: #fff;
       color: #0b0b10;
@@ -567,7 +646,37 @@
       font-size: 1rem;
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* FAQ compacto */
+    .faq-wrap {
+      max-width: 1180px;
+      margin: 0 auto 4rem;
+      padding: 0 1.35rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .faq-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+    }
+
+    .faq-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     /* Encerramento */
@@ -631,14 +740,23 @@
     @media (max-width: 960px) {
       .hero-inner,
       .services-grid,
-      .gallery-grid {
+      .gallery-grid,
+      .faq-grid {
         grid-template-columns: 1fr;
+      }
+
+      .checklist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 740px) {
       .nav-links {
         display: none;
+      }
+
+      .checklist-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -713,6 +831,31 @@
   </section>
 
   <main>
+    <section aria-label="Critérios técnicos">
+      <div class="checklist-grid">
+        <div class="check-card">
+          <span>Critério 01</span>
+          <strong>Vácuo e estanqueidade</strong>
+          <p>Conferência de conexões para evitar perda de rendimento e desgaste precoce.</p>
+        </div>
+        <div class="check-card">
+          <span>Critério 02</span>
+          <strong>Caimento de dreno</strong>
+          <p>Escoamento livre para prevenir pingos na parede interna e umidade no gesso.</p>
+        </div>
+        <div class="check-card">
+          <span>Critério 03</span>
+          <strong>Higiene de turbina</strong>
+          <p>Limpeza profunda de serpentina, bandeja e aletas para restaurar a vazão.</p>
+        </div>
+        <div class="check-card">
+          <span>Critério 04</span>
+          <strong>Leitura elétrica</strong>
+          <p>Verificação de alimentação, sensores e partida estável antes de encerrar.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="servicos">
       <div class="section-title">
         <h2>Serviços</h2>
@@ -831,157 +974,247 @@
   <section class="compare-section" id="interativo">
     <div class="section-title">
       <h2>Antes e Depois em Tela Cheia</h2>
-      <p>Arraste a barra de ponta a ponta para comparar o quarto antes da higienização e com o Split gelando.</p>
+      <p>Arraste a barra de ponta a ponta para comparar o quarto antes da revisão com o Split gelando.</p>
     </div>
 
     <div class="compare-stage" id="compare-stage" style="--split: 50%;" role="region" aria-label="Comparador antes e depois do quarto climatizado">
-      <!-- DEPOIS (Quarto climatizado e Split limpo gelando) -->
+      <!-- DEPOIS (Quarto climatizado + skyline iluminado + frio) -->
       <div class="room-layer">
         <span class="compare-tag tag-after">Depois • 21°C gelando</span>
-        <svg class="room-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <div class="frost-vignette"></div>
+        <svg class="room-svg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="wallAfter" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0b233a"/>
-              <stop offset="100%" stop-color="#102d4a"/>
+              <stop offset="0%" stop-color="#091d33"/>
+              <stop offset="100%" stop-color="#113152"/>
             </linearGradient>
             <linearGradient id="floorAfter" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#162235"/>
-              <stop offset="100%" stop-color="#0d1523"/>
+              <stop offset="0%" stop-color="#19283d"/>
+              <stop offset="100%" stop-color="#0c1421"/>
             </linearGradient>
-            <radialGradient id="coolGlow" cx="50%" cy="18%" r="45%">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+            <linearGradient id="skyAfter" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#061224"/>
+              <stop offset="100%" stop-color="#173a5e"/>
+            </linearGradient>
+            <linearGradient id="duvetCool" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0369a1"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+            <radialGradient id="lampCool" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.75"/>
               <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="acBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f8fafc"/>
-              <stop offset="100%" stop-color="#cbd5e1"/>
-            </linearGradient>
           </defs>
 
-          <!-- Parede e piso -->
-          <rect width="1440" height="430" fill="url(#wallAfter)"/>
-          <rect width="1440" height="430" fill="url(#coolGlow)"/>
-          <rect y="430" width="1440" height="190" fill="url(#floorAfter)"/>
-          <rect y="422" width="1440" height="10" fill="#1e3a5f"/>
+          <!-- Parede, rodapé e piso -->
+          <rect width="1440" height="445" fill="url(#wallAfter)"/>
+          <rect y="445" width="1440" height="195" fill="url(#floorAfter)"/>
+          <rect y="433" width="1440" height="14" fill="#233b59"/>
 
-          <!-- Janela com persiana -->
-          <rect x="1030" y="135" width="250" height="205" rx="10" fill="#1e3a5f" stroke="#475569" stroke-width="6"/>
-          <rect x="1044" y="149" width="222" height="177" rx="4" fill="#38bdf8" opacity="0.24"/>
-          <line x1="1155" y1="149" x2="1155" y2="326" stroke="#475569" stroke-width="5"/>
-          <line x1="1044" y1="238" x2="1266" y2="238" stroke="#475569" stroke-width="4"/>
-
-          <!-- Quadro minimalista -->
-          <rect x="165" y="175" width="160" height="115" rx="6" fill="#0f172a" stroke="#334155" stroke-width="6"/>
-          <path d="M185 268 L235 215 L270 250 L292 228 L312 268 Z" fill="#38bdf8" opacity="0.35"/>
-
-          <!-- Cama -->
-          <rect x="135" y="340" width="440" height="135" rx="12" fill="#1e293b"/>
-          <rect x="150" y="302" width="410" height="58" rx="14" fill="#334155"/>
-          <rect x="172" y="314" width="118" height="44" rx="10" fill="#e2e8f0"/>
-          <rect x="305" y="314" width="118" height="44" rx="10" fill="#e2e8f0"/>
-          <rect x="148" y="370" width="414" height="105" rx="10" fill="#0284c7" opacity="0.72"/>
-          <rect x="148" y="368" width="414" height="22" rx="6" fill="#bae6fd" opacity="0.82"/>
-
-          <!-- Criado-mudo e abajur -->
-          <rect x="600" y="378" width="76" height="92" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-          <line x1="638" y1="344" x2="638" y2="378" stroke="#94a3b8" stroke-width="4"/>
-          <polygon points="614,346 662,346 650,316 626,316" fill="#e0f2fe"/>
-
-          <!-- Evaporadora Split (realista e limpa) -->
-          <g transform="translate(520, 62)">
-            <rect x="0" y="0" width="400" height="106" rx="18" fill="url(#acBody)"/>
-            <rect x="14" y="14" width="372" height="6" rx="3" fill="#94a3b8" opacity="0.45"/>
-            <rect x="16" y="74" width="368" height="22" rx="5" fill="#1e293b"/>
-            <line x1="28" y1="82" x2="372" y2="82" stroke="#475569" stroke-width="3"/>
-            <line x1="28" y1="89" x2="372" y2="89" stroke="#64748b" stroke-width="2.5"/>
-            <!-- Display digital -->
-            <rect x="308" y="34" width="64" height="28" rx="6" fill="#0f172a"/>
-            <text x="340" y="54" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">21°C</text>
-            <!-- LED -->
-            <circle cx="288" cy="48" r="5" fill="#22c55e"/>
-            <!-- Marca discreta -->
-            <rect x="28" y="42" width="76" height="8" rx="4" fill="#94a3b8" opacity="0.55"/>
+          <!-- Janela com cidade de prédios ao fundo -->
+          <g transform="translate(990, 118)">
+            <rect x="0" y="0" width="335" height="252" rx="14" fill="#1e3a5f" stroke="#64748b" stroke-width="6"/>
+            <rect x="14" y="14" width="307" height="224" rx="8" fill="url(#skyAfter)"/>
+            <!-- Prédios da cidade -->
+            <rect x="24" y="128" width="46" height="110" fill="#0f2338"/>
+            <rect x="78" y="88" width="58" height="150" fill="#132c45"/>
+            <rect x="144" y="112" width="48" height="126" fill="#0d2033"/>
+            <rect x="200" y="66" width="66" height="172" fill="#15324e"/>
+            <rect x="272" y="106" width="42" height="132" fill="#10263c"/>
+            <!-- Janelinhas iluminadas -->
+            <g fill="#fde68a" opacity="0.82">
+              <rect x="33" y="142" width="7" height="9" rx="1"/>
+              <rect x="49" y="162" width="7" height="9" rx="1"/>
+              <rect x="92" y="104" width="8" height="10" rx="1"/>
+              <rect x="112" y="124" width="8" height="10" rx="1"/>
+              <rect x="92" y="154" width="8" height="10" rx="1"/>
+              <rect x="157" y="130" width="7" height="9" rx="1"/>
+              <rect x="215" y="84" width="9" height="11" rx="1"/>
+              <rect x="237" y="108" width="9" height="11" rx="1"/>
+              <rect x="215" y="142" width="9" height="11" rx="1"/>
+              <rect x="284" y="128" width="7" height="9" rx="1"/>
+            </g>
+            <!-- Moldura e cortinas -->
+            <line x1="167" y1="14" x2="167" y2="238" stroke="#475569" stroke-width="5"/>
+            <path d="M14 14 H62 Q54 130 68 238 H14 Z" fill="#0f172a" opacity="0.78"/>
+            <path d="M321 14 H273 Q281 130 267 238 H321 Z" fill="#0f172a" opacity="0.78"/>
           </g>
 
-          <!-- Fluxo de ar frio animado -->
-          <g fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity="0.82">
-            <path class="air-stream" d="M590 172 C570 235, 535 280, 500 345"/>
-            <path class="air-stream" d="M655 174 C645 245, 625 295, 600 365"/>
-            <path class="air-stream" d="M720 175 C720 250, 720 305, 720 385"/>
-            <path class="air-stream" d="M785 174 C795 245, 815 295, 840 365"/>
-            <path class="air-stream" d="M850 172 C870 235, 905 280, 940 345"/>
+          <!-- Quadro na parede -->
+          <g transform="translate(132, 168)">
+            <rect x="0" y="0" width="185" height="128" rx="8" fill="#0f172a" stroke="#475569" stroke-width="6"/>
+            <rect x="14" y="14" width="157" height="100" rx="4" fill="#172554"/>
+            <circle cx="128" cy="52" r="18" fill="#38bdf8" opacity="0.5"/>
+            <path d="M14 114 L68 62 L112 96 L142 74 L171 114 Z" fill="#0284c7" opacity="0.7"/>
+          </g>
+
+          <!-- Cama detalhada -->
+          <g transform="translate(110, 296)">
+            <!-- Cabeceira estofada -->
+            <rect x="14" y="0" width="465" height="118" rx="14" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+            <rect x="34" y="18" width="132" height="82" rx="8" fill="#273549"/>
+            <rect x="180" y="18" width="132" height="82" rx="8" fill="#273549"/>
+            <rect x="326" y="18" width="132" height="82" rx="8" fill="#273549"/>
+            <!-- Travesseiros com dobras -->
+            <rect x="44" y="76" width="178" height="58" rx="16" fill="#e2e8f0"/>
+            <path d="M68 104 Q133 92 198 106" stroke="#94a3b8" stroke-width="3" fill="none"/>
+            <rect x="242" y="76" width="178" height="58" rx="16" fill="#f1f5f9"/>
+            <path d="M266 104 Q331 92 396 106" stroke="#94a3b8" stroke-width="3" fill="none"/>
+            <!-- Base e edredom -->
+            <rect x="0" y="156" width="494" height="56" rx="10" fill="#0f172a"/>
+            <path d="M8 118 Q247 104 486 118 L494 186 Q247 196 0 186 Z" fill="url(#duvetCool)"/>
+            <path d="M6 122 Q247 108 488 122 L490 146 Q247 134 4 146 Z" fill="#bae6fd" opacity="0.82"/>
+            <!-- Pés da cama -->
+            <rect x="20" y="212" width="20" height="16" rx="3" fill="#020617"/>
+            <rect x="454" y="212" width="20" height="16" rx="3" fill="#020617"/>
+          </g>
+
+          <!-- Criado-mudo e luminária -->
+          <g transform="translate(632, 392)">
+            <circle cx="56" cy="18" r="78" fill="url(#lampCool)"/>
+            <rect x="42" y="42" width="28" height="44" rx="4" fill="#64748b"/>
+            <path d="M18 44 L94 44 L76 6 L36 6 Z" fill="#e0f2fe"/>
+            <rect x="0" y="86" width="112" height="118" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <rect x="16" y="106" width="80" height="32" rx="5" fill="#0f172a"/>
+            <rect x="16" y="150" width="80" height="34" rx="5" fill="#0f172a"/>
+          </g>
+
+          <!-- Evaporadora Split detalhada -->
+          <g transform="translate(500, 56)">
+            <rect x="0" y="0" width="440" height="114" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="18" y="14" width="404" height="7" rx="3.5" fill="#94a3b8" opacity="0.45"/>
+            <rect x="18" y="78" width="404" height="26" rx="6" fill="#0f172a"/>
+            <line x1="34" y1="87" x2="406" y2="87" stroke="#38bdf8" stroke-width="2.5" opacity="0.7"/>
+            <line x1="34" y1="96" x2="406" y2="96" stroke="#64748b" stroke-width="2"/>
+            <rect x="336" y="34" width="76" height="32" rx="7" fill="#091d33"/>
+            <text x="374" y="56" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">21°C</text>
+            <circle cx="314" cy="50" r="5.5" fill="#22c55e"/>
+            <text x="28" y="55" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4">INVERTER</text>
+          </g>
+
+          <!-- Fluxo de ar frio e partículas -->
+          <g fill="none" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" opacity="0.85">
+            <path class="air-stream" d="M565 174 C535 245, 495 305, 445 385"/>
+            <path class="air-stream" d="M640 176 C625 255, 600 325, 575 415"/>
+            <path class="air-stream" d="M720 178 C720 265, 720 340, 720 435"/>
+            <path class="air-stream" d="M800 176 C815 255, 840 325, 865 415"/>
+            <path class="air-stream" d="M875 174 C905 245, 945 305, 995 385"/>
+          </g>
+          <g fill="#bae6fd">
+            <circle class="mote-cool" cx="540" cy="240" r="3.5"/>
+            <circle class="mote-cool" cx="690" cy="285" r="4"/>
+            <circle class="mote-cool" cx="775" cy="255" r="3"/>
+            <circle class="mote-cool" cx="890" cy="310" r="3.5"/>
           </g>
         </svg>
       </div>
 
-      <!-- ANTES (Quarto abafado / Split sem revisão) -->
+      <!-- ANTES (Quarto quente/abafado + skyline opaco + calor) -->
       <div class="room-layer room-before">
         <span class="compare-tag tag-before">Antes • Sem revisão</span>
-        <svg class="room-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <div class="heat-vignette"></div>
+        <svg class="room-svg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="wallBefore" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2c1d16"/>
-              <stop offset="100%" stop-color="#3b261b"/>
+              <stop offset="0%" stop-color="#2c1b14"/>
+              <stop offset="100%" stop-color="#42281c"/>
             </linearGradient>
             <linearGradient id="floorBefore" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#291e1a"/>
-              <stop offset="100%" stop-color="#1c1411"/>
+              <stop offset="0%" stop-color="#2d201a"/>
+              <stop offset="100%" stop-color="#19120f"/>
             </linearGradient>
-            <radialGradient id="warmGlow" cx="50%" cy="18%" r="45%">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
+            <linearGradient id="skyBefore" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b2319"/>
+              <stop offset="100%" stop-color="#7c3f22"/>
+            </linearGradient>
+            <linearGradient id="duvetWarm" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9a3412"/>
+              <stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
           </defs>
 
-          <!-- Parede e piso -->
-          <rect width="1440" height="430" fill="url(#wallBefore)"/>
-          <rect width="1440" height="430" fill="url(#warmGlow)"/>
-          <rect y="430" width="1440" height="190" fill="url(#floorBefore)"/>
-          <rect y="422" width="1440" height="10" fill="#4f3324"/>
+          <!-- Parede, rodapé e piso -->
+          <rect width="1440" height="445" fill="url(#wallBefore)"/>
+          <rect y="445" width="1440" height="195" fill="url(#floorBefore)"/>
+          <rect y="433" width="1440" height="14" fill="#593929"/>
 
-          <!-- Janela -->
-          <rect x="1030" y="135" width="250" height="205" rx="10" fill="#4a3126" stroke="#6b4b3b" stroke-width="6"/>
-          <rect x="1044" y="149" width="222" height="177" rx="4" fill="#f59e0b" opacity="0.2"/>
-          <line x1="1155" y1="149" x2="1155" y2="326" stroke="#6b4b3b" stroke-width="5"/>
-          <line x1="1044" y1="238" x2="1266" y2="238" stroke="#6b4b3b" stroke-width="4"/>
-
-          <!-- Quadro -->
-          <rect x="165" y="175" width="160" height="115" rx="6" fill="#231712" stroke="#5c4033" stroke-width="6"/>
-          <path d="M185 268 L235 215 L270 250 L292 228 L312 268 Z" fill="#f59e0b" opacity="0.28"/>
-
-          <!-- Cama -->
-          <rect x="135" y="340" width="440" height="135" rx="12" fill="#3a2a22"/>
-          <rect x="150" y="302" width="410" height="58" rx="14" fill="#4e382d"/>
-          <rect x="172" y="314" width="118" height="44" rx="10" fill="#d6c5b8"/>
-          <rect x="305" y="314" width="118" height="44" rx="10" fill="#d6c5b8"/>
-          <rect x="148" y="370" width="414" height="105" rx="10" fill="#9a3412" opacity="0.72"/>
-          <rect x="148" y="368" width="414" height="22" rx="6" fill="#fed7aa" opacity="0.65"/>
-
-          <!-- Criado-mudo -->
-          <rect x="600" y="378" width="76" height="92" rx="8" fill="#3a2a22" stroke="#5c4033" stroke-width="2"/>
-          <line x1="638" y1="344" x2="638" y2="378" stroke="#a8a29e" stroke-width="4"/>
-          <polygon points="614,346 662,346 650,316 626,316" fill="#fde68a" opacity="0.8"/>
-
-          <!-- Evaporadora Split suja / obstruída -->
-          <g transform="translate(520, 62)">
-            <rect x="0" y="0" width="400" height="106" rx="18" fill="#d6cfc7"/>
-            <rect x="14" y="14" width="372" height="6" rx="3" fill="#78716c" opacity="0.5"/>
-            <rect x="16" y="74" width="368" height="22" rx="5" fill="#292524"/>
-            <line x1="28" y1="82" x2="372" y2="82" stroke="#57534e" stroke-width="3"/>
-            <line x1="28" y1="89" x2="372" y2="89" stroke="#78716c" stroke-width="2.5"/>
-            <!-- Display -->
-            <rect x="308" y="34" width="64" height="28" rx="6" fill="#1c1917"/>
-            <text x="340" y="54" text-anchor="middle" fill="#fb923c" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">29°C</text>
-            <!-- LED alerta -->
-            <circle cx="288" cy="48" r="5" fill="#f59e0b"/>
-            <rect x="28" y="42" width="76" height="8" rx="4" fill="#78716c" opacity="0.6"/>
+          <!-- Janela com cidade abafada -->
+          <g transform="translate(990, 118)">
+            <rect x="0" y="0" width="335" height="252" rx="14" fill="#4a3126" stroke="#785645" stroke-width="6"/>
+            <rect x="14" y="14" width="307" height="224" rx="8" fill="url(#skyBefore)"/>
+            <rect x="24" y="128" width="46" height="110" fill="#291913"/>
+            <rect x="78" y="88" width="58" height="150" fill="#331f17"/>
+            <rect x="144" y="112" width="48" height="126" fill="#261712"/>
+            <rect x="200" y="66" width="66" height="172" fill="#382219"/>
+            <rect x="272" y="106" width="42" height="132" fill="#2c1b14"/>
+            <g fill="#fb923c" opacity="0.45">
+              <rect x="33" y="142" width="7" height="9" rx="1"/>
+              <rect x="92" y="104" width="8" height="10" rx="1"/>
+              <rect x="215" y="84" width="9" height="11" rx="1"/>
+              <rect x="284" y="128" width="7" height="9" rx="1"/>
+            </g>
+            <line x1="167" y1="14" x2="167" y2="238" stroke="#5c4033" stroke-width="5"/>
+            <path d="M14 14 H62 Q54 130 68 238 H14 Z" fill="#241510" opacity="0.82"/>
+            <path d="M321 14 H273 Q281 130 267 238 H321 Z" fill="#241510" opacity="0.82"/>
           </g>
 
-          <!-- Ar fraco / abafado -->
-          <g fill="none" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" opacity="0.45">
-            <path class="air-stream-slow" d="M620 174 C612 205, 602 224, 592 246"/>
-            <path class="air-stream-slow" d="M720 175 C720 206, 720 226, 720 250"/>
-            <path class="air-stream-slow" d="M820 174 C828 205, 838 224, 848 246"/>
+          <!-- Quadro -->
+          <g transform="translate(132, 168)">
+            <rect x="0" y="0" width="185" height="128" rx="8" fill="#21140e" stroke="#6b4b3b" stroke-width="6"/>
+            <rect x="14" y="14" width="157" height="100" rx="4" fill="#3b2116"/>
+            <circle cx="128" cy="52" r="18" fill="#f59e0b" opacity="0.4"/>
+            <path d="M14 114 L68 62 L112 96 L142 74 L171 114 Z" fill="#9a3412" opacity="0.65"/>
+          </g>
+
+          <!-- Cama -->
+          <g transform="translate(110, 296)">
+            <rect x="14" y="0" width="465" height="118" rx="14" fill="#3a2820" stroke="#5c4033" stroke-width="3"/>
+            <rect x="34" y="18" width="132" height="82" rx="8" fill="#493329"/>
+            <rect x="180" y="18" width="132" height="82" rx="8" fill="#493329"/>
+            <rect x="326" y="18" width="132" height="82" rx="8" fill="#493329"/>
+            <rect x="44" y="76" width="178" height="58" rx="16" fill="#d6c4b4"/>
+            <path d="M68 104 Q133 92 198 106" stroke="#8c7361" stroke-width="3" fill="none"/>
+            <rect x="242" y="76" width="178" height="58" rx="16" fill="#e2d3c5"/>
+            <path d="M266 104 Q331 92 396 106" stroke="#8c7361" stroke-width="3" fill="none"/>
+            <rect x="0" y="156" width="494" height="56" rx="10" fill="#231712"/>
+            <path d="M8 118 Q247 104 486 118 L494 186 Q247 196 0 186 Z" fill="url(#duvetWarm)"/>
+            <path d="M6 122 Q247 108 488 122 L490 146 Q247 134 4 146 Z" fill="#fed7aa" opacity="0.62"/>
+            <rect x="20" y="212" width="20" height="16" rx="3" fill="#140d0a"/>
+            <rect x="454" y="212" width="20" height="16" rx="3" fill="#140d0a"/>
+          </g>
+
+          <!-- Criado-mudo -->
+          <g transform="translate(632, 392)">
+            <rect x="42" y="42" width="28" height="44" rx="4" fill="#785645"/>
+            <path d="M18 44 L94 44 L76 6 L36 6 Z" fill="#fde68a" opacity="0.72"/>
+            <rect x="0" y="86" width="112" height="118" rx="10" fill="#3a2820" stroke="#5c4033" stroke-width="2"/>
+            <rect x="16" y="106" width="80" height="32" rx="5" fill="#231712"/>
+            <rect x="16" y="150" width="80" height="34" rx="5" fill="#231712"/>
+          </g>
+
+          <!-- Evaporadora Split suja -->
+          <g transform="translate(500, 56)">
+            <rect x="0" y="0" width="440" height="114" rx="20" fill="#cfc5b8" stroke="#8c7a6b" stroke-width="2"/>
+            <rect x="18" y="14" width="404" height="7" rx="3.5" fill="#78716c" opacity="0.55"/>
+            <rect x="18" y="78" width="404" height="26" rx="6" fill="#292524"/>
+            <line x1="34" y1="87" x2="406" y2="87" stroke="#9a3412" stroke-width="2.5" opacity="0.7"/>
+            <line x1="34" y1="96" x2="406" y2="96" stroke="#57534e" stroke-width="2"/>
+            <rect x="336" y="34" width="76" height="32" rx="7" fill="#1c1917"/>
+            <text x="374" y="56" text-anchor="middle" fill="#fb923c" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">29°C</text>
+            <circle cx="314" cy="50" r="5.5" fill="#f59e0b"/>
+            <text x="28" y="55" fill="#57534e" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4">SEM REVISÃO</text>
+          </g>
+
+          <!-- Calor fraco e partículas de poeira -->
+          <g fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round" opacity="0.45">
+            <path class="air-stream-slow" d="M610 176 C598 214, 588 238, 578 264"/>
+            <path class="air-stream-slow" d="M720 178 C720 218, 720 242, 720 272"/>
+            <path class="air-stream-slow" d="M830 176 C842 214, 852 238, 862 264"/>
+          </g>
+          <g fill="#fdba74">
+            <circle class="mote-warm" cx="560" cy="230" r="3"/>
+            <circle class="mote-warm" cx="715" cy="250" r="3.5"/>
+            <circle class="mote-warm" cx="845" cy="220" r="2.8"/>
           </g>
         </svg>
       </div>
@@ -991,6 +1224,33 @@
       </div>
     </div>
   </section>
+
+  <div class="faq-wrap">
+    <section aria-label="Dúvidas frequentes">
+      <div class="section-title">
+        <h2>Perguntas frequentes</h2>
+        <p>Detalhes práticos antes de agendar a visita em Nova Cruz - RN.</p>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>Qual a diferença entre limpeza simples e completa?</h3>
+          <p>A revisão completa alcança serpentina, turbina e calha com proteção do ambiente, reduzindo odor e recuperando a troca de calor.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Atendem modelos Inverter de várias marcas?</h3>
+          <p>Sim. O atendimento cobre Split convencional e Inverter, com conferência elétrica e de drenagem.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Como adiantar o retorno pelo WhatsApp?</h3>
+          <p>Informe o bairro em Nova Cruz, a capacidade aproximada em BTUs e se o objetivo é instalar, limpar ou diagnosticar.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Quando vale pedir manutenção corretiva?</h3>
+          <p>Em casos de ruído anormal, perda de rendimento, odor persistente ou desligamentos inesperados.</p>
+        </article>
+      </div>
+    </section>
+  </div>
 
   <div class="closing-wrap" id="contato">
     <section class="closing">
@@ -1017,7 +1277,7 @@
 
   <script>
     (function () {
-      /* Tema claro / escuro */
+      /* Tema claro / escuro com persistência local */
       const root = document.documentElement;
       const lightBtn = document.getElementById("theme-light");
       const darkBtn = document.getElementById("theme-dark");
@@ -1027,16 +1287,24 @@
         root.setAttribute("data-theme", isDark ? "dark" : "light");
         lightBtn.setAttribute("aria-pressed", String(!isDark));
         darkBtn.setAttribute("aria-pressed", String(isDark));
-        try { localStorage.setItem("eugenio_theme", theme); } catch (e) {}
+        try {
+          localStorage.setItem("eugenio_theme", theme);
+        } catch (err) {
+          /* Ignora bloqueio de armazenamento em navegação restrita */
+        }
       }
 
       let saved = "dark";
-      try { saved = localStorage.getItem("eugenio_theme") || "dark"; } catch (e) {}
+      try {
+        saved = localStorage.getItem("eugenio_theme") || "dark";
+      } catch (err) {
+        saved = "dark";
+      }
       setTheme(saved);
       lightBtn.addEventListener("click", () => setTheme("light"));
       darkBtn.addEventListener("click", () => setTheme("dark"));
 
-      /* Tilt suave no hero */
+      /* Tilt suave no quadro principal do hero */
       const tiltCard = document.getElementById("hero-tilt");
       if (tiltCard) {
         tiltCard.addEventListener("mousemove", (e) => {
@@ -1050,7 +1318,7 @@
         });
       }
 
-      /* Comparador arrastável 0% a 100% */
+      /* Comparador arrastável 0% a 100% em largura total */
       const stage = document.getElementById("compare-stage");
       let dragging = false;
 
