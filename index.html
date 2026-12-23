@@ -617,6 +617,13 @@
       background: rgba(15, 23, 42, 0.84);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.5);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    /* Oculta o selo "Depois" quando a divisória chega ao limite esquerdo (0% em "Antes") */
+    .compare-stage.hide-after .tag-after {
+      opacity: 0;
+      transform: translateY(-6px);
     }
 
     .divider-line {
@@ -705,6 +712,68 @@
 
     .closing p {
       color: var(--muted);
+    }
+
+    /* Seção jurídica afastada do conteúdo principal no rodapé */
+    .terms-wrap {
+      max-width: 1180px;
+      margin: 6.5rem auto 3.5rem;
+      padding: 2.75rem 1.35rem 0;
+      border-top: 1px dashed var(--line);
+    }
+
+    .terms-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #dc2626;
+      border-radius: 16px;
+      padding: 2rem 2.1rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .terms-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .terms-header h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .terms-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .terms-copy p {
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 0.95rem;
+    }
+
+    .terms-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-alert {
+      color: #ef4444;
+      font-weight: 700;
     }
 
     footer {
@@ -1261,6 +1330,29 @@
     </section>
   </div>
 
+  <section class="terms-wrap" id="termos" aria-label="Termos do Site">
+    <div class="terms-card">
+      <div class="terms-header">
+        <h2>Termos do Site</h2>
+        <span class="terms-badge">Copyright &amp; Proteção</span>
+      </div>
+      <div class="terms-copy">
+        <p>
+          © 2026 <strong class="term-alert">Eugênio Refrigerações</strong> (Nova Cruz — RN). Todos os <strong class="term-alert">direitos autorais</strong>, estruturas visuais, código-fonte HTML/CSS/JavaScript, ilustrações vetoriais, animações, textos técnicos e composições desta página são de titularidade exclusiva da administração do site.
+        </p>
+        <p>
+          É <strong class="term-alert">expressamente proibido copiar</strong>, clonar, espelhar, extrair por scraping, baixar em lote, modificar ou redistribuir qualquer parte deste site sem <strong class="term-alert">autorização prévia e por escrito</strong>. O <strong class="term-alert">roubo ou apropriação indevida</strong> de layout, estilos, scripts ou marcas viola a legislação aplicável de propriedade intelectual.
+        </p>
+        <p>
+          As fotografias de serviços enviadas para a pasta de mídia e os comparativos interativos integram o acervo institucional e <strong class="term-alert">não podem ser reutilizados</strong> em campanhas, anúncios, perfis ou portfólios de terceiros. Tentativas de <strong class="term-alert">reprodução não autorizada</strong> sujeitam o infrator às medidas civis e legais cabíveis.
+        </p>
+        <p>
+          O uso desta landing page destina-se exclusivamente à consulta de serviços de refrigeração em Nova Cruz e região. Ao navegar ou acionar o contato, você concorda em respeitar a <strong class="term-alert">integridade técnica</strong> do projeto e a <strong class="term-alert">vedação absoluta ao plágio</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <p>Eugênio Refrigerações • Nova Cruz, RN</p>
   </footer>
@@ -1326,6 +1418,7 @@
         const rect = stage.getBoundingClientRect();
         const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
         stage.style.setProperty("--split", pct.toFixed(2) + "%");
+        stage.classList.toggle("hide-after", pct <= 1.5);
       }
 
       stage.addEventListener("pointerdown", (e) => {
