@@ -516,9 +516,11 @@
       font-size: 0.93rem;
     }
 
-    /* Precisa de mais ajuda? + Ajuda rápida (HTML + CSS puro) */
+    /* Precisa de mais ajuda? + Ajuda rápida */
     .help-box {
-      background: var(--surface);
+      background:
+        radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.08), transparent 45%),
+        var(--surface);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 2.2rem 2rem;
@@ -587,17 +589,21 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      background: var(--wa);
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.92rem;
-      padding: 0.8rem 1.35rem;
+      padding: 0.84rem 1.45rem;
       border-radius: 10px;
-      transition: background 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
 
     .help-send-btn:hover {
-      background: var(--wa-hover);
+      filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
@@ -709,6 +715,37 @@
 
     .quick-help:has(input[name="servico"][value="Instalação"]:checked) .btu-label-install {
       display: inline;
+    }
+
+    .quick-help-footer {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .quick-help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--accent-2);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .quick-help-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-1px);
     }
 
     /* Comparador Full-Width */
@@ -1188,7 +1225,7 @@
           <p>Coloque aqui sua mensagem e envie diretamente o problema para o técnico</p>
         </div>
 
-        <form class="help-message-box" action="https://wa.me/558494291732" method="get" target="_blank" rel="noopener">
+        <form class="help-message-box" id="custom-help-form" action="https://wa.me/558494291732" method="get" target="_blank" rel="noopener">
           <label class="help-label" for="mensagem-tecnico">Mensagem personalizada</label>
           <textarea
             id="mensagem-tecnico"
@@ -1202,7 +1239,7 @@
           </div>
         </form>
 
-        <div class="quick-help">
+        <div class="quick-help" id="ajuda-rapida">
           <h3 class="quick-help-title">Ajuda rápida</h3>
           <p class="quick-help-sub">Marque as opções na ordem de prioridade para orientar o atendimento.</p>
 
@@ -1298,6 +1335,22 @@
                   <span>Barulho / Odor</span>
                 </label>
                 <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Não liga / Sem energia">
+                  <span>Não liga</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Gelo na serpentina">
+                  <span>Congelando</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Desarmando disjuntor">
+                  <span>Desarma disjuntor</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="sintoma" value="Controle não responde">
+                  <span>Controle / Sensor</span>
+                </label>
+                <label class="choice-chip">
                   <input type="radio" name="sintoma" value="Rotina / Sem falha">
                   <span>Rotina</span>
                 </label>
@@ -1320,6 +1373,19 @@
                 </label>
               </div>
             </div>
+          </div>
+
+          <div class="quick-help-footer">
+            <a
+              id="quick-help-whatsapp"
+              class="quick-help-btn"
+              href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio!%20Preciso%20de%20ajuda%20t%C3%A9cnica%20em%20Nova%20Cruz."
+              target="_blank"
+              rel="noopener"
+            >
+              Pedir ajuda ao técnico
+            </a>
+            <span class="help-note">Monta o resumo com as opções marcadas acima.</span>
           </div>
         </div>
       </div>
@@ -1532,16 +1598,25 @@
         Todo o conteúdo publicado nesta página — incluindo <span class="alert-red">direitos autorais</span>, layout, textos técnicos, animações interativas, ilustrações vetoriais, códigos HTML, CSS e JavaScript — pertence a <span class="alert-red">Eugênio Refrigerações</span> e é protegido pela legislação vigente de propriedade intelectual.
       </p>
       <p>
-        É <span class="alert-red">expressamente proibido copiar</span>, reproduzir, clonar, espelhar, baixar em massa, redistribuir ou reutilizar qualquer parte deste site em outros domínios, perfis comerciais, catálogos ou projetos de terceiros sem <span class="alert-red">autorização prévia e por escrito</span> do responsável técnico.
+        É <span class="alert-red">expressamente proibido copiar</span>, reproduzir, clonar, espelhar, baixar em massa, scraping automatizado, redistribuir ou reutilizar qualquer parte deste site em outros domínios, perfis comerciais, catálogos ou projetos de terceiros sem <span class="alert-red">autorização prévia e por escrito</span> do responsável técnico.
       </p>
       <p>
-        Também fica vedada a <span class="alert-red">apropriação indevida da marca</span>, da identidade visual, das fotografias de serviços reais ou da simulação comparativa aqui apresentada para induzir clientes ao erro ou simular vínculo profissional com a <span class="alert-red">Eugênio Refrigerações</span>.
+        Também fica vedada a <span class="alert-red">apropriação indevida da marca</span>, da identidade visual, das fotografias de serviços reais, da bancada de ajuda ou da simulação comparativa aqui apresentada para induzir clientes ao erro ou simular vínculo profissional com a <span class="alert-red">Eugênio Refrigerações</span>.
       </p>
       <p>
-        As informações técnicas sobre instalação, higienização e manutenção têm caráter informativo e orientativo; condições específicas de execução, peças e prazos são confirmadas diretamente no atendimento para <span class="alert-red">Nova Cruz</span>.
+        A remoção de rodapés, avisos de autoria, assinaturas técnicas ou alterações maliciosas no código-fonte com o objetivo de ocultar a origem do projeto constitui <span class="alert-red">violação grave</span> e será tratada como infração autônoma.
       </p>
       <p>
-        O descumprimento destas regras, incluindo <span class="alert-red">plágio ou uso não autorizado</span>, sujeita o infrator às medidas administrativas, cíveis e penais cabíveis, com preservação integral de registros de autoria e publicação.
+        As informações técnicas sobre instalação, higienização, diagnóstico e manutenção têm caráter informativo e orientativo; condições específicas de execução, peças, fluidos refrigerantes, garantias e prazos são confirmadas diretamente no atendimento para <span class="alert-red">Nova Cruz</span>.
+      </p>
+      <p>
+        Eventuais estimativas de BTUs, sintomas listados na ajuda rápida ou comparações visuais de desempenho não substituem a <span class="alert-red">avaliação presencial</span> do técnico no local, considerando carga térmica, rede elétrica e estado físico do equipamento.
+      </p>
+      <p>
+        O usuário que enviar mensagens ou solicitações compromete-se a fornecer dados verdadeiros e lícitos, sendo <span class="alert-red">proibido o envio de spam</span>, automações abusivas, tentativas de indisponibilidade ou conteúdos ofensivos pelos canais vinculados a esta página.
+      </p>
+      <p>
+        O descumprimento destas regras, incluindo <span class="alert-red">plágio ou uso não autorizado</span>, sujeita o infrator às medidas administrativas, cíveis e penais cabíveis, incluindo pedidos de remoção, indenização por danos materiais e morais e preservação integral de registros de autoria e publicação.
       </p>
     </div>
   </section>
@@ -1562,6 +1637,8 @@
 
   <script>
     (function () {
+      const WA_PHONE = "558494291732";
+
       const root = document.documentElement;
       const lightBtn = document.getElementById("theme-light");
       const darkBtn = document.getElementById("theme-dark");
@@ -1593,6 +1670,58 @@
         });
       }
 
+      /* Mensagem personalizada */
+      const customForm = document.getElementById("custom-help-form");
+      const customTextarea = document.getElementById("mensagem-tecnico");
+      if (customForm && customTextarea) {
+        customForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const raw = customTextarea.value.trim();
+          const text = raw || "Olá, Eugênio! Preciso de ajuda técnica em Nova Cruz.";
+          const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+          window.open(url, "_blank", "noopener");
+        });
+      }
+
+      /* Ajuda rápida */
+      const quickHelp = document.getElementById("ajuda-rapida");
+      const quickHelpLink = document.getElementById("quick-help-whatsapp");
+
+      function getCheckedValue(name, fallback) {
+        const el = quickHelp ? quickHelp.querySelector(`input[name="${name}"]:checked`) : null;
+        return el ? el.value : fallback;
+      }
+
+      function syncQuickHelp() {
+        if (!quickHelp || !quickHelpLink) return;
+        const servico = getCheckedValue("servico", "Limpeza");
+        const btus = getCheckedValue("btus", "9.000 BTUs");
+        const tipo = getCheckedValue("tipo", "Split Inverter");
+        const sintoma = getCheckedValue("sintoma", "Não gela");
+        const local = getCheckedValue("local", "Residência");
+
+        const btuLine = servico === "Instalação"
+          ? `Capacidade planejada: ${btus}`
+          : `Capacidade do aparelho: ${btus}`;
+
+        const msg = [
+          "Olá, Eugênio! Vim pela Ajuda rápida do site (Nova Cruz).",
+          `1. Serviço: ${servico}`,
+          `2. ${btuLine}`,
+          `3. Tipo: ${tipo}`,
+          `4. Sintoma/urgência: ${sintoma}`,
+          `5. Local: ${local}`
+        ].join("\n");
+
+        quickHelpLink.href = `https://wa.me/558494291732?text=${encodeURIComponent(msg)}`;
+      }
+
+      if (quickHelp) {
+        quickHelp.addEventListener("change", syncQuickHelp);
+        syncQuickHelp();
+      }
+
+      /* Comparador */
       const stage = document.getElementById("compare-stage");
       let dragging = false;
 
