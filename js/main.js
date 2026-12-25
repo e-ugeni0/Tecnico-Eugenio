@@ -1,8 +1,19 @@
 (function () {
   const WA_PHONE = "558494291732";
-  const areaName = document.body.dataset.area || "Hub Principal";
+  const areaName = document.body.dataset.area || "Eugênio Cruz";
 
-  /* Tema claro / escuro */
+  // 1. Barra de progresso de leitura
+  const bar = document.getElementById("scroll-progress");
+  function syncProgress() {
+    if (!bar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", syncProgress, { passive: true });
+  window.addEventListener("resize", syncProgress, { passive: true });
+  syncProgress();
+
+  // 2. Alternância de tema claro / escuro
   const root = document.documentElement;
   const lightBtn = document.getElementById("theme-light");
   const darkBtn = document.getElementById("theme-dark");
@@ -12,16 +23,21 @@
     root.setAttribute("data-theme", isDark ? "dark" : "light");
     if (lightBtn) lightBtn.setAttribute("aria-pressed", String(!isDark));
     if (darkBtn) darkBtn.setAttribute("aria-pressed", String(isDark));
-    try { localStorage.setItem("eugenio_theme", theme); } catch (e) {}
+    try {
+      localStorage.setItem("eugenio_cruz_theme", theme);
+    } catch (e) {}
   }
 
-  let saved = "dark";
-  try { saved = localStorage.getItem("eugenio_theme") || "dark"; } catch (e) {}
-  setTheme(saved);
+  let savedTheme = "dark";
+  try {
+    savedTheme = localStorage.getItem("eugenio_cruz_theme") || "dark";
+  } catch (e) {}
+  setTheme(savedTheme);
+
   if (lightBtn) lightBtn.addEventListener("click", () => setTheme("light"));
   if (darkBtn) darkBtn.addEventListener("click", () => setTheme("dark"));
 
-  /* Efeito 3D na foto principal */
+  // 3. Efeito tilt 3D na capa
   const tiltCard = document.getElementById("hero-tilt");
   if (tiltCard) {
     tiltCard.addEventListener("mousemove", (e) => {
@@ -35,42 +51,32 @@
     });
   }
 
-  /* Mensagem personalizada */
+  // 4. Formulário de mensagem personalizada -> WhatsApp
   const customForm = document.getElementById("custom-help-form");
   const customTextarea = document.getElementById("mensagem-tecnico");
   if (customForm && customTextarea) {
     customForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const raw = customTextarea.value.trim();
-      const text = raw || `Olá, Eugênio! Preciso de atendimento em ${areaName} (Nova Cruz).`;
-      const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
-      window.open(url, "_blank", "noopener");
+      const text =
+        customTextarea.value.trim() ||
+        `Olá, Eugênio Cruz! Preciso de atendimento em ${areaName} (Nova Cruz).`;
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
   }
 
-  /* Ajuda rápida dinâmica para qualquer subsite */
+  // 5. Ajuda rápida -> resumo automático no WhatsApp
   const quickHelp = document.getElementById("ajuda-rapida");
   const quickHelpLink = document.getElementById("quick-help-whatsapp");
 
   function syncQuickHelp() {
     if (!quickHelp || !quickHelpLink) return;
-    const steps = quickHelp.querySelectorAll(".quick-step");
-    const lines = [`Olá, Eugênio! Vim pela Ajuda rápida de *${areaName}* (Nova Cruz).`];
-
-    steps.forEach((step, idx) => {
-      const labelEl = step.querySelector(".step-question") || step.querySelector(".quick-step-head span:last-child");
+    const lines = [`Olá, Eugênio Cruz! Vim pela Ajuda rápida de *${areaName}* (Nova Cruz).`];
+    quickHelp.querySelectorAll(".quick-step").forEach((step, idx) => {
+      const labelEl = step.querySelector(".step-question, .step-q");
       const checked = step.querySelector("input:checked");
       if (!checked) return;
-
-      let questionText = labelEl ? labelEl.textContent.trim() : `Item ${idx + 1}`;
-      if (step.dataset.installLabel) {
-        const isInstall = quickHelp.querySelector('input[name="servico"][value="Instalação"]:checked');
-        if (isInstall) questionText = step.dataset.installLabel;
-      }
-
-      lines.push(`${idx + 1}. ${questionText} ${checked.value}`);
+      lines.push(`${idx + 1}. ${labelEl ? labelEl.textContent.trim() : "Item"}: ${checked.value}`);
     });
-
     quickHelpLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
@@ -79,24 +85,30 @@
     syncQuickHelp();
   }
 
-  /* Comparador RT OFF / RT ON (usado em /refrigeracoes/) */
+  // 6. Comparador interativo ↔ (ponteiro + teclado)
   const stage = document.getElementById("compare-stage");
   if (stage) {
     let dragging = false;
+    let currentSplit = 50;
 
     function setSplit(pct) {
-      const clamped = Math.max(0, Math.min(100, pct));
-      stage.style.setProperty("--split", clamped.toFixed(2) + "%");
-      stage.classList.toggle("hide-after", clamped >= 98.5);
-      stage.classList.toggle("hide-before", clamped <= 1.5);
+      currentSplit = Math.max(0, Math.min(100, pct));
+      stage.style.setProperty("--split", currentSplit.toFixed(2) + "%");
+      stage.classList.toggle("hide-after", currentSplit >= 98.5);
+      stage.classList.toggle("hide-before", currentSplit <= 1.5);
+      stage.setAttribute("aria-valuenow", String(Math.round(currentSplit)));
     }
 
     function updateFromPointer(clientX) {
-      const rect = stage.getBoundingClientRect();
-      const pct = ((clientX - rect.left) / rect.width) * 100;
-      setSplit(pct);
+      const r = stage.getBoundingClientRect();
+      if (r.width <= 0) return;
+      setSplit(((clientX - r.left) / r.width) * 100);
     }
 
+    stage.setAttribute("tabindex", stage.getAttribute("tabindex") || "0");
+    stage.setAttribute("role", stage.getAttribute("role") || "slider");
+    stage.setAttribute("aria-valuemin", "0");
+    stage.setAttribute("aria-valuemax", "100");
     setSplit(50);
 
     stage.addEventListener("pointerdown", (e) => {
@@ -104,14 +116,25 @@
       stage.setPointerCapture(e.pointerId);
       updateFromPointer(e.clientX);
     });
-
     stage.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       updateFromPointer(e.clientX);
     });
-
     stage.addEventListener("pointerup", () => {
       dragging = false;
+    });
+    stage.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setSplit(currentSplit - 5);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setSplit(currentSplit + 5);
+      }
     });
   }
 })();
