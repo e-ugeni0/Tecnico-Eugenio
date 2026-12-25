@@ -4,86 +4,1280 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eugênio Cruz | Elétrica Residencial em Nova Cruz - RN</title>
+  <meta name="description" content="Eugênio Cruz em Nova Cruz - RN: instalação, manutenção, reparos, quadros de distribuição e aumento de carga em elétrica residencial.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
   <style>
-    :root, html[data-theme="dark"] {
-      --bg: #120b24; --surface: #1d1238; --surface-2: #2a1952;
-      --accent: #7c3aed; --accent-2: #a78bfa;
-      --header-bg: rgba(18, 11, 36, 0.92);
+    :root {
+      --bg: #0c0719;
+      --bg-deep: #06030e;
+      --surface: #170e2e;
+      --surface-2: #221544;
+      --surface-3: #2e1d5c;
+      --ink: #f7f4ff;
+      --muted: #c2b4e6;
+      --line: rgba(167, 139, 250, 0.2);
+      --line-strong: rgba(167, 139, 250, 0.46);
+      --accent: #7c3aed;
+      --accent-bright: #a78bfa;
+      --volt: #ddd6fe;
+      --warn: #fb923c;
+      --header-bg: rgba(12, 7, 25, 0.9);
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
+
     html[data-theme="light"] {
-      --bg: #f5f3ff; --surface: #ffffff; --surface-2: #ede9fe;
-      --accent: #6d28d9; --accent-2: #7c3aed;
-      --header-bg: rgba(255, 255, 255, 0.95);
+      --bg: #f5f3ff;
+      --bg-deep: #ebe5ff;
+      --surface: #ffffff;
+      --surface-2: #ede9fe;
+      --surface-3: #ddd6fe;
+      --ink: #170f2e;
+      --muted: #58487d;
+      --line: rgba(109, 40, 217, 0.18);
+      --line-strong: rgba(109, 40, 217, 0.44);
+      --accent: #6d28d9;
+      --accent-bright: #7c3aed;
+      --volt: #5b21b6;
+      --warn: #ea580c;
+      --header-bg: rgba(255, 255, 255, 0.93);
+      --shadow: 0 20px 46px rgba(23, 15, 46, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(124, 58, 237, 0.22), transparent 44%),
+        radial-gradient(circle at 14% 72%, rgba(167, 139, 250, 0.14), transparent 50%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--volt), var(--accent-bright));
+      box-shadow: 0 0 14px rgba(167, 139, 250, 0.75);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.85rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-gem {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--volt), var(--accent));
+      transform: rotate(45deg);
+      box-shadow: 0 0 16px rgba(167, 139, 250, 0.65);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent-bright);
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+      height: 36px;
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 30px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .hero {
+      position: relative;
+      padding: 4.6rem 1.4rem 4.2rem;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto;
+      height: 520px;
+      background:
+        radial-gradient(ellipse at 74% 38%, rgba(124, 58, 237, 0.28), transparent 58%),
+        radial-gradient(ellipse at 20% 70%, rgba(167, 139, 250, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .back-link:hover {
+      color: var(--accent-bright);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid var(--line-strong);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.35rem, 4.7vw, 4rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--volt), var(--accent-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin-top: 1.15rem;
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.38);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .pill {
+      padding: 0.64rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      perspective: 1000px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card img[data-empty="true"] {
+      opacity: 0;
+    }
+
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(124, 58, 237, 0.36), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.24), transparent 55%),
+        var(--surface-2);
+    }
+
+    .hero-fallback strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.22rem;
+    }
+
+    .hero-fallback span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 4.2rem 1.4rem 1.8rem;
+    }
+
+    section {
+      margin-bottom: 5.2rem;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 68ch;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-head h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.85rem, 3.3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 4.4rem;
+    }
+
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .spec-card small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-bright);
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .spec-card strong {
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 2rem 1.65rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid var(--line-strong);
+      color: var(--accent-bright);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .gallery-frame {
+      position: relative;
+      height: 270px;
+      background: var(--surface-2);
+    }
+
+    .gallery-frame img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-frame img[data-empty="true"] {
+      opacity: 0;
+    }
+
+    .gallery-placeholder {
+      position: absolute;
+      inset: 0.75rem;
+      z-index: 1;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .gallery-meta {
+      padding: 1.15rem 1.3rem;
+    }
+
+    .gallery-meta figcaption {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .gallery-meta p {
+      color: var(--muted);
+      font-size: 0.89rem;
+      margin-top: 0.25rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .faq-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.55rem 1.65rem;
+    }
+
+    .faq-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .faq-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .help-box {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(124, 58, 237, 0.16), transparent 45%),
+        var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 2.3rem 2.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .help-header {
+      max-width: 66ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .help-header h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      letter-spacing: -0.03em;
+    }
+
+    .help-header p {
+      color: var(--muted);
+      margin-top: 0.45rem;
+    }
+
+    .help-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .help-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .help-textarea {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.95rem 1.05rem;
+      outline: none;
+    }
+
+    .help-textarea:focus {
+      border-color: var(--accent-bright);
+    }
+
+    .help-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .help-btn {
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.84rem 1.45rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .help-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .quick-help {
+      border-top: 1px solid var(--line);
+      padding-top: 1.8rem;
+    }
+
+    .quick-help h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .quick-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .quick-step {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .quick-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.24);
+      color: var(--accent-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+    }
+
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip span {
+      padding: 0.45rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chip input:checked + span {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .quick-footer {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .quick-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--accent-bright);
+      border-radius: 10px;
+      padding: 0.82rem 1.45rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .compare-section {
+      width: 100%;
+      margin: 0 0 5.4rem;
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100vw;
+      left: 50%;
+      transform: translateX(-50%);
+      height: clamp(360px, 56vw, 620px);
+      overflow: hidden;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      user-select: none;
+      touch-action: none;
+      --split: 50%;
+      cursor: ew-resize;
+    }
+
+    .room-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .room-before {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+
+    .room-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pulse-stream {
+      stroke-dasharray: 12 10;
+      animation: pulseFlow 1.5s linear infinite;
+    }
+
+    .pulse-stream-slow {
+      stroke-dasharray: 8 14;
+      animation: pulseFlow 3.4s linear infinite;
+    }
+
+    @keyframes pulseFlow {
+      from { stroke-dashoffset: 44; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .compare-tag {
+      position: absolute;
+      top: 18px;
+      z-index: 4;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .tag-before {
+      left: 18px;
+      background: rgba(24, 14, 10, 0.86);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.48);
+    }
+
+    .tag-after {
+      right: 18px;
+      background: rgba(18, 10, 42, 0.86);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.55);
+    }
+
+    .compare-stage.hide-after .tag-after,
+    .compare-stage.hide-before .tag-before {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    .divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 3px;
+      background: #fff;
+      transform: translateX(-50%);
+      z-index: 6;
+      box-shadow: 0 0 20px rgba(167, 139, 250, 0.85);
+      pointer-events: none;
+    }
+
+    .divider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: #fff;
+      color: #170e2e;
+      font-weight: 800;
+      font-size: 1.08rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 1.7rem 1.25rem 5.8rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.92rem 1.35rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.38);
+    }
+
+    .whatsapp-float:hover {
+      background: var(--wa-hover);
+    }
+
+    @media (max-width: 1020px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner,
+      .services-grid,
+      .gallery-grid,
+      .faq-grid,
+      .quick-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body data-area="Elétrica Residencial">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <header>
-    <nav class="nav">
-      <a class="brand" href="../"><span class="brand-dot"></span><span class="brand-text"><strong>Eugênio Cruz</strong><span>Elétrica • Nova Cruz</span></span></a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="../">
+        <span class="brand-gem" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Eugênio Cruz</strong>
+          <span>Elétrica • Nova Cruz</span>
+        </span>
+      </a>
+
       <div class="nav-right">
         <ul class="nav-links">
           <li><a href="../">Início</a></li>
           <li><a href="../refrigeracoes/">Refrigerações</a></li>
           <li><a href="../cameras/">Câmeras</a></li>
-          <li><a class="active" href="../eletrica/">Elétrica</a></li>
+          <li><a class="active" href="./">Elétrica</a></li>
           <li><a href="../placas-solares/">Placas Solares</a></li>
         </ul>
-        <div class="theme-switch">
-          <button class="theme-btn" id="theme-light" type="button" aria-pressed="false">☀</button>
-          <button class="theme-btn" id="theme-dark" type="button" aria-pressed="true">☾</button>
+
+        <div class="theme-switch" role="group" aria-label="Alternar tema">
+          <button class="theme-btn" id="theme-light" type="button" aria-pressed="false" title="Tema claro">☀</button>
+          <button class="theme-btn" id="theme-dark" type="button" aria-pressed="true" title="Tema escuro">☾</button>
         </div>
       </div>
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="topo">
     <div class="hero-inner">
       <div>
-        <a class="breadcrumb" href="../">← Voltar ao início</a>
-        <div class="kicker">Elétrica residencial • Nova Cruz, RN</div>
-        <h1>Circuitos firmes.<br>Energia <span class="accent">sem desarmes.</span></h1>
-        <p>Instalação, Manutenção, Reparos, Quadros de distribuição e Aumento de carga com Eugênio Cruz.</p>
+        <a class="back-link" href="../">← Voltar ao início</a>
+        <div class="kicker">⚡ Elétrica residencial • Nova Cruz, RN</div>
+        <h1>Circuitos firmes.<br>Energia <span>sem desarmes.</span></h1>
+        <p>
+          Instalação, manutenção, reparos, quadros de distribuição e aumento de carga executados por Eugênio Cruz em Nova Cruz, com foco em segurança e estabilidade.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#interativo">Testar comparador ↔</a>
+          <span class="pill">Quadros e disjuntores</span>
+          <span class="pill">Circuitos dedicados</span>
+        </div>
       </div>
+
       <div class="hero-visual">
-        <div class="hero-photo-card" id="hero-tilt">
-          <img src="../img/eletrica.jpg" alt="Elétrica Eugênio Cruz" onload="this.dataset.empty='false'" onerror="this.dataset.empty='true'" data-empty="true">
-          <div class="photo-fallback"><strong>Eugênio Cruz • Elétrica</strong><span>Quadros • Cargas • Reparos</span></div>
+        <div class="hero-card" id="hero-tilt">
+          <img
+            src="../img/eletrica.jpg"
+            alt="Elétrica residencial Eugênio Cruz em Nova Cruz"
+            onload="this.dataset.empty='false'"
+            onerror="this.dataset.empty='true'"
+            data-empty="true"
+          >
+          <div class="hero-fallback">
+            <strong>Eugênio Cruz • Elétrica</strong>
+            <span>Foto principal: ../img/eletrica.jpg</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <main>
+    <div class="specs-grid">
+      <div class="spec-card"><small>Praça</small><strong>Nova Cruz</strong></div>
+      <div class="spec-card"><small>Distribuição</small><strong>Quadros e proteção</strong></div>
+      <div class="spec-card"><small>Cargas</small><strong>Circuitos e ampliação</strong></div>
+      <div class="spec-card"><small>Contato</small><strong>Direto com Eugênio Cruz</strong></div>
+    </div>
+
     <section id="servicos">
-      <div class="section-title"><h2>Serviços de Elétrica</h2></div>
+      <div class="section-head">
+        <h2>Serviços de Elétrica Residencial</h2>
+        <p>Frentes essenciais para montar, revisar, corrigir e ampliar a rede elétrica do imóvel.</p>
+      </div>
+
       <div class="services-grid">
-        <article class="service-card"><div class="num-badge">1</div><h3>Instalação</h3><p>Montagem de pontos, iluminação, tomadas, chuveiros e circuitos dedicados.</p></article>
-        <article class="service-card"><div class="num-badge">2</div><h3>Manutenção</h3><p>Reaperto de bornes, revisão preventiva e balanceamento da rede.</p></article>
-        <article class="service-card"><div class="num-badge">3</div><h3>Reparos</h3><p>Correção de curtos, disjuntores desarmando, aquecimento e mau contato.</p></article>
-        <article class="service-card"><div class="num-badge">4</div><h3>Quadros de distribuição</h3><p>Organização, troca de disjuntores, identificação e proteção elétrica.</p></article>
-        <article class="service-card"><div class="num-badge">5</div><h3>Aumento de carga</h3><p>Adequação de fiação e proteção para novos aparelhos e splits.</p></article>
+        <article class="service-card"><div class="badge">1</div><h3>Instalação</h3><p>Montagem de pontos, tomadas, iluminação, chuveiros e circuitos dedicados para splits.</p></article>
+        <article class="service-card"><div class="badge">2</div><h3>Manutenção</h3><p>Reaperto de bornes, inspeção preventiva, balanceamento de fases e revisão geral.</p></article>
+        <article class="service-card"><div class="badge">3</div><h3>Reparos</h3><p>Identificação e correção de curtos, disjuntores desarmando, aquecimento e mau contato.</p></article>
+        <article class="service-card"><div class="badge">4</div><h3>Quadros de distribuição</h3><p>Organização de barramentos, troca de disjuntores, identificação clara e proteção.</p></article>
+        <article class="service-card"><div class="badge">5</div><h3>Aumento de carga</h3><p>Dimensionamento de cabos e proteções para suportar novos equipamentos sem sobrecarga.</p></article>
+        <article class="service-card"><div class="badge">6</div><h3>Atendimento Local</h3><p>Visita técnica direta em Nova Cruz com diagnóstico objetivo antes da execução.</p></article>
+      </div>
+    </section>
+
+    <section id="trabalhos">
+      <div class="section-head">
+        <h2>Trabalhos Realizados</h2>
+        <p>Registros de montagem de quadros, revisão de circuitos e adequação de cargas.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="gallery-frame">
+            <img src="../img/eletrica-quadro.jpg" alt="Quadros de distribuição" onload="this.dataset.empty='false'" onerror="this.dataset.empty='true'" data-empty="true">
+            <div class="gallery-placeholder"><strong>Quadros de distribuição</strong><span>../img/eletrica-quadro.jpg</span></div>
+          </div>
+          <div class="gallery-meta"><figcaption>Quadros de distribuição</figcaption><p>Disjuntores identificados e conexões firmes.</p></div>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-frame">
+            <img src="../img/eletrica-carga.jpg" alt="Aumento de carga" onload="this.dataset.empty='false'" onerror="this.dataset.empty='true'" data-empty="true">
+            <div class="gallery-placeholder"><strong>Aumento de carga</strong><span>../img/eletrica-carga.jpg</span></div>
+          </div>
+          <div class="gallery-meta"><figcaption>Aumento de carga</figcaption><p>Circuitos dimensionados para novos aparelhos.</p></div>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-frame">
+            <img src="../img/eletrica-reparos.jpg" alt="Instalação e reparos" onload="this.dataset.empty='false'" onerror="this.dataset.empty='true'" data-empty="true">
+            <div class="gallery-placeholder"><strong>Instalação e reparos</strong><span>../img/eletrica-reparos.jpg</span></div>
+          </div>
+          <div class="gallery-meta"><figcaption>Instalação e reparos</figcaption><p>Correção de falhas, tomadas e iluminação.</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="duvidas">
+      <div class="section-head">
+        <h2>Perguntas Frequentes</h2>
+        <p>Orientações rápidas antes de agendar o serviço em Nova Cruz.</p>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-card"><h3>Quando pedir aumento de carga?</h3><p>Quando você adiciona ar-condicionado, chuveiro de maior potência ou novos pontos e a rede passa a oscilar ou desarmar.</p></article>
+        <article class="faq-card"><h3>O que fazer se o disjuntor desarma direto?</h3><p>Desligue os aparelhos de maior consumo, evite improvisos e solicite diagnóstico para verificar curto, fuga ou subdimensionamento.</p></article>
+        <article class="faq-card"><h3>Vocês reorganizam quadros antigos?</h3><p>Sim. Fazemos revisão, troca de disjuntores, separação de circuitos e identificação no quadro de distribuição.</p></article>
+        <article class="faq-card"><h3>Como agilizar o orçamento?</h3><p>Use a ajuda rápida abaixo para informar o tipo de serviço, carga envolvida e urgência.</p></article>
       </div>
     </section>
 
     <section id="mais-ajuda">
       <div class="help-box">
-        <div class="help-header"><h2>Precisa de mais ajuda?</h2><p>Envie sua mensagem diretamente para Eugênio Cruz</p></div>
-        <form class="help-message-box" id="custom-help-form" action="https://wa.me/558494291732" method="get" target="_blank" rel="noopener">
+        <div class="help-header">
+          <h2>Precisa de mais ajuda?</h2>
+          <p>Envie sua mensagem diretamente para Eugênio Cruz ou monte o resumo na ajuda rápida.</p>
+        </div>
+
+        <form class="help-form" id="custom-help-form" action="https://wa.me/558494291732" method="get" target="_blank" rel="noopener">
           <label class="help-label" for="mensagem-tecnico">Mensagem personalizada</label>
-          <textarea id="mensagem-tecnico" name="text" class="help-textarea" placeholder="Ex.: Preciso de aumento de carga e revisão no quadro em Nova Cruz."></textarea>
-          <div class="help-send-row"><button type="submit" class="help-send-btn">Enviar mensagem ao técnico</button></div>
+          <textarea id="mensagem-tecnico" name="text" class="help-textarea" placeholder="Ex.: Preciso de aumento de carga e revisão no quadro de distribuição em Nova Cruz."></textarea>
+          <div class="help-row">
+            <button type="submit" class="help-btn">Enviar mensagem ao técnico</button>
+            <span class="help-note">Abre o WhatsApp com a mensagem digitada.</span>
+          </div>
         </form>
+
+        <div class="quick-help" id="ajuda-rapida">
+          <h3>Ajuda rápida</h3>
+          <p class="help-note">Marque as opções para montar o resumo automático.</p>
+
+          <div class="quick-steps">
+            <div class="quick-step">
+              <div class="quick-head"><span class="step-num">1</span><span class="step-q">Serviço</span></div>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="servico" value="Instalação" checked><span>Instalação</span></label>
+                <label class="chip"><input type="radio" name="servico" value="Manutenção"><span>Manutenção</span></label>
+                <label class="chip"><input type="radio" name="servico" value="Reparos"><span>Reparos</span></label>
+                <label class="chip"><input type="radio" name="servico" value="Quadros de distribuição"><span>Quadros de distribuição</span></label>
+                <label class="chip"><input type="radio" name="servico" value="Aumento de carga"><span>Aumento de carga</span></label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-head"><span class="step-num">2</span><span class="step-q">Foco da rede</span></div>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="rede" value="Ar-condicionado" checked><span>Ar-condicionado</span></label>
+                <label class="chip"><input type="radio" name="rede" value="Chuveiro elétrico"><span>Chuveiro</span></label>
+                <label class="chip"><input type="radio" name="rede" value="Tomadas e iluminação"><span>Tomadas / Luz</span></label>
+                <label class="chip"><input type="radio" name="rede" value="Quadro geral"><span>Quadro geral</span></label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-head"><span class="step-num">3</span><span class="step-q">Sintoma atual</span></div>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="sintoma" value="Desarmando disjuntor" checked><span>Desarmando</span></label>
+                <label class="chip"><input type="radio" name="sintoma" value="Aquecimento / Mau contato"><span>Aquecimento</span></label>
+                <label class="chip"><input type="radio" name="sintoma" value="Sem energia em parte do imóvel"><span>Sem energia</span></label>
+                <label class="chip"><input type="radio" name="sintoma" value="Ampliação / Obra"><span>Ampliação</span></label>
+              </div>
+            </div>
+
+            <div class="quick-step">
+              <div class="quick-head"><span class="step-num">4</span><span class="step-q">Urgência</span></div>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="urgencia" value="Urgente" checked><span>Urgente</span></label>
+                <label class="chip"><input type="radio" name="urgencia" value="Agendar na semana"><span>Na semana</span></label>
+                <label class="chip"><input type="radio" name="urgencia" value="Orçamento"><span>Orçamento</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-footer">
+            <a id="quick-help-whatsapp" class="quick-btn" href="https://wa.me/558494291732" target="_blank" rel="noopener">Pedir ajuda ao técnico</a>
+            <span class="help-note">Envia o resumo selecionado para Eugênio Cruz.</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer><p>Eugênio Cruz • Elétrica • Nova Cruz, RN</p></footer>
-  <a class="whatsapp-float" href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio%20Cruz!%20Gostaria%20de%20atendimento%20em%20El%C3%A9trica." target="_blank" rel="noopener">Contatar o profissional</a>
-  <script src="../js/main.js"></script>
+  <section class="compare-section" id="interativo">
+    <div class="section-head">
+      <h2>Antes e Depois</h2>
+      <p>Arraste a seta ↔ de ponta a ponta para comparar um quadro sobrecarregado com uma distribuição organizada.</p>
+    </div>
+
+    <div class="compare-stage" id="compare-stage" style="--split: 50%;" role="region" aria-label="Comparador antes e depois do quadro elétrico">
+      <div class="room-layer">
+        <span class="compare-tag tag-after">Depois • Carga equilibrada</span>
+        <svg class="room-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgAfter" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#140b2b"/><stop offset="100%" stop-color="#090514"/></linearGradient>
+            <radialGradient id="violetGlow" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.28"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1440" height="620" fill="url(#bgAfter)"/>
+          <rect width="1440" height="620" fill="url(#violetGlow)"/>
+          <rect x="440" y="95" width="560" height="430" rx="22" fill="#1d1238" stroke="#a78bfa" stroke-width="4"/>
+          <rect x="480" y="140" width="480" height="340" rx="14" fill="#0d081c" stroke="#5b21b6" stroke-width="2"/>
+          <g fill="#7c3aed" opacity="0.9">
+            <rect x="520" y="185" width="76" height="110" rx="8"/><rect x="612" y="185" width="76" height="110" rx="8"/>
+            <rect x="704" y="185" width="76" height="110" rx="8"/><rect x="796" y="185" width="76" height="110" rx="8"/>
+            <rect x="888" y="185" width="36" height="110" rx="6"/>
+          </g>
+          <g fill="#a78bfa" opacity="0.72">
+            <rect x="520" y="335" width="110" height="96" rx="8"/><rect x="650" y="335" width="110" height="96" rx="8"/>
+            <rect x="780" y="335" width="144" height="96" rx="8"/>
+          </g>
+          <g fill="none" stroke="#ddd6fe" stroke-width="3" stroke-linecap="round">
+            <path class="pulse-stream" d="M180 230 H440"/><path class="pulse-stream" d="M180 310 H440"/><path class="pulse-stream" d="M180 390 H440"/>
+            <path class="pulse-stream" d="M1000 230 H1260"/><path class="pulse-stream" d="M1000 310 H1260"/><path class="pulse-stream" d="M1000 390 H1260"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="room-layer room-before">
+        <span class="compare-tag tag-before">Antes • Sobrecarga e desarmes</span>
+        <svg class="room-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgBefore" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b1710"/><stop offset="100%" stop-color="#140b08"/></linearGradient>
+          </defs>
+          <rect width="1440" height="620" fill="url(#bgBefore)"/>
+          <rect x="440" y="95" width="560" height="430" rx="22" fill="#291913" stroke="#9a3412" stroke-width="4"/>
+          <rect x="480" y="140" width="480" height="340" rx="14" fill="#170e0b" stroke="#5c2d1c" stroke-width="2"/>
+          <g fill="none" stroke="#fb923c" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+            <path class="pulse-stream-slow" d="M510 210 Q640 360 740 220 T930 390"/>
+            <path class="pulse-stream-slow" d="M520 390 Q690 190 810 380 T925 230"/>
+            <path class="pulse-stream-slow" d="M180 280 Q320 240 440 300"/>
+            <path class="pulse-stream-slow" d="M1000 300 Q1140 350 1260 280"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="divider-line">
+        <div class="divider-handle" aria-hidden="true">↔</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Eugênio Cruz • Elétrica Residencial • Nova Cruz, RN • <a href="../#termos">Termos do Site</a></p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio%20Cruz!%20Vi%20a%20p%C3%A1gina%20de%20El%C3%A9trica%20Residencial%20e%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o." target="_blank" rel="noopener">
+    Contatar o profissional
+  </a>
+
+  <script>
+    (function () {
+      const WA_PHONE = "558494291732";
+
+      const bar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      }, { passive: true });
+
+      const root = document.documentElement;
+      const lightBtn = document.getElementById("theme-light");
+      const darkBtn = document.getElementById("theme-dark");
+      function setTheme(theme) {
+        const isDark = theme === "dark";
+        root.setAttribute("data-theme", isDark ? "dark" : "light");
+        if (lightBtn) lightBtn.setAttribute("aria-pressed", String(!isDark));
+        if (darkBtn) darkBtn.setAttribute("aria-pressed", String(isDark));
+        try { localStorage.setItem("eugenio_cruz_theme", theme); } catch (e) {}
+      }
+      let saved = "dark";
+      try { saved = localStorage.getItem("eugenio_cruz_theme") || "dark"; } catch (e) {}
+      setTheme(saved);
+      if (lightBtn) lightBtn.addEventListener("click", () => setTheme("light"));
+      if (darkBtn) darkBtn.addEventListener("click", () => setTheme("dark"));
+
+      const tilt = document.getElementById("hero-tilt");
+      if (tilt) {
+        tilt.addEventListener("mousemove", (e) => {
+          const r = tilt.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          tilt.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+        });
+        tilt.addEventListener("mouseleave", () => {
+          tilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+      }
+
+      const form = document.getElementById("custom-help-form");
+      const textarea = document.getElementById("mensagem-tecnico");
+      if (form && textarea) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const msg = textarea.value.trim() || "Olá, Eugênio Cruz! Preciso de atendimento em Elétrica Residencial (Nova Cruz).";
+          window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        });
+      }
+
+      const quick = document.getElementById("ajuda-rapida");
+      const quickLink = document.getElementById("quick-help-whatsapp");
+      function syncQuick() {
+        if (!quick || !quickLink) return;
+        const lines = ["Olá, Eugênio Cruz! Vim pela Ajuda rápida de *Elétrica Residencial* (Nova Cruz)."];
+        quick.querySelectorAll(".quick-step").forEach((step, i) => {
+          const q = step.querySelector(".step-q");
+          const c = step.querySelector("input:checked");
+          if (c) lines.push(`${i + 1}. ${q ? q.textContent.trim() : "Item"}: ${c.value}`);
+        });
+        quickLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+      }
+      if (quick) {
+        quick.addEventListener("change", syncQuick);
+        syncQuick();
+      }
+
+      const stage = document.getElementById("compare-stage");
+      if (stage) {
+        let dragging = false;
+        function setSplit(pct) {
+          const clamped = Math.max(0, Math.min(100, pct));
+          stage.style.setProperty("--split", clamped.toFixed(2) + "%");
+          stage.classList.toggle("hide-after", clamped >= 98.5);
+          stage.classList.toggle("hide-before", clamped <= 1.5);
+        }
+        setSplit(50);
+        stage.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          stage.setPointerCapture(e.pointerId);
+          const r = stage.getBoundingClientRect();
+          setSplit(((e.clientX - r.left) / r.width) * 100);
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const r = stage.getBoundingClientRect();
+          setSplit(((e.clientX - r.left) / r.width) * 100);
+        });
+        stage.addEventListener("pointerup", () => { dragging = false; });
+      }
+    })();
+  </script>
 </body>
 </html>
