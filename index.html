@@ -3,1009 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eugênio Refrigerações | Refrigeração Técnica em Nova Cruz - RN</title>
-  <meta name="description" content="Instalação, higienização, diagnóstico e manutenção de ar-condicionado Split e Inverter em Nova Cruz - RN.">
-  <meta property="og:title" content="Eugênio Refrigerações — Nova Cruz, RN">
-  <meta property="og:description" content="Serviços técnicos de refrigeração residencial e comercial em Nova Cruz - RN.">
-  <meta property="og:type" content="website">
-
+  <title>Eugênio Soluções Técnicas | Refrigeração, Câmeras, Elétrica e Energia Solar em Nova Cruz - RN</title>
+  <meta name="description" content="Hub técnico em Nova Cruz - RN: refrigeração, instalação de câmeras, elétrica residencial e limpeza de placas solares.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #090a0f;
-      --surface: #11131d;
-      --surface-2: #171a27;
-      --ink: #f5f7fb;
-      --muted: #a1a8b8;
-      --line: #262a3c;
-      --accent: #7c3aed;
-      --accent-2: #38bdf8;
-      --ok: #22c55e;
-      --danger-text: #ff3b4e;
-      --header-bg: rgba(9, 10, 15, 0.92);
-      --header-line: rgba(255, 255, 255, 0.09);
-      --wa: #15803d;
-      --wa-hover: #166534;
-    }
-
-    html[data-theme="light"] {
-      --bg: #f3f6fa;
-      --surface: #ffffff;
-      --surface-2: #eaf0f6;
-      --ink: #0b1422;
-      --muted: #4b5b70;
-      --line: #d6dfe9;
-      --accent: #6d28d9;
-      --accent-2: #0284c7;
-      --ok: #16a34a;
-      --danger-text: #c81e2b;
-      --header-bg: rgba(255, 255, 255, 0.94);
-      --header-line: rgba(11, 20, 34, 0.09);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    /* Header alinhado */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--header-line);
-    }
-
-    .nav {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.85rem 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      background: var(--accent);
-      transform: rotate(45deg);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand strong {
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      display: inline-flex;
-      align-items: center;
-      height: 36px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-    }
-
-    .theme-switch {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-
-    .theme-btn {
-      width: 32px;
-      height: 30px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .theme-btn[aria-pressed="true"] {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .theme-btn svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
-    /* Hero */
-    .hero {
-      background:
-        radial-gradient(circle at 78% 35%, rgba(124, 58, 237, 0.24), transparent 48%),
-        radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.12), transparent 52%),
-        var(--bg);
-      padding: 4.8rem 1.35rem 4.2rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.94fr);
-      gap: 2.6rem;
-      align-items: center;
-    }
-
-    .kicker {
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.4rem, 4.7vw, 4rem);
-      line-height: 1.03;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-    }
-
-    .hero h1 .accent {
-      color: var(--accent);
-    }
-
-    .hero p {
-      margin-top: 1.25rem;
-      color: var(--muted);
-      font-size: 1.02rem;
-      max-width: 52ch;
-    }
-
-    .hero-meta {
-      margin-top: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    .pill {
-      padding: 0.58rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .hero-visual {
-      perspective: 900px;
-    }
-
-    .hero-photo-card {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      aspect-ratio: 4 / 3;
-      transform-style: preserve-3d;
-      transition: transform 0.14s ease-out;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-photo-card img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-photo-card img[data-empty="true"] {
-      opacity: 0;
-    }
-
-    .photo-fallback {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 1.5rem;
-      text-align: center;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(124, 58, 237, 0.28), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.2), transparent 50%),
-        var(--surface-2);
-    }
-
-    .photo-fallback strong {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
-    }
-
-    .photo-fallback span {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Seções principais */
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4.8rem 1.35rem 2.2rem;
-    }
-
-    section {
-      margin-bottom: 5.2rem;
-    }
-
-    .section-title {
-      text-align: center;
-      max-width: 68ch;
-      margin: 0 auto 2.6rem;
-      padding: 0 1.25rem;
-    }
-
-    .section-title h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.85rem, 3.3vw, 2.55rem);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-
-    .section-title p {
-      margin-top: 0.7rem;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* Faixa técnica */
-    .tech-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 4.5rem;
-    }
-
-    .tech-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.25rem 1.35rem;
-    }
-
-    .tech-item small {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-2);
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .tech-item strong {
-      font-size: 0.98rem;
-    }
-
-    /* Grade de Serviços */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.35rem;
-    }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 2rem 1.65rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .num-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(124, 58, 237, 0.14);
-      color: var(--accent);
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-    }
-
-    .service-card h3 {
-      font-size: 1.14rem;
-      font-weight: 700;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    /* Trabalhos Realizados */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.45rem;
-    }
-
-    .gallery-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .gallery-frame {
-      position: relative;
-      height: 310px;
-      background: var(--surface-2);
-    }
-
-    .gallery-frame img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-frame img[data-empty="true"] {
-      opacity: 0;
-    }
-
-    .gallery-placeholder {
-      position: absolute;
-      inset: 0.75rem;
-      z-index: 1;
-      border: 1px dashed var(--line);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.3rem;
-      text-align: center;
-      padding: 1rem;
-    }
-
-    .gallery-placeholder strong {
-      font-size: 0.94rem;
-    }
-
-    .gallery-placeholder span {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .gallery-meta {
-      padding: 1.15rem 1.3rem;
-    }
-
-    .gallery-meta figcaption {
-      font-weight: 700;
-      font-size: 1.02rem;
-    }
-
-    .gallery-meta p {
-      font-size: 0.89rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    /* FAQ */
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2rem;
-    }
-
-    .faq-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.55rem 1.65rem;
-    }
-
-    .faq-card h3 {
-      font-size: 1.04rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .faq-card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    /* Precisa de mais ajuda? + Ajuda rápida */
-    .help-box {
-      background:
-        radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.08), transparent 45%),
-        var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 2.2rem 2rem;
-    }
-
-    .help-header {
-      max-width: 66ch;
-      margin-bottom: 1.6rem;
-    }
-
-    .help-header h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-    }
-
-    .help-header p {
-      margin-top: 0.55rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .help-message-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      margin-bottom: 2rem;
-    }
-
-    .help-label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .help-textarea {
-      width: 100%;
-      min-height: 120px;
-      resize: vertical;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 0.95rem 1.05rem;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .help-textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .help-send-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .help-send-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), #5b21b6);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.84rem 1.45rem;
-      border-radius: 10px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .help-send-btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .help-note {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .quick-help {
-      border-top: 1px solid var(--line);
-      padding-top: 1.8rem;
-    }
-
-    .quick-help-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.32rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.35rem;
-    }
-
-    .quick-help-sub {
-      color: var(--muted);
-      font-size: 0.91rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .quick-steps {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .quick-step {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.15rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .quick-step-head {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .step-order {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: rgba(124, 58, 237, 0.18);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: inline-grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .choice-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .choice-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .choice-chip input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .choice-chip span {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.45rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .choice-chip input:checked + span {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btu-label-install {
-      display: none;
-    }
-
-    .quick-help:has(input[name="servico"][value="Instalação"]:checked) .btu-label-existing {
-      display: none;
-    }
-
-    .quick-help:has(input[name="servico"][value="Instalação"]:checked) .btu-label-install {
-      display: inline;
-    }
-
-    .quick-help-footer {
-      margin-top: 1.35rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .quick-help-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--accent-2);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.8rem 1.4rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .quick-help-btn:hover {
-      background: rgba(56, 189, 248, 0.14);
-      transform: translateY(-1px);
-    }
-
-    /* Comparador Full-Width */
-    .compare-section {
-      width: 100%;
-      margin: 0 0 5.5rem;
-    }
-
-    .compare-stage {
-      position: relative;
-      width: 100vw;
-      left: 50%;
-      transform: translateX(-50%);
-      height: clamp(340px, 56vw, 620px);
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      user-select: none;
-      touch-action: none;
-      --split: 50%;
-      cursor: ew-resize;
-    }
-
-    .room-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-
-    .room-before {
-      clip-path: inset(0 calc(100% - var(--split)) 0 0);
-    }
-
-    .room-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .air-stream {
-      stroke-dasharray: 12 10;
-      animation: airFlow 1.6s linear infinite;
-    }
-
-    .air-stream-slow {
-      stroke-dasharray: 8 14;
-      animation: airFlow 3.4s linear infinite;
-    }
-
-    @keyframes airFlow {
-      from { stroke-dashoffset: 44; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    .compare-tag {
-      position: absolute;
-      top: 18px;
-      z-index: 4;
-      padding: 0.44rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      backdrop-filter: blur(8px);
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-
-    .tag-before {
-      left: 18px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #fdba74;
-      border: 1px solid rgba(251, 146, 60, 0.45);
-    }
-
-    .tag-after {
-      right: 18px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.48);
-    }
-
-    .compare-stage.hide-after .tag-after,
-    .compare-stage.hide-before .tag-before {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-
-    .divider-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: var(--split);
-      width: 3px;
-      background: #fff;
-      transform: translateX(-50%);
-      z-index: 6;
-      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
-      pointer-events: none;
-    }
-
-    .divider-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: #fff;
-      color: #0b0b10;
-      font-weight: 800;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Encerramento */
-    .closing-wrap {
-      max-width: 1200px;
-      margin: 0 auto 5rem;
-      padding: 0 1.35rem;
-    }
-
-    .closing {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 2.1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .closing h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.6rem;
-    }
-
-    .closing p {
-      color: var(--muted);
-    }
-
-    /* Termos do Site (bem afastados no fim) */
-    .terms-wrap {
-      max-width: 1020px;
-      margin: 4.5rem auto 3.5rem;
-      padding: 0 1.35rem;
-    }
-
-    .terms-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--danger-text);
-      border-radius: 18px;
-      padding: 2.4rem 2.2rem;
-    }
-
-    .terms-card h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
-    }
-
-    .terms-card p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.78;
-      margin-bottom: 1.05rem;
-    }
-
-    .terms-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .alert-red {
-      color: var(--danger-text);
-      font-weight: 700;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      text-align: center;
-      padding: 1.65rem 1.25rem 5.8rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Único botão de contato */
-    .whatsapp-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 999;
-      background: var(--wa);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.92rem 1.35rem;
-      border-radius: 999px;
-      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .whatsapp-float:hover {
-      background: var(--wa-hover);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 1020px) {
-      .tech-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 960px) {
-      .hero-inner,
-      .services-grid,
-      .gallery-grid,
-      .faq-grid,
-      .quick-steps {
-        grid-template-columns: 1fr;
-      }
-
-      .terms-card,
-      .help-box {
-        padding: 1.7rem 1.35rem;
-      }
-    }
-
-    @media (max-width: 740px) {
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-area="Hub Principal">
 
   <header>
     <nav class="nav" aria-label="Navegação principal">
-      <a class="brand" href="#topo">
+      <a class="brand" href="./">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-text">
-          <strong>Eugênio Refrigerações</strong>
+          <strong>Eugênio Serviços Técnicos</strong>
           <span>Nova Cruz • RN</span>
         </span>
       </a>
 
       <div class="nav-right">
         <ul class="nav-links">
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#trabalhos">Trabalhos</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="refrigeracoes/">Refrigerações</a></li>
+          <li><a href="instalacao-de-cameras/">Câmeras</a></li>
+          <li><a href="eletrica-residencial/">Elétrica</a></li>
+          <li><a href="limpeza-de-placas-solares/">Placas Solares</a></li>
         </ul>
 
         <div class="theme-switch" role="group" aria-label="Alternar tema">
@@ -1028,30 +50,30 @@
   <section class="hero" id="topo">
     <div class="hero-inner">
       <div>
-        <div class="kicker">Refrigeração técnica • Nova Cruz, RN</div>
-        <h1>Climatização bem feita.<br>Conforto o <span class="accent">ano inteiro.</span></h1>
+        <div class="kicker">Central de serviços • Nova Cruz, RN</div>
+        <h1>Quatro frentes técnicas.<br>Um único <span class="accent">padrão de execução.</span></h1>
         <p>
-          Instalação, higienização, diagnóstico e manutenção de aparelhos Split e Inverter em Nova Cruz — com foco em rendimento térmico, limpeza do ambiente e atendimento direto.
+          Escolha a área desejada para acessar diagnósticos, serviços detalhados e atendimento direto em Nova Cruz: refrigeração, monitoramento por câmeras, elétrica residencial e limpeza de placas solares.
         </p>
         <div class="hero-meta">
-          <a class="pill" href="#servicos">Ver serviços</a>
-          <span class="pill">Split Hi-Wall &amp; Inverter</span>
-          <span class="pill">Remoção de poeira e mofo</span>
+          <a class="pill" href="#areas">Explorar áreas</a>
+          <span class="pill">Atendimento local</span>
+          <span class="pill">Orçamento direto</span>
         </div>
       </div>
 
       <div class="hero-visual">
         <div class="hero-photo-card" id="hero-tilt">
           <img
-            src="img/instalacao.jpg"
-            alt="Instalação de ar-condicionado em Nova Cruz - RN"
+            src="img/capa-hub.jpg"
+            alt="Serviços técnicos em Nova Cruz - RN"
             onload="this.dataset.empty='false'"
             onerror="this.dataset.empty='true'"
             data-empty="true"
           >
           <div class="photo-fallback">
-            <strong>Foto principal do serviço</strong>
-            <span>Espaço reservado para a imagem de instalação</span>
+            <strong>Central Técnica • Nova Cruz</strong>
+            <span>Refrigeração • Câmeras • Elétrica • Solar</span>
           </div>
         </div>
       </div>
@@ -1065,156 +87,73 @@
         <strong>Nova Cruz</strong>
       </div>
       <div class="tech-item">
-        <small>Sistemas</small>
-        <strong>Split Hi-Wall e Inverter</strong>
+        <small>Frentes</small>
+        <strong>4 áreas especializadas</strong>
       </div>
       <div class="tech-item">
-        <small>Higienização</small>
-        <strong>Remoção de poeira e mofo</strong>
+        <small>Execução</small>
+        <strong>Residencial e comercial</strong>
       </div>
       <div class="tech-item">
-        <small>Canal direto</small>
-        <strong>WhatsApp em todas as telas</strong>
+        <small>Contato</small>
+        <strong>Direto com o técnico</strong>
       </div>
     </div>
 
-    <section id="servicos">
+    <section id="areas">
       <div class="section-title">
-        <h2>Serviços</h2>
-        <p>Estrutura objetiva para montar, higienizar e manter sistemas de refrigeração sem improviso.</p>
+        <h2>Áreas de Atendimento</h2>
+        <p>Cada especialidade possui sua própria página com serviços, dúvidas e ajuda rápida dedicada.</p>
       </div>
 
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="num-badge">1</div>
-          <h3>Instalação Split e Inverter</h3>
-          <p>Fixação nivelada, tubulação conferida e partida técnica para o ambiente trabalhar estável.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="num-badge">2</div>
-          <h3>Limpeza (Antes e Depois)</h3>
-          <p>Remoção de poeira, mofo e resíduos em serpentina, turbina e dreno com proteção do local.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="num-badge">3</div>
-          <h3>Manutenção Preventiva</h3>
-          <p>Revisão elétrica, sensores, ruídos e troca térmica para evitar paradas no calor.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="num-badge">4</div>
-          <h3>Diagnóstico e Reparo</h3>
-          <p>Leitura precisa de falhas, vazamentos e perda de rendimento antes de trocar peça à toa.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="num-badge">5</div>
-          <h3>Higienização Comercial</h3>
-          <p>Atendimento programado para consultórios, salas e comércios que exigem ar contínuo.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="num-badge">6</div>
-          <h3>Acompanhamento Local</h3>
-          <p>Agendamento direto em Nova Cruz, com orientação clara após cada visita.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="trabalhos">
-      <div class="section-title">
-        <h2>Trabalhos Realizados</h2>
-        <p>Registros visuais de montagem, higienização e revisão técnica.</p>
-      </div>
-
-      <div class="gallery-grid">
-        <figure class="gallery-card">
-          <div class="gallery-frame">
-            <img
-              src="img/instalacao.jpg"
-              alt="Instalação de ar-condicionado Split em Nova Cruz - RN"
-              onload="this.dataset.empty='false'"
-              onerror="this.dataset.empty='true'"
-              data-empty="true"
-            >
-            <div class="gallery-placeholder">
-              <strong>Instalação</strong>
-              <span>Foto em atualização</span>
+      <div class="hub-grid">
+        <a class="hub-card" href="refrigeracoes/">
+          <div>
+            <div class="hub-card-top">
+              <div class="num-badge">1</div>
+              <span class="hub-route">/refrigeracoes/</span>
             </div>
+            <h3>Refrigerações</h3>
+            <p>Instalação Split e Inverter, higienização completa, preventiva, diagnóstico de falhas e comparador interativo de climatização.</p>
           </div>
-          <div class="gallery-meta">
-            <figcaption>Instalação</figcaption>
-            <p>Conjunto alinhado em residência ou comércio.</p>
-          </div>
-        </figure>
+          <span class="hub-cta">Acessar página de Refrigerações →</span>
+        </a>
 
-        <figure class="gallery-card">
-          <div class="gallery-frame">
-            <img
-              src="img/limpeza.jpg"
-              alt="Limpeza antes e depois de evaporadora"
-              onload="this.dataset.empty='false'"
-              onerror="this.dataset.empty='true'"
-              data-empty="true"
-            >
-            <div class="gallery-placeholder">
-              <strong>Limpeza (Antes e Depois)</strong>
-              <span>Comparativo em atualização</span>
+        <a class="hub-card" href="instalacao-de-cameras/">
+          <div>
+            <div class="hub-card-top">
+              <div class="num-badge">2</div>
+              <span class="hub-route">/instalacao-de-cameras/</span>
             </div>
+            <h3>Instalação de Câmeras</h3>
+            <p>Projetos de CFTV, câmeras Wi-Fi e cabeadas, configuração de DVR/NVR e acesso remoto pelo celular.</p>
           </div>
-          <div class="gallery-meta">
-            <figcaption>Limpeza (Antes e Depois)</figcaption>
-            <p>Recuperação da vazão interna e higiene do dreno.</p>
-          </div>
-        </figure>
+          <span class="hub-cta">Acessar página de Câmeras →</span>
+        </a>
 
-        <figure class="gallery-card">
-          <div class="gallery-frame">
-            <img
-              src="img/manutencao.jpg"
-              alt="Manutenção preventiva em unidade condensadora"
-              onload="this.dataset.empty='false'"
-              onerror="this.dataset.empty='true'"
-              data-empty="true"
-            >
-            <div class="gallery-placeholder">
-              <strong>Manutenção</strong>
-              <span>Foto em atualização</span>
+        <a class="hub-card" href="eletrica-residencial/">
+          <div>
+            <div class="hub-card-top">
+              <div class="num-badge">3</div>
+              <span class="hub-route">/eletrica-residencial/</span>
             </div>
+            <h3>Elétrica Residencial</h3>
+            <p>Quadros de distribuição, disjuntores, circuitos dedicados para ar-condicionado, tomadas, iluminação e correção de falhas.</p>
           </div>
-          <div class="gallery-meta">
-            <figcaption>Manutenção</figcaption>
-            <p>Checagem de componentes e estabilidade operacional.</p>
+          <span class="hub-cta">Acessar página de Elétrica →</span>
+        </a>
+
+        <a class="hub-card" href="limpeza-de-placas-solares/">
+          <div>
+            <div class="hub-card-top">
+              <div class="num-badge">4</div>
+              <span class="hub-route">/limpeza-de-placas-solares/</span>
+            </div>
+            <h3>Limpeza de Placas Solares</h3>
+            <p>Lavagem técnica de módulos fotovoltaicos sem abrasão para recuperar a geração de energia afetada por poeira e fuligem.</p>
           </div>
-        </figure>
-      </div>
-    </section>
-
-    <section id="duvidas">
-      <div class="section-title">
-        <h2>Perguntas Frequentes</h2>
-        <p>Informações rápidas para alinhar o atendimento antes da visita técnica.</p>
-      </div>
-
-      <div class="faq-grid">
-        <article class="faq-card">
-          <h3>Com que frequência fazer a higienização?</h3>
-          <p>Em uso residencial comum, recomenda-se avaliação entre 6 e 12 meses. Em ambientes com muita poeira ou uso contínuo, o intervalo costuma ser menor.</p>
-        </article>
-        <article class="faq-card">
-          <h3>Quais sinais pedem manutenção?</h3>
-          <p>Queda na capacidade de gelar, odor desagradável ao ligar, pingos na evaporadora, estalos ou aumento repentino no consumo de energia.</p>
-        </article>
-        <article class="faq-card">
-          <h3>Vocês atendem modelos Inverter?</h3>
-          <p>Sim. O atendimento abrange tanto aparelhos Inverter quanto Splits convencionais, respeitando os procedimentos de cada fabricante.</p>
-        </article>
-        <article class="faq-card">
-          <h3>Como adiantar o orçamento?</h3>
-          <p>Envie pelo botão de contato o bairro em Nova Cruz, a capacidade aproximada em BTUs e o sintoma ou serviço desejado.</p>
-        </article>
+          <span class="hub-cta">Acessar página de Placas Solares →</span>
+        </a>
       </div>
     </section>
 
@@ -1231,403 +170,48 @@
             id="mensagem-tecnico"
             name="text"
             class="help-textarea"
-            placeholder="Ex.: O aparelho está pingando na sala e demorando para gelar, preciso de atendimento em Nova Cruz."
+            placeholder="Descreva qual serviço você precisa em Nova Cruz (refrigeração, câmeras, elétrica ou placas solares)."
           ></textarea>
           <div class="help-send-row">
             <button type="submit" class="help-send-btn">Enviar mensagem ao técnico</button>
             <span class="help-note">Abre o WhatsApp com a mensagem digitada.</span>
           </div>
         </form>
-
-        <div class="quick-help" id="ajuda-rapida">
-          <h3 class="quick-help-title">Ajuda rápida</h3>
-          <p class="quick-help-sub">Marque as opções na ordem de prioridade para orientar o atendimento.</p>
-
-          <div class="quick-steps">
-            <div class="quick-step">
-              <div class="quick-step-head">
-                <span class="step-order">1</span>
-                <span>O que seu ar-condicionado precisa?</span>
-              </div>
-              <div class="choice-row">
-                <label class="choice-chip">
-                  <input type="radio" name="servico" value="Limpeza" checked>
-                  <span>Limpeza</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="servico" value="Manutenção">
-                  <span>Manutenção</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="servico" value="Instalação">
-                  <span>Instalação</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="servico" value="Diagnóstico">
-                  <span>Diagnóstico</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="quick-step">
-              <div class="quick-step-head">
-                <span class="step-order">2</span>
-                <span class="btu-label-existing">Quantos BTUs tem seu ar-condicionado?</span>
-                <span class="btu-label-install">Quantos BTUs planeja instalar?</span>
-              </div>
-              <div class="choice-row">
-                <label class="choice-chip">
-                  <input type="radio" name="btus" value="9.000 BTUs" checked>
-                  <span>9.000</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="btus" value="12.000 BTUs">
-                  <span>12.000</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="btus" value="18.000 BTUs">
-                  <span>18.000</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="btus" value="24.000+ BTUs">
-                  <span>24.000+</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="quick-step">
-              <div class="quick-step-head">
-                <span class="step-order">3</span>
-                <span>Qual é o tipo do aparelho?</span>
-              </div>
-              <div class="choice-row">
-                <label class="choice-chip">
-                  <input type="radio" name="tipo" value="Split Inverter" checked>
-                  <span>Split Inverter</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="tipo" value="Split Convencional">
-                  <span>Split Convencional</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="tipo" value="Ainda não sei">
-                  <span>Ainda não sei</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="quick-step">
-              <div class="quick-step-head">
-                <span class="step-order">4</span>
-                <span>Qual é o sintoma principal ou urgência?</span>
-              </div>
-              <div class="choice-row">
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Não gela" checked>
-                  <span>Não gela</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Pingando / Dreno">
-                  <span>Pingando</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Barulho / Odor">
-                  <span>Barulho / Odor</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Não liga / Sem energia">
-                  <span>Não liga</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Gelo na serpentina">
-                  <span>Congelando</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Desarmando disjuntor">
-                  <span>Desarma disjuntor</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Controle não responde">
-                  <span>Controle / Sensor</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="sintoma" value="Rotina / Sem falha">
-                  <span>Rotina</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="quick-step">
-              <div class="quick-step-head">
-                <span class="step-order">5</span>
-                <span>Onde fica o local em Nova Cruz?</span>
-              </div>
-              <div class="choice-row">
-                <label class="choice-chip">
-                  <input type="radio" name="local" value="Residência" checked>
-                  <span>Residência</span>
-                </label>
-                <label class="choice-chip">
-                  <input type="radio" name="local" value="Comércio / Sala">
-                  <span>Comércio / Sala</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="quick-help-footer">
-            <a
-              id="quick-help-whatsapp"
-              class="quick-help-btn"
-              href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio!%20Preciso%20de%20ajuda%20t%C3%A9cnica%20em%20Nova%20Cruz."
-              target="_blank"
-              rel="noopener"
-            >
-              Pedir ajuda ao técnico
-            </a>
-            <span class="help-note">Monta o resumo com as opções marcadas acima.</span>
-          </div>
-        </div>
       </div>
     </section>
   </main>
-
-  <section class="compare-section" id="interativo">
-    <div class="section-title">
-      <h2>Antes e Depois</h2>
-      <p>Arraste a barra de ponta a ponta para comparar o quarto antes da higienização e com o Split gelando.</p>
-    </div>
-
-    <div class="compare-stage" id="compare-stage" style="--split: 50%;" role="region" aria-label="Comparador antes e depois do quarto climatizado">
-      <!-- DEPOIS -->
-      <div class="room-layer">
-        <span class="compare-tag tag-after">Depois • 21°C gelando</span>
-        <svg class="room-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="wallAfter" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0a2036"/>
-              <stop offset="100%" stop-color="#0f2c48"/>
-            </linearGradient>
-            <linearGradient id="floorAfter" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#152236"/>
-              <stop offset="100%" stop-color="#0c1422"/>
-            </linearGradient>
-            <radialGradient id="coolGlow" cx="50%" cy="22%" r="48%">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="acBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f8fafc"/>
-              <stop offset="100%" stop-color="#cbd5e1"/>
-            </linearGradient>
-          </defs>
-
-          <rect width="1440" height="430" fill="url(#wallAfter)"/>
-          <rect width="1440" height="430" fill="url(#coolGlow)"/>
-          <rect y="430" width="1440" height="190" fill="url(#floorAfter)"/>
-          <rect y="422" width="1440" height="10" fill="#1e3a5f"/>
-
-          <!-- Janela com cidade de prédios ao fundo -->
-          <rect x="1015" y="118" width="285" height="232" rx="12" fill="#091526" stroke="#475569" stroke-width="6"/>
-          <g fill="#162942">
-            <rect x="1032" y="198" width="44" height="142"/>
-            <rect x="1084" y="162" width="54" height="178"/>
-            <rect x="1146" y="216" width="48" height="124"/>
-            <rect x="1202" y="176" width="42" height="164"/>
-            <rect x="1250" y="206" width="38" height="134"/>
-          </g>
-          <g fill="#fde047" opacity="0.72">
-            <rect x="1095" y="178" width="8" height="8" rx="1"/>
-            <rect x="1113" y="178" width="8" height="8" rx="1"/>
-            <rect x="1095" y="204" width="8" height="8" rx="1"/>
-            <rect x="1212" y="194" width="7" height="7" rx="1"/>
-            <rect x="1227" y="214" width="7" height="7" rx="1"/>
-            <rect x="1044" y="220" width="7" height="7" rx="1"/>
-            <rect x="1158" y="236" width="7" height="7" rx="1"/>
-          </g>
-          <line x1="1157" y1="124" x2="1157" y2="344" stroke="#334155" stroke-width="5"/>
-          <line x1="1021" y1="234" x2="1294" y2="234" stroke="#334155" stroke-width="4"/>
-
-          <!-- Quadro -->
-          <rect x="150" y="165" width="175" height="125" rx="8" fill="#0f172a" stroke="#334155" stroke-width="6"/>
-          <path d="M168 270 L220 212 L258 250 L282 224 L308 270 Z" fill="#38bdf8" opacity="0.42"/>
-          <circle cx="290" cy="198" r="14" fill="#bae6fd" opacity="0.65"/>
-
-          <!-- Cama detalhada -->
-          <rect x="125" y="395" width="470" height="86" rx="8" fill="#0f172a"/>
-          <rect x="115" y="286" width="490" height="24" rx="8" fill="#334155"/>
-          <rect x="135" y="310" width="450" height="145" rx="10" fill="#1e293b"/>
-          <rect x="162" y="316" width="132" height="54" rx="14" fill="#f1f5f9"/>
-          <rect x="312" y="316" width="132" height="54" rx="14" fill="#e2e8f0"/>
-          <path d="M135 376 Q360 364 585 376 L585 456 L135 456 Z" fill="#0284c7" opacity="0.82"/>
-          <path d="M135 376 Q360 362 585 376 L585 404 Q360 392 135 404 Z" fill="#bae6fd" opacity="0.9"/>
-
-          <!-- Criado-mudo e abajur -->
-          <rect x="615" y="376" width="84" height="104" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-          <rect x="633" y="402" width="48" height="6" rx="3" fill="#64748b"/>
-          <line x1="657" y1="342" x2="657" y2="376" stroke="#94a3b8" stroke-width="4"/>
-          <polygon points="630,344 684,344 670,310 644,310" fill="#e0f2fe"/>
-
-          <!-- Evaporadora Split -->
-          <g transform="translate(520, 56)">
-            <rect x="0" y="0" width="400" height="108" rx="18" fill="url(#acBody)"/>
-            <rect x="14" y="14" width="372" height="6" rx="3" fill="#94a3b8" opacity="0.45"/>
-            <rect x="16" y="75" width="368" height="23" rx="5" fill="#1e293b"/>
-            <line x1="28" y1="83" x2="372" y2="83" stroke="#475569" stroke-width="3"/>
-            <line x1="28" y1="90" x2="372" y2="90" stroke="#64748b" stroke-width="2.5"/>
-            <rect x="308" y="34" width="64" height="28" rx="6" fill="#0f172a"/>
-            <text x="340" y="54" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">21°C</text>
-            <circle cx="288" cy="48" r="5" fill="#22c55e"/>
-            <rect x="28" y="42" width="76" height="8" rx="4" fill="#94a3b8" opacity="0.55"/>
-          </g>
-
-          <!-- Fluxo frio -->
-          <g fill="none" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" opacity="0.86">
-            <path class="air-stream" d="M590 166 C565 235, 520 290, 470 365"/>
-            <path class="air-stream" d="M655 168 C640 245, 615 305, 585 385"/>
-            <path class="air-stream" d="M720 169 C720 250, 720 315, 720 405"/>
-            <path class="air-stream" d="M785 168 C800 245, 825 305, 855 385"/>
-            <path class="air-stream" d="M850 166 C875 235, 920 290, 970 365"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- ANTES -->
-      <div class="room-layer room-before">
-        <span class="compare-tag tag-before">Antes • Sem revisão</span>
-        <svg class="room-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="wallBefore" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2c1c15"/>
-              <stop offset="100%" stop-color="#3c261b"/>
-            </linearGradient>
-            <linearGradient id="floorBefore" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#291d18"/>
-              <stop offset="100%" stop-color="#1b1310"/>
-            </linearGradient>
-            <radialGradient id="warmGlow" cx="50%" cy="22%" r="48%">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-
-          <rect width="1440" height="430" fill="url(#wallBefore)"/>
-          <rect width="1440" height="430" fill="url(#warmGlow)"/>
-          <rect y="430" width="1440" height="190" fill="url(#floorBefore)"/>
-          <rect y="422" width="1440" height="10" fill="#4f3324"/>
-
-          <!-- Janela com cidade de prédios -->
-          <rect x="1015" y="118" width="285" height="232" rx="12" fill="#1d130f" stroke="#6b4b3b" stroke-width="6"/>
-          <g fill="#36241d">
-            <rect x="1032" y="198" width="44" height="142"/>
-            <rect x="1084" y="162" width="54" height="178"/>
-            <rect x="1146" y="216" width="48" height="124"/>
-            <rect x="1202" y="176" width="42" height="164"/>
-            <rect x="1250" y="206" width="38" height="134"/>
-          </g>
-          <g fill="#fb923c" opacity="0.5">
-            <rect x="1095" y="178" width="8" height="8" rx="1"/>
-            <rect x="1113" y="178" width="8" height="8" rx="1"/>
-            <rect x="1212" y="194" width="7" height="7" rx="1"/>
-            <rect x="1044" y="220" width="7" height="7" rx="1"/>
-          </g>
-          <line x1="1157" y1="124" x2="1157" y2="344" stroke="#5c4033" stroke-width="5"/>
-          <line x1="1021" y1="234" x2="1294" y2="234" stroke="#5c4033" stroke-width="4"/>
-
-          <!-- Quadro -->
-          <rect x="150" y="165" width="175" height="125" rx="8" fill="#231712" stroke="#5c4033" stroke-width="6"/>
-          <path d="M168 270 L220 212 L258 250 L282 224 L308 270 Z" fill="#f59e0b" opacity="0.3"/>
-          <circle cx="290" cy="198" r="14" fill="#fdba74" opacity="0.5"/>
-
-          <!-- Cama detalhada -->
-          <rect x="125" y="395" width="470" height="86" rx="8" fill="#1c1411"/>
-          <rect x="115" y="286" width="490" height="24" rx="8" fill="#4e382d"/>
-          <rect x="135" y="310" width="450" height="145" rx="10" fill="#3a2a22"/>
-          <rect x="162" y="316" width="132" height="54" rx="14" fill="#d6c5b8"/>
-          <rect x="312" y="316" width="132" height="54" rx="14" fill="#c7b3a4"/>
-          <path d="M135 376 Q360 364 585 376 L585 456 L135 456 Z" fill="#9a3412" opacity="0.76"/>
-          <path d="M135 376 Q360 362 585 376 L585 404 Q360 392 135 404 Z" fill="#fed7aa" opacity="0.65"/>
-
-          <!-- Criado-mudo -->
-          <rect x="615" y="376" width="84" height="104" rx="10" fill="#3a2a22" stroke="#5c4033" stroke-width="2"/>
-          <rect x="633" y="402" width="48" height="6" rx="3" fill="#78716c"/>
-          <line x1="657" y1="342" x2="657" y2="376" stroke="#a8a29e" stroke-width="4"/>
-          <polygon points="630,344 684,344 670,310 644,310" fill="#fde68a" opacity="0.75"/>
-
-          <!-- Evaporadora Split suja -->
-          <g transform="translate(520, 56)">
-            <rect x="0" y="0" width="400" height="108" rx="18" fill="#d6cfc7"/>
-            <rect x="14" y="14" width="372" height="6" rx="3" fill="#78716c" opacity="0.5"/>
-            <rect x="16" y="75" width="368" height="23" rx="5" fill="#292524"/>
-            <line x1="28" y1="83" x2="372" y2="83" stroke="#57534e" stroke-width="3"/>
-            <line x1="28" y1="90" x2="372" y2="90" stroke="#78716c" stroke-width="2.5"/>
-            <rect x="308" y="34" width="64" height="28" rx="6" fill="#1c1917"/>
-            <text x="340" y="54" text-anchor="middle" fill="#fb923c" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">29°C</text>
-            <circle cx="288" cy="48" r="5" fill="#f59e0b"/>
-            <rect x="28" y="42" width="76" height="8" rx="4" fill="#78716c" opacity="0.6"/>
-          </g>
-
-          <!-- Fluxo fraco -->
-          <g fill="none" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" opacity="0.48">
-            <path class="air-stream-slow" d="M620 168 C612 202, 602 224, 592 248"/>
-            <path class="air-stream-slow" d="M720 169 C720 205, 720 228, 720 255"/>
-            <path class="air-stream-slow" d="M820 168 C828 202, 838 224, 848 248"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="divider-line">
-        <div class="divider-handle" aria-hidden="true">↔</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="closing-wrap" id="contato">
-    <section class="closing">
-      <div>
-        <h2>Nova Cruz e região</h2>
-        <p>Para falar sobre instalação, limpeza ou manutenção, use o botão fixo no canto inferior direito.</p>
-      </div>
-    </section>
-  </div>
 
   <section class="terms-wrap" id="termos" aria-label="Termos do Site">
     <div class="terms-card">
       <h2>Termos do Site</h2>
       <p>
-        Todo o conteúdo publicado nesta página — incluindo <span class="alert-red">direitos autorais</span>, layout, textos técnicos, animações interativas, ilustrações vetoriais, códigos HTML, CSS e JavaScript — pertence a <span class="alert-red">Eugênio Refrigerações</span> e é protegido pela legislação vigente de propriedade intelectual.
+        Todo o conteúdo publicado nesta página e em seus subsites — incluindo <span class="alert-red">direitos autorais</span>, layout, textos técnicos, animações interativas, ilustrações vetoriais, códigos HTML, CSS e JavaScript — pertence a <span class="alert-red">Eugênio Serviços Técnicos</span> e é protegido pela legislação vigente de propriedade intelectual.
       </p>
       <p>
-        É <span class="alert-red">expressamente proibido copiar</span>, reproduzir, clonar, espelhar, baixar em massa, scraping automatizado, redistribuir ou reutilizar qualquer parte deste site em outros domínios, perfis comerciais, catálogos ou projetos de terceiros sem <span class="alert-red">autorização prévia e por escrito</span> do responsável técnico.
+        É <span class="alert-red">expressamente proibido copiar</span>, reproduzir, clonar, espelhar, baixar em massa, scraping automatizado, redistribuir ou reutilizar qualquer parte deste ecossistema em outros domínios, perfis comerciais, catálogos ou projetos de terceiros sem <span class="alert-red">autorização prévia e por escrito</span> do responsável técnico.
       </p>
       <p>
-        Também fica vedada a <span class="alert-red">apropriação indevida da marca</span>, da identidade visual, das fotografias de serviços reais, da bancada de ajuda ou da simulação comparativa aqui apresentada para induzir clientes ao erro ou simular vínculo profissional com a <span class="alert-red">Eugênio Refrigerações</span>.
+        Também fica vedada a <span class="alert-red">apropriação indevida da marca</span>, da identidade visual, das fotografias de serviços reais, das ferramentas de ajuda rápida ou das simulações aqui apresentadas para induzir clientes ao erro ou simular vínculo profissional.
       </p>
       <p>
         A remoção de rodapés, avisos de autoria, assinaturas técnicas ou alterações maliciosas no código-fonte com o objetivo de ocultar a origem do projeto constitui <span class="alert-red">violação grave</span> e será tratada como infração autônoma.
       </p>
       <p>
-        As informações técnicas sobre instalação, higienização, diagnóstico e manutenção têm caráter informativo e orientativo; condições específicas de execução, peças, fluidos refrigerantes, garantias e prazos são confirmadas diretamente no atendimento para <span class="alert-red">Nova Cruz</span>.
+        As informações técnicas sobre refrigeração, segurança eletrônica, elétrica residencial e limpeza fotovoltaica têm caráter informativo; condições específicas de execução, materiais, garantias e prazos são confirmadas diretamente no atendimento para <span class="alert-red">Nova Cruz</span>.
       </p>
       <p>
-        Eventuais estimativas de BTUs, sintomas listados na ajuda rápida ou comparações visuais de desempenho não substituem a <span class="alert-red">avaliação presencial</span> do técnico no local, considerando carga térmica, rede elétrica e estado físico do equipamento.
-      </p>
-      <p>
-        O usuário que enviar mensagens ou solicitações compromete-se a fornecer dados verdadeiros e lícitos, sendo <span class="alert-red">proibido o envio de spam</span>, automações abusivas, tentativas de indisponibilidade ou conteúdos ofensivos pelos canais vinculados a esta página.
-      </p>
-      <p>
-        O descumprimento destas regras, incluindo <span class="alert-red">plágio ou uso não autorizado</span>, sujeita o infrator às medidas administrativas, cíveis e penais cabíveis, incluindo pedidos de remoção, indenização por danos materiais e morais e preservação integral de registros de autoria e publicação.
+        O descumprimento destas regras, incluindo <span class="alert-red">plágio ou uso não autorizado</span>, sujeita o infrator às medidas administrativas, cíveis e penais cabíveis, com preservação integral de registros de autoria e publicação.
       </p>
     </div>
   </section>
 
   <footer>
-    <p>Eugênio Refrigerações • Nova Cruz, RN</p>
+    <p>Eugênio Serviços Técnicos • Nova Cruz, RN</p>
   </footer>
 
   <a
     class="whatsapp-float"
-    href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio!%20Vi%20o%20site%20da%20Eug%C3%AAnio%20Refrigera%C3%A7%C3%B5es%20e%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o."
+    href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio!%20Vi%20o%20site%20principal%20e%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o%20em%20Nova%20Cruz."
     target="_blank"
     rel="noopener"
     aria-label="Contatar o profissional"
@@ -1635,127 +219,6 @@
     Contatar o profissional
   </a>
 
-  <script>
-    (function () {
-      const WA_PHONE = "558494291732";
-
-      const root = document.documentElement;
-      const lightBtn = document.getElementById("theme-light");
-      const darkBtn = document.getElementById("theme-dark");
-
-      function setTheme(theme) {
-        const isDark = theme === "dark";
-        root.setAttribute("data-theme", isDark ? "dark" : "light");
-        lightBtn.setAttribute("aria-pressed", String(!isDark));
-        darkBtn.setAttribute("aria-pressed", String(isDark));
-        try { localStorage.setItem("eugenio_theme", theme); } catch (e) {}
-      }
-
-      let saved = "dark";
-      try { saved = localStorage.getItem("eugenio_theme") || "dark"; } catch (e) {}
-      setTheme(saved);
-      lightBtn.addEventListener("click", () => setTheme("light"));
-      darkBtn.addEventListener("click", () => setTheme("dark"));
-
-      const tiltCard = document.getElementById("hero-tilt");
-      if (tiltCard) {
-        tiltCard.addEventListener("mousemove", (e) => {
-          const r = tiltCard.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          tiltCard.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
-        });
-        tiltCard.addEventListener("mouseleave", () => {
-          tiltCard.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
-      }
-
-      /* Mensagem personalizada */
-      const customForm = document.getElementById("custom-help-form");
-      const customTextarea = document.getElementById("mensagem-tecnico");
-      if (customForm && customTextarea) {
-        customForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const raw = customTextarea.value.trim();
-          const text = raw || "Olá, Eugênio! Preciso de ajuda técnica em Nova Cruz.";
-          const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
-          window.open(url, "_blank", "noopener");
-        });
-      }
-
-      /* Ajuda rápida */
-      const quickHelp = document.getElementById("ajuda-rapida");
-      const quickHelpLink = document.getElementById("quick-help-whatsapp");
-
-      function getCheckedValue(name, fallback) {
-        const el = quickHelp ? quickHelp.querySelector(`input[name="${name}"]:checked`) : null;
-        return el ? el.value : fallback;
-      }
-
-      function syncQuickHelp() {
-        if (!quickHelp || !quickHelpLink) return;
-        const servico = getCheckedValue("servico", "Limpeza");
-        const btus = getCheckedValue("btus", "9.000 BTUs");
-        const tipo = getCheckedValue("tipo", "Split Inverter");
-        const sintoma = getCheckedValue("sintoma", "Não gela");
-        const local = getCheckedValue("local", "Residência");
-
-        const btuLine = servico === "Instalação"
-          ? `Capacidade planejada: ${btus}`
-          : `Capacidade do aparelho: ${btus}`;
-
-        const msg = [
-          "Olá, Eugênio! Vim pela Ajuda rápida do site (Nova Cruz).",
-          `1. Serviço: ${servico}`,
-          `2. ${btuLine}`,
-          `3. Tipo: ${tipo}`,
-          `4. Sintoma/urgência: ${sintoma}`,
-          `5. Local: ${local}`
-        ].join("\n");
-
-        quickHelpLink.href = `https://wa.me/558494291732?text=${encodeURIComponent(msg)}`;
-      }
-
-      if (quickHelp) {
-        quickHelp.addEventListener("change", syncQuickHelp);
-        syncQuickHelp();
-      }
-
-      /* Comparador */
-      const stage = document.getElementById("compare-stage");
-      let dragging = false;
-
-      function setSplit(pct) {
-        const clamped = Math.max(0, Math.min(100, pct));
-        stage.style.setProperty("--split", clamped.toFixed(2) + "%");
-        stage.classList.toggle("hide-after", clamped >= 98.5);
-        stage.classList.toggle("hide-before", clamped <= 1.5);
-      }
-
-      function updateFromPointer(clientX) {
-        const rect = stage.getBoundingClientRect();
-        const pct = ((clientX - rect.left) / rect.width) * 100;
-        setSplit(pct);
-      }
-
-      setSplit(50);
-
-      stage.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        stage.setPointerCapture(e.pointerId);
-        updateFromPointer(e.clientX);
-      });
-
-      stage.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        updateFromPointer(e.clientX);
-      });
-
-      stage.addEventListener("pointerup", () => {
-        dragging = false;
-      });
-    })();
-  </script>
-
+  <script src="js/main.js"></script>
 </body>
 </html>
