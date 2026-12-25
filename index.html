@@ -10,42 +10,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090a0f;
-      --surface: #11131d;
-      --surface-2: #171a27;
-      --ink: #f5f7fb;
-      --muted: #a1a8b8;
-      --line: #262a3c;
-      --accent: #7c3aed;
-      --accent-2: #38bdf8;
-      --header-bg: rgba(9, 10, 15, 0.92);
-      --header-line: rgba(255, 255, 255, 0.09);
+      --bg: #08130f;
+      --surface: #102019;
+      --surface-2: #162a21;
+      --ink: #f6f8f6;
+      --muted: #b7c7be;
+      --line: rgba(250, 204, 21, 0.22);
+      --accent: #dc2626;
+      --accent-2: #eab308;
+      --pine: #15803d;
+      --header-bg: rgba(8, 19, 15, 0.92);
+      --header-line: rgba(250, 204, 21, 0.16);
       --wa: #15803d;
       --wa-hover: #166534;
     }
     html[data-theme="light"] {
-      --bg: #f3f6fa;
+      --bg: #f7faf8;
       --surface: #ffffff;
-      --surface-2: #eaf0f6;
-      --ink: #0b1422;
-      --muted: #4b5b70;
-      --line: #d6dfe9;
-      --accent: #6d28d9;
-      --accent-2: #0284c7;
-      --header-bg: rgba(255, 255, 255, 0.94);
-      --header-line: rgba(11, 20, 34, 0.09);
+      --surface-2: #eef5f0;
+      --ink: #102018;
+      --muted: #496054;
+      --line: rgba(21, 128, 61, 0.22);
+      --accent: #b91c1c;
+      --accent-2: #ca8a04;
+      --pine: #15803d;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --header-line: rgba(21, 128, 61, 0.14);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 78% 12%, rgba(124, 58, 237, 0.22), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.14), transparent 50%),
+        radial-gradient(circle at 80% 10%, rgba(220, 38, 38, 0.22), transparent 44%),
+        radial-gradient(circle at 18% 85%, rgba(21, 128, 61, 0.28), transparent 52%),
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.12), transparent 40%),
         var(--bg);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       line-height: 1.55;
+      overflow-x: hidden;
     }
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2.5px 2.5px at 34% 62%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(2px 2px at 67% 28%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(3px 3px at 86% 74%, rgba(254,240,138,0.38), transparent),
+        radial-gradient(1.5px 1.5px at 52% 88%, rgba(255,255,255,0.35), transparent);
+      opacity: 0.7;
+    }
+    header, section, main, footer, .whatsapp-float { position: relative; }
     header {
       position: sticky;
       top: 0;
@@ -54,127 +72,68 @@
       background: var(--header-bg);
       border-bottom: 1px solid var(--header-line);
     }
+    .xmas-ribbon {
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #dc2626 0 18px, #f8fafc 18px 26px, #16a34a 26px 44px, #eab308 44px 52px);
+    }
     .nav {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 15px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
     .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.5);
     }
-    .brand-text strong {
-      display: block;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.98rem;
-    }
-    .brand-text span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .brand-text strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 0.98rem; }
+    .brand-text span { font-size: 0.76rem; color: var(--muted); }
     .nav-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 18px;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .theme-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px;
-      background: var(--surface-2);
-    }
-    .theme-btn {
-      width: 32px;
-      height: 30px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .theme-btn[aria-pressed="true"] {
-      background: var(--accent);
-      color: #fff;
-    }
+    .nav-links { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent-2); }
+    .theme-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface-2); }
+    .theme-btn { width: 32px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+    .theme-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
     .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
-    .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 24px 32px;
-    }
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 32px;
-      align-items: center;
-    }
+    .hero { max-width: 1120px; margin: 0 auto; padding: 56px 24px 32px; z-index: 2; }
+    .hero-inner { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: center; }
     @media (max-width: 820px) { .hero-inner { grid-template-columns: 1fr; } }
     .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--accent-2);
       font-weight: 700;
       margin-bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(234, 179, 8, 0.08);
     }
-    h1 {
-      margin: 0 0 14px;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-    }
-    .accent {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    h1 { margin: 0 0 14px; font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.06; letter-spacing: -0.02em; }
+    .accent { background: linear-gradient(90deg, #ef4444, #facc15, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero p { color: var(--muted); max-width: 58ch; margin: 0 0 20px; }
     .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; }
-    .pill {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .pill { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
     .hero-photo-card {
       border: 1px solid var(--line);
       border-radius: 20px;
       background:
-        radial-gradient(circle at 30% 25%, rgba(124, 58, 237, 0.25), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.18), transparent 50%),
+        radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.25), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.22), transparent 50%),
         var(--surface);
       padding: 18px;
       min-height: 220px;
@@ -185,43 +144,17 @@
     .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }
     .hero-photo-card img[data-empty="true"] { display: none; }
     .photo-fallback { text-align: center; display: grid; gap: 6px; }
-    .photo-fallback strong { font-family: "Space Grotesk", sans-serif; }
+    .photo-fallback strong { font-family: "Space Grotesk", sans-serif; color: var(--accent-2); }
     .photo-fallback span { font-size: 0.84rem; color: var(--muted); }
-    main { max-width: 1120px; margin: 0 auto; padding: 16px 24px 64px; }
-    .tech-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 48px;
-    }
+    main { max-width: 1120px; margin: 0 auto; padding: 16px 24px 64px; z-index: 2; }
+    .tech-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 48px; }
     @media (max-width: 720px) { .tech-strip { grid-template-columns: repeat(2, 1fr); } }
-    .tech-item {
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .tech-item small {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-2);
-      font-weight: 700;
-    }
+    .tech-item { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+    .tech-item small { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-2); font-weight: 700; }
     .section-title { margin-bottom: 24px; }
-    .section-title h2 {
-      margin: 0 0 6px;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.9rem;
-      letter-spacing: -0.01em;
-    }
+    .section-title h2 { margin: 0 0 6px; font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; letter-spacing: -0.01em; }
     .section-title p { margin: 0; color: var(--muted); }
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
+    .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     @media (max-width: 760px) { .hub-grid { grid-template-columns: 1fr; } }
     .hub-card {
       display: flex;
@@ -236,95 +169,34 @@
       text-decoration: none;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .hub-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: 0 18px 36px rgba(124, 58, 237, 0.18);
-    }
-    .num-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(124, 58, 237, 0.16);
-      color: var(--accent-2);
-      display: grid;
-      place-items: center;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 700;
-    }
+    .hub-card:hover { transform: translateY(-3px); border-color: var(--accent-2); box-shadow: 0 18px 36px rgba(220, 38, 38, 0.16); }
+    .num-badge { width: 38px; height: 38px; border-radius: 10px; background: rgba(220, 38, 38, 0.18); border: 1px solid rgba(234, 179, 8, 0.35); color: var(--accent-2); display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; }
     .hub-card h3 { margin: 16px 0 8px; font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; }
     .hub-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .hub-cta { font-weight: 700; font-size: 0.92rem; color: var(--accent-2); }
-    .help-box {
-      margin-top: 56px;
-      padding: 32px;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
+    .help-box { margin-top: 56px; padding: 32px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
     .help-header h2 { margin: 0 0 6px; font-family: "Space Grotesk", sans-serif; }
     .help-header p { margin: 0 0 20px; color: var(--muted); }
     .help-label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 8px; }
-    .help-textarea {
-      width: 100%;
-      min-height: 110px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      font-family: inherit;
-      resize: vertical;
-    }
+    .help-textarea { width: 100%; min-height: 110px; padding: 14px; border-radius: 12px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); font-family: inherit; resize: vertical; }
     .help-send-row { margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .help-send-btn {
-      padding: 12px 22px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #5b21b6);
-      color: #fff;
-      border: 0;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .help-send-btn { padding: 12px 22px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), #991b1b); color: #fff; border: 1px solid rgba(234, 179, 8, 0.35); font-weight: 700; cursor: pointer; }
     .help-note { font-size: 0.84rem; color: var(--muted); }
-    .terms-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 64px; }
-    .terms-card {
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      border-left: 4px solid #ef4444;
-      background: var(--surface);
-      padding: 28px;
-    }
+    .terms-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 64px; z-index: 2; }
+    .terms-card { border-radius: 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); padding: 28px; }
     .terms-card h2 { margin: 0 0 14px; font-family: "Space Grotesk", sans-serif; }
     .terms-card p { color: var(--muted); font-size: 0.92rem; }
     .alert-red { color: #f87171; font-weight: 700; }
-    footer {
-      border-top: 1px solid var(--line);
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .whatsapp-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 30;
-      background: var(--wa);
-      color: #fff;
-      border-radius: 999px;
-      padding: 12px 18px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
-    }
+    footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; color: var(--muted); font-size: 0.88rem; z-index: 2; }
+    .whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 30; background: var(--wa); color: #fff; border: 1px solid rgba(234, 179, 8, 0.45); border-radius: 999px; padding: 12px 18px; text-decoration: none; font-weight: 700; font-size: 0.9rem; box-shadow: 0 12px 26px rgba(21, 128, 61, 0.38); }
     .whatsapp-float:hover { background: var(--wa-hover); }
   </style>
 </head>
 <body data-area="Eugênio Cruz">
+  <div class="snow-layer" aria-hidden="true"></div>
 
   <header>
+    <div class="xmas-ribbon" aria-hidden="true"></div>
     <nav class="nav" aria-label="Navegação principal">
       <a class="brand" href="./">
         <span class="brand-dot" aria-hidden="true"></span>
@@ -344,15 +216,10 @@
 
         <div class="theme-switch" role="group" aria-label="Alternar tema">
           <button class="theme-btn" id="theme-light" type="button" aria-label="Tema claro" aria-pressed="false" title="Tema claro">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
           </button>
           <button class="theme-btn" id="theme-dark" type="button" aria-label="Tema escuro" aria-pressed="true" title="Tema escuro">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
           </button>
         </div>
       </div>
@@ -362,28 +229,22 @@
   <section class="hero" id="topo">
     <div class="hero-inner">
       <div>
-        <div class="kicker">Eugênio Cruz • Nova Cruz, RN</div>
-        <h1>Quatro frentes técnicas.<br>Um único <span class="accent">padrão de execução.</span></h1>
+        <div class="kicker">✦ Especial de Natal • Eugênio Cruz • Nova Cruz, RN</div>
+        <h1>Quatro frentes técnicas.<br>Um <span class="accent">Natal mais seguro</span> e fresco.</h1>
         <p>
-          Escolha a área desejada para acessar diagnósticos, serviços detalhados e atendimento direto em Nova Cruz: refrigeração, monitoramento por câmeras, elétrica residencial e limpeza de placas solares.
+          Escolha a área desejada para acessar diagnósticos, serviços detalhados e atendimento direto em Nova Cruz: refrigeração, instalação de câmeras, elétrica residencial e limpeza de placas solares.
         </p>
         <div class="hero-meta">
           <span class="pill">Atendimento local</span>
-          <span class="pill">Orçamento direto</span>
+          <span class="pill">Festas sem imprevistos</span>
         </div>
       </div>
 
       <div class="hero-visual">
         <div class="hero-photo-card" id="hero-tilt">
-          <img
-            src="img/capa-hub.jpg"
-            alt="Eugênio Cruz — serviços técnicos em Nova Cruz - RN"
-            onload="this.dataset.empty='false'"
-            onerror="this.dataset.empty='true'"
-            data-empty="true"
-          >
+          <img src="img/capa-hub.jpg" alt="Eugênio Cruz — serviços técnicos em Nova Cruz - RN" onload="this.dataset.empty='false'" onerror="this.dataset.empty='true'" data-empty="true">
           <div class="photo-fallback">
-            <strong>Eugênio Cruz • Nova Cruz</strong>
+            <strong>Eugênio Cruz • Natal 2026</strong>
             <span>Refrigeração • Câmeras • Elétrica • Solar</span>
           </div>
         </div>
@@ -393,28 +254,16 @@
 
   <main>
     <div class="tech-strip">
-      <div class="tech-item">
-        <small>Praça</small>
-        <strong>Nova Cruz</strong>
-      </div>
-      <div class="tech-item">
-        <small>Frentes</small>
-        <strong>4 áreas especializadas</strong>
-      </div>
-      <div class="tech-item">
-        <small>Execução</small>
-        <strong>Residencial e comercial</strong>
-      </div>
-      <div class="tech-item">
-        <small>Contato</small>
-        <strong>Direto com Eugênio Cruz</strong>
-      </div>
+      <div class="tech-item"><small>Praça</small><strong>Nova Cruz</strong></div>
+      <div class="tech-item"><small>Frentes</small><strong>4 áreas especializadas</strong></div>
+      <div class="tech-item"><small>Execução</small><strong>Residencial e comercial</strong></div>
+      <div class="tech-item"><small>Contato</small><strong>Direto com Eugênio Cruz</strong></div>
     </div>
 
     <section id="areas">
       <div class="section-title">
         <h2>Áreas de Atendimento</h2>
-        <p>Cada especialidade possui sua própria página com serviços, dúvidas e ajuda rápida dedicada.</p>
+        <p>Cada especialidade possui sua própria página com serviços e atendimento direto.</p>
       </div>
 
       <div class="hub-grid">
@@ -431,7 +280,7 @@
           <div>
             <div class="num-badge">2</div>
             <h3>Instalação de Câmeras</h3>
-            <p>Projetos de CFTV, câmeras Wi-Fi e cabeadas, configuração de DVR/NVR e acesso remoto pelo celular.</p>
+            <p>CFTV (DVR/NVR), Câmeras IP e Wi-fi e Acesso remoto com monitoramento pelo celular.</p>
           </div>
           <span class="hub-cta">Acessar página de Câmeras →</span>
         </a>
@@ -440,7 +289,7 @@
           <div>
             <div class="num-badge">3</div>
             <h3>Elétrica Residencial</h3>
-            <p>Quadros de distribuição, disjuntores, circuitos dedicados para ar-condicionado, tomadas, iluminação e correção de falhas.</p>
+            <p>Instalação, Manutenção, Reparos, Quadros de distribuição e Aumento de carga.</p>
           </div>
           <span class="hub-cta">Acessar página de Elétrica →</span>
         </a>
@@ -449,7 +298,7 @@
           <div>
             <div class="num-badge">4</div>
             <h3>Limpeza de Placas Solares</h3>
-            <p>Lavagem técnica de módulos fotovoltaicos sem abrasão para recuperar a geração de energia afetada por poeira e fuligem.</p>
+            <p>Remove poeira, aumenta a geração de energia e mais economia.</p>
           </div>
           <span class="hub-cta">Acessar página de Placas Solares →</span>
         </a>
@@ -465,12 +314,7 @@
 
         <form class="help-message-box" id="custom-help-form" action="https://wa.me/558494291732" method="get" target="_blank" rel="noopener">
           <label class="help-label" for="mensagem-tecnico">Mensagem personalizada</label>
-          <textarea
-            id="mensagem-tecnico"
-            name="text"
-            class="help-textarea"
-            placeholder="Descreva qual serviço você precisa em Nova Cruz (refrigeração, câmeras, elétrica ou placas solares)."
-          ></textarea>
+          <textarea id="mensagem-tecnico" name="text" class="help-textarea" placeholder="Descreva qual serviço você precisa em Nova Cruz (refrigeração, câmeras, elétrica ou placas solares)."></textarea>
           <div class="help-send-row">
             <button type="submit" class="help-send-btn">Enviar mensagem ao técnico</button>
             <span class="help-note">Abre o WhatsApp com a mensagem digitada.</span>
@@ -483,38 +327,17 @@
   <section class="terms-wrap" id="termos" aria-label="Termos do Site">
     <div class="terms-card">
       <h2>Termos do Site</h2>
-      <p>
-        Todo o conteúdo publicado nesta página e em suas páginas internas — incluindo <span class="alert-red">direitos autorais</span>, layout, textos técnicos, animações interativas, ilustrações vetoriais, códigos HTML, CSS e JavaScript — pertence a <span class="alert-red">Eugênio Cruz</span> e é protegido pela legislação vigente de propriedade intelectual.
-      </p>
-      <p>
-        É <span class="alert-red">expressamente proibido copiar</span>, reproduzir, clonar, espelhar, baixar em massa, scraping automatizado, redistribuir ou reutilizar qualquer parte deste ecossistema em outros domínios, perfis comerciais, catálogos ou projetos de terceiros sem <span class="alert-red">autorização prévia e por escrito</span> de Eugênio Cruz.
-      </p>
-      <p>
-        Também fica vedada a <span class="alert-red">apropriação indevida da marca</span>, da identidade visual, das fotografias de serviços reais, das ferramentas de ajuda rápida ou das simulações aqui apresentadas para induzir clientes ao erro ou simular vínculo profissional com <span class="alert-red">Eugênio Cruz</span>.
-      </p>
-      <p>
-        A remoção de rodapés, avisos de autoria, assinaturas técnicas ou alterações maliciosas no código-fonte com o objetivo de ocultar a origem do projeto constitui <span class="alert-red">violação grave</span> e será tratada como infração autônoma.
-      </p>
-      <p>
-        As informações técnicas sobre refrigeração, segurança eletrônica, elétrica residencial e limpeza fotovoltaica têm caráter informativo; condições específicas de execução, materiais, garantias e prazos são confirmadas diretamente no atendimento de <span class="alert-red">Eugênio Cruz</span> em <span class="alert-red">Nova Cruz</span>.
-      </p>
-      <p>
-        O descumprimento destas regras, incluindo <span class="alert-red">plágio ou uso não autorizado</span>, sujeita o infrator às medidas administrativas, cíveis e penais cabíveis, com preservação integral de registros de autoria e publicação.
-      </p>
+      <p>Todo o conteúdo publicado nesta página e em suas páginas internas — incluindo <span class="alert-red">direitos autorais</span>, layout, textos técnicos, animações interativas, ilustrações vetoriais, códigos HTML, CSS e JavaScript — pertence a <span class="alert-red">Eugênio Cruz</span> e é protegido pela legislação vigente de propriedade intelectual.</p>
+      <p>É <span class="alert-red">expressamente proibido copiar</span>, reproduzir, clonar, espelhar, baixar em massa, scraping automatizado, redistribuir ou reutilizar qualquer parte deste ecossistema sem <span class="alert-red">autorização prévia e por escrito</span> de Eugênio Cruz.</p>
+      <p>O descumprimento destas regras, incluindo <span class="alert-red">plágio ou uso não autorizado</span>, sujeita o infrator às medidas administrativas, cíveis e penais cabíveis em <span class="alert-red">Nova Cruz</span>.</p>
     </div>
   </section>
 
   <footer>
-    <p>Eugênio Cruz • Nova Cruz, RN</p>
+    <p>Eugênio Cruz • Nova Cruz, RN • Boas Festas</p>
   </footer>
 
-  <a
-    class="whatsapp-float"
-    href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio%20Cruz!%20Vi%20o%20site%20principal%20e%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o%20em%20Nova%20Cruz."
-    target="_blank"
-    rel="noopener"
-    aria-label="Contatar Eugênio Cruz"
-  >
+  <a class="whatsapp-float" href="https://wa.me/558494291732?text=Ol%C3%A1%2C%20Eug%C3%AAnio%20Cruz!%20Vi%20o%20site%20principal%20e%20gostaria%20de%20falar%20sobre%20um%20servi%C3%A7o%20em%20Nova%20Cruz." target="_blank" rel="noopener">
     Contatar o profissional
   </a>
 
