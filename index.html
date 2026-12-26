@@ -37,19 +37,21 @@
     </nav>
   </header>
 
-  <section class="hero-stage reveal-item" id="topo">
-    <div class="hero-diag-top">
-      <h1 id="hero-title">Suporte técnico para cada ambiente</h1>
-      <a class="cta-main" id="hero-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Chamar Eugênio Cruz</a>
-    </div>
-
-    <figure class="hero-center-media">
+  <section class="hero-cinema reveal-item" id="topo">
+    <div class="hero-frame-box">
       <img src="./img/manutencao.jpg" alt="Manutenção técnica de refrigeração" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
       <div class="media-placeholder">manutencao.jpg</div>
-    </figure>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-frame-border" aria-hidden="true"></div>
 
-    <div class="hero-diag-bottom">
-      <p id="hero-desc">Instalação, limpeza, recarga de gás e manutenção preventiva em Nova Cruz - RN.</p>
+      <div class="hero-corner-top-left">
+        <h1 id="hero-title">Suporte técnico para cada ambiente</h1>
+        <a class="cta-main" id="hero-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Chamar Eugênio Cruz</a>
+      </div>
+
+      <div class="hero-corner-bottom-right">
+        <p id="hero-desc">Instalação, limpeza, recarga de gás e manutenção em Nova Cruz.</p>
+      </div>
     </div>
   </section>
 
@@ -129,12 +131,10 @@
               </clipPath>
             </defs>
 
-            <!-- Parede e rodapé de apartamento -->
             <rect width="1400" height="432" fill="url(#aptWall)"/>
             <rect y="416" width="1400" height="18" fill="#252f3d"/>
             <rect y="434" width="1400" height="6" fill="#12161d"/>
 
-            <!-- Piso -->
             <rect y="440" width="1400" height="180" fill="url(#aptFloor)"/>
             <g stroke="#140d0a" stroke-width="1.5" opacity="0.55">
               <line x1="0" y1="476" x2="1400" y2="476"/>
@@ -145,21 +145,17 @@
               <line x1="1060" y1="440" x2="1125" y2="620"/>
             </g>
 
-            <!-- Tapete -->
             <ellipse cx="820" cy="544" rx="340" ry="40" fill="#202834" stroke="#3c495c" stroke-width="1.8"/>
 
-            <!-- Janela grande de apartamento com prédios à noite (sem sombra projetada) -->
             <g id="zone-window" class="room-zone">
               <rect x="78" y="62" width="344" height="302" rx="16" fill="#1b232f" stroke="#5f7387" stroke-width="3.5"/>
               <g clip-path="url(#clipAptWindow)">
                 <rect x="90" y="74" width="320" height="278" fill="url(#nightSky)"/>
-                <!-- Prédios noturnos ao fundo -->
                 <rect x="96" y="182" width="56" height="170" fill="#111726"/>
                 <rect x="158" y="140" width="68" height="212" fill="#0d1320"/>
                 <rect x="232" y="205" width="54" height="147" fill="#131a2b"/>
                 <rect x="292" y="156" width="62" height="196" fill="#0e1422"/>
                 <rect x="358" y="196" width="48" height="156" fill="#121929"/>
-                <!-- Janelas iluminadas dos prédios -->
                 <g fill="#d9be8c" opacity="0.72">
                   <rect x="108" y="204" width="8" height="10" rx="1"/>
                   <rect x="128" y="232" width="8" height="10" rx="1"/>
@@ -178,12 +174,10 @@
                   <rect x="232" y="206" width="10" height="24" rx="2" fill="#c89d66"/>
                 </g>
               </g>
-              <!-- Cortinas laterais discretas -->
               <path d="M64 56 H112 Q100 214 112 370 H64 Z" fill="#2c3947"/>
               <path d="M388 56 H436 V370 H386 Q398 214 388 56 Z" fill="#2c3947"/>
             </g>
 
-            <!-- Ar-condicionado split -->
             <g id="zone-ac" class="room-zone ac-float" transform="translate(860, 68)">
               <polygon id="cool-cone-poly" points="34,116 410,116 490,378 -44,378" fill="url(#coolMist)"/>
               <rect width="444" height="122" rx="24" fill="#dfe6ec" stroke="#7d90a1" stroke-width="3"/>
@@ -200,7 +194,6 @@
               </g>
             </g>
 
-            <!-- Criado-mudo e luminária -->
             <g transform="translate(320, 358)">
               <rect width="114" height="102" rx="10" fill="#37261f" stroke="#5d4439" stroke-width="2.5"/>
               <rect x="18" y="20" width="78" height="22" rx="5" fill="#211612"/>
@@ -209,7 +202,6 @@
               <polygon points="24,-38 90,-38 78,-76 36,-76" fill="#7c6657"/>
             </g>
 
-            <!-- Cama -->
             <g id="zone-bed" class="room-zone" transform="translate(462, 268)">
               <rect x="0" y="0" width="740" height="146" rx="16" fill="#202935" stroke="#6e8499" stroke-width="2.5"/>
               <rect x="18" y="20" width="344" height="106" rx="10" fill="#293544"/>
