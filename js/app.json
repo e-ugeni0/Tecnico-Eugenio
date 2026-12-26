@@ -1,0 +1,122 @@
+(async function () {
+  let phone = "558494291732";
+  let areas = [];
+  let current = "refrigeracoes";
+
+  try {
+    const [areasRes, termsRes] = await Promise.all([
+      fetch("./data/areas.json", { cache: "no-store" }),
+      fetch("./data/termos.json", { cache: "no-store" })
+    ]);
+    if (areasRes.ok) {
+      const json = await areasRes.json();
+      phone = json.phone || phone;
+      areas = json.areas || [];
+    }
+    if (termsRes.ok) {
+      const terms = await termsRes.json();
+      const list = document.getElementById("terms-list");
+      if (list && Array.isArray(terms)) list.innerHTML = terms.map((t) => `<li>${t}</li>`).join("");
+    }
+  } catch (_) {}
+
+  const wa = (txt) => `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`;
+  const root = document.documentElement;
+
+  const prog = document.getElementById("scroll-progress");
+  window.addEventListener("scroll", () => {
+    if (!prog) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  }, { passive: true });
+
+  const lBtn = document.getElementById("theme-light"), dBtn = document.getElementById("theme-dark");
+  const setTheme = (t) => {
+    const dark = t === "dark";
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    lBtn?.setAttribute("aria-pressed", String(!dark));
+    dBtn?.setAttribute("aria-pressed", String(dark));
+  };
+  lBtn?.addEventListener("click", () => setTheme("light"));
+  dBtn?.addEventListener("click", () => setTheme("dark"));
+
+  const tabsHost = document.getElementById("area-tabs");
+  const quickGrid = document.getElementById("quick-grid");
+  const quickWa = document.getElementById("quick-wa");
+
+  function syncQuick() {
+    const area = areas.find((a) => a.id === current) || areas[0];
+    if (!area || !quickGrid || !quickWa) return;
+    const lines = [`Olá, Eugênio Cruz! *${area.label}* (Nova Cruz).`];
+    quickGrid.querySelectorAll(".quick-card").forEach((card, i) => {
+      const v = card.querySelector("input:checked")?.value || "";
+      lines.push(`${i + 1}. ${card.dataset.label}: ${v}`);
+    });
+    quickWa.href = wa(lines.join("\n"));
+  }
+
+  function applyArea(id) {
+    const area = areas.find((a) => a.id === id) || areas[0];
+    if (!area) return;
+    current = area.id;
+    root.setAttribute("data-area", area.id);
+
+    document.getElementById("brand-sub").textContent = `${area.label} • Nova Cruz`;
+    document.getElementById("hero-kicker").textContent = area.kicker;
+    document.getElementById("hero-title").innerHTML = `${area.titlePrefix}<span>${area.titleHighlight}</span>`;
+    document.getElementById("hero-desc").textContent = area.description;
+    document.getElementById("hero-tag").textContent = area.tag;
+    document.getElementById("highlight-text").textContent = area.tag;
+    document.getElementById("arm-title").textContent = area.label;
+    document.getElementById("arm-badge").textContent = area.badge;
+    document.getElementById("help-badge").textContent = area.label;
+
+    const msg = `Olá, Eugênio Cruz! Quero atendimento em *${area.label}* em Nova Cruz.`;
+    document.getElementById("hero-wa").href = wa(msg);
+    document.getElementById("float-wa").href = wa(msg);
+
+    document.getElementById("services-rows").innerHTML = (area.rows || []).map(([t, d]) => `<div class="service-line"><strong>${t}</strong><span>${d}</span></div>`).join("");
+    document.getElementById("services-chips").innerHTML = (area.chips || []).map(([t, hot]) => `<span class="chip-item ${hot ? "hot" : ""}">${t}</span>`).join("");
+
+    quickGrid.innerHTML = (area.quick || []).map(([label, opts], i) => `
+      <div class="quick-card" data-label="${label}">
+        <strong style="color:var(--bronze);font-size:0.9rem;">${label}</strong>
+        <div class="chips">${opts.map((o, j) => `<label class="chip"><input type="radio" name="q_${i}" value="${o}" ${j === 0 ? "checked" : ""}><span>${o}</span></label>`).join("")}</div>
+      </div>
+    `).join("");
+    syncQuick();
+
+    tabsHost?.querySelectorAll(".area-tab").forEach((b) => {
+      const active = b.dataset.area === area.id;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  if (tabsHost && areas.length) {
+    tabsHost.innerHTML = areas.map((a) => `<button type="button" role="tab" class="area-tab" data-area="${a.id}">${a.label}</button>`).join("");
+    tabsHost.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-area]");
+      if (btn) applyArea(btn.dataset.area);
+    });
+    applyArea(current);
+  }
+
+  quickGrid?.addEventListener("change", syncQuick);
+  document.getElementById("custom-help-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const area = areas.find((a) => a.id === current) || { label: "Atendimento" };
+    const txt = document.getElementById("mensagem-tecnico")?.value.trim() || `Olá, Eugênio Cruz! Preciso de ajuda em *${area.label}*.`;
+    window.open(wa(txt), "_blank", "noopener");
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal-item").forEach((el) => observer.observe(el));
+})();
