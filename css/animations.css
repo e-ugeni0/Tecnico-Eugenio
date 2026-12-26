@@ -1,53 +1,38 @@
 .ambient-orbs { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-.orb { position: absolute; border-radius: 999px; filter: blur(95px); opacity: 0.22; animation: driftOrb 16s ease-in-out infinite alternate; }
-.orb-a { width: 440px; height: 440px; top: -120px; right: -80px; background: var(--plum); }
-.orb-b { width: 380px; height: 380px; bottom: 10%; left: -110px; background: var(--mauve); animation-delay: -6s; }
-.orb-c { width: 320px; height: 320px; top: 48%; right: 18%; background: var(--bronze); opacity: 0.12; animation-delay: -11s; }
+.orb { position: absolute; border-radius: 999px; filter: blur(105px); opacity: 0.16; animation: driftOrb 18s ease-in-out infinite alternate; }
+.orb-a { width: 440px; height: 440px; top: -120px; right: -80px; background: var(--secondary); }
+.orb-b { width: 380px; height: 380px; bottom: 12%; left: -110px; background: var(--primary); animation-delay: -7s; }
+.orb-c { width: 320px; height: 320px; top: 50%; right: 16%; background: var(--warm); opacity: 0.1; animation-delay: -12s; }
 
 @keyframes driftOrb {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(38px, -28px, 0) scale(1.12); }
+  100% { transform: translate3d(34px, -24px, 0) scale(1.1); }
 }
-
-@keyframes cardReveal {
-  from { opacity: 0; transform: translateY(22px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes sheenSweep {
   0% { transform: translateX(-140%) skewX(-18deg); }
   55%, 100% { transform: translateX(260%) skewX(-18deg); }
 }
-
 @keyframes acHover {
   0%, 100% { transform: translate(720px, 62px); }
   50% { transform: translate(720px, 56px); }
 }
-
 @keyframes breezeFlow {
   from { stroke-dashoffset: 56; }
   to { stroke-dashoffset: 0; }
 }
-
 @keyframes pulseRing {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 149, 114, 0.35); }
-  50% { box-shadow: 0 0 0 9px rgba(184, 149, 114, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 157, 102, 0.35); }
+  50% { box-shadow: 0 0 0 9px rgba(200, 157, 102, 0); }
 }
 
-.reveal-item { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-item { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
-
 .cta-main { position: relative; overflow: hidden; }
-.cta-main::after {
-  content: ""; position: absolute; inset: 0; width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(244, 240, 250, 0.24), transparent);
-  animation: sheenSweep 4.6s ease-in-out infinite;
-}
-
-.menu-link, .area-tab, .room-toggle, .help-btn, .quick-btn { transition: transform 0.18s ease, border-color 0.2s ease, background 0.25s ease; }
-.menu-link:hover { transform: translateX(5px); border-color: var(--bronze); }
-.area-tab:hover, .room-toggle:hover { transform: translateY(-2px); }
-.handle { animation: pulseRing 2.6s infinite; }
+.cta-main::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(242, 245, 248, 0.2), transparent); animation: sheenSweep 5s ease-in-out infinite; }
+.menu-link, .area-tab, .asym-index-item, .seq-card, .help-btn, .quick-btn { transition: transform 0.18s ease, border-color 0.2s ease, background 0.25s ease; }
+.menu-link:hover { transform: translateX(5px); border-color: var(--warm); }
+.seq-card:hover { transform: translateY(-6px) rotate(0deg); }
+.handle { animation: pulseRing 2.8s infinite; }
 .ac-float { animation: acHover 5.2s ease-in-out infinite; }
 .breeze-lines { stroke-dasharray: 14 12; animation: breezeFlow 1.4s linear infinite; }
 
