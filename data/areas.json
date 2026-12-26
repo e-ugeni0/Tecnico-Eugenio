@@ -4,10 +4,11 @@
     {
       "id": "refrigeracoes",
       "label": "Refrigerações",
-      "badge": "Climatização",
+      "badge": "Destaque",
       "title": "O SUPORTE TÉCNICO CERTO PARA CADA AMBIENTE.",
-      "description": "Da instalação ao diagnóstico em Nova Cruz - RN: refrigeração, câmeras, elétrica residencial e placas solares com execução limpa, leitura direta e atendimento sem rodeios.",
+      "description": "Instalação, limpeza, higienização, recarga de gás e manutenção preventiva em Nova Cruz - RN, com execução limpa, leitura direta e atendimento sem rodeios.",
       "tag": "Instalação, limpeza e recarga de gás",
+      "highlightDesc": "Atendimento completo para split e climatização residencial com teste de troca térmica e dreno.",
       "rows": [
         ["Instalação de Ar-Condicionado", "Posicionamento técnico, vedação e teste operacional."],
         ["Limpeza e Higienização", "Remoção de poeira, mofo e odores para melhor troca térmica."],
@@ -16,54 +17,6 @@
       ],
       "chips": [["Split", false], ["Higienização", true], ["Carga de gás", false], ["Preventiva", true]],
       "quick": [["Serviço", ["Instalação", "Higienização", "Recarga de gás", "Reparos"]], ["Urgência", ["Urgente", "Na semana", "Orçamento"]]]
-    },
-    {
-      "id": "cameras",
-      "label": "Câmeras",
-      "badge": "Segurança",
-      "title": "MONITORAMENTO CLARO NO SEU CELULAR.",
-      "description": "CFTV (DVR/NVR), câmeras IP e Wi-fi e acesso remoto com enquadramento e estabilidade em Nova Cruz - RN.",
-      "tag": "DVR/NVR, IP/Wi-fi e acesso remoto",
-      "rows": [
-        ["CFTV (DVR/NVR)", "Gravação centralizada, cabeamento e disco organizado."],
-        ["Câmeras IP e Wi-fi", "Pontos internos e externos calibrados."],
-        ["Acesso remoto", "Acompanhamento ao vivo e histórico pelo celular."],
-        ["Revisão de canais", "Fontes, conectores e alinhamento de lentes."]
-      ],
-      "chips": [["DVR/NVR", false], ["Acesso remoto", true], ["Wi-fi", false], ["Noturno", true]],
-      "quick": [["Sistema", ["CFTV (DVR/NVR)", "Câmeras IP e Wi-fi", "Acesso remoto"]], ["Quantidade", ["1–2", "3–4", "5–8", "8+"]]]
-    },
-    {
-      "id": "eletrica",
-      "label": "Elétrica",
-      "badge": "Rede segura",
-      "title": "REDE FIRME SEM DESARMES NO PICO.",
-      "description": "Instalação, manutenção, reparos, quadros de distribuição e aumento de carga com foco em segurança.",
-      "tag": "Quadros, disjuntores e aumento de carga",
-      "rows": [
-        ["Instalação e Manutenção", "Tomadas, iluminação, chuveiros e reaperto de bornes."],
-        ["Reparos", "Curto-circuito, aquecimento e disjuntores desarmando."],
-        ["Quadros de distribuição", "Organização, proteção e identificação de circuitos."],
-        ["Aumento de carga", "Dimensionamento para novos aparelhos."]
-      ],
-      "chips": [["Quadros", false], ["Aumento de carga", true], ["Reparos", true], ["Manutenção", false]],
-      "quick": [["Serviço", ["Instalação", "Manutenção", "Reparos", "Quadros de distribuição", "Aumento de carga"]], ["Urgência", ["Urgente", "Na semana", "Orçamento"]]]
-    },
-    {
-      "id": "placas-solares",
-      "label": "Placas Solares",
-      "badge": "Eficiência",
-      "title": "MÓDULOS LIMPOS E MAIS GERAÇÃO.",
-      "description": "Remove poeira, aumenta a geração de energia e mais economia com lavagem técnica sem abrasão.",
-      "tag": "Remove poeira, aumenta geração e economia",
-      "rows": [
-        ["Remove poeira", "Limpeza técnica sem riscar o vidro antirreflexo."],
-        ["Aumenta a geração", "Mais incidência solar direta sobre as células."],
-        ["Mais economia", "Ajuda a sustentar a compensação mensal."],
-        ["Rotina em área seca", "Periodicidade alinhada ao clima de Nova Cruz."]
-      ],
-      "chips": [["Remove poeira", true], ["Mais geração", true], ["Mais economia", true], ["Sem abrasão", false]],
-      "quick": [["Módulos", ["Até 12", "13–24", "25+"]], ["Foco", ["Remove poeira", "Mais geração", "Mais economia"]]]
     }
   ]
 }
