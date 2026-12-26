@@ -3,158 +3,681 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eugênio Cruz 2.0 | Serviços Técnicos em Nova Cruz - RN</title>
-  <meta name="description" content="Hub 2.0 de Eugênio Cruz em Nova Cruz - RN: Refrigerações, Câmeras, Elétrica Residencial e Placas Solares.">
+  <title>Eugênio Cruz | Serviços Técnicos em Nova Cruz - RN</title>
+  <meta name="description" content="Eugênio Cruz em Nova Cruz - RN: Refrigerações, Câmeras, Elétrica Residencial e Placas Solares.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=2.0">
+  <style>
+    :root {
+      --bg: #07111e;
+      --bg-deep: #030812;
+      --surface: #0d1d34;
+      --surface-2: #142a48;
+      --ink: #f4f9ff;
+      --muted: #9ec0de;
+      --line: rgba(125, 211, 252, 0.22);
+      --line-strong: rgba(125, 211, 252, 0.52);
+      --accent: #0284c7;
+      --accent-2: #38bdf8;
+      --glow: #7dd3fc;
+      --hot: #ff3b8d;
+      --gold: #ffbe0b;
+      --mint: #10b981;
+      --violet: #8b5cf6;
+      --header-bg: rgba(7, 17, 30, 0.9);
+      --wa: #15803d;
+      --wa-hover: #166534;
+    }
+
+    html[data-area="cameras"] {
+      --accent: #d97706;
+      --accent-2: #fbbf24;
+      --glow: #fde68a;
+      --surface: #211809;
+      --surface-2: #31230d;
+      --line: rgba(251, 191, 36, 0.24);
+      --line-strong: rgba(251, 191, 36, 0.55);
+    }
+
+    html[data-area="eletrica"] {
+      --accent: #7c3aed;
+      --accent-2: #a78bfa;
+      --glow: #e879f9;
+      --surface: #150b2e;
+      --surface-2: #221249;
+      --line: rgba(167, 139, 250, 0.24);
+      --line-strong: rgba(232, 121, 249, 0.55);
+    }
+
+    html[data-area="placas-solares"] {
+      --accent: #059669;
+      --accent-2: #34d399;
+      --glow: #a3e635;
+      --surface: #0b261d;
+      --surface-2: #12382b;
+      --line: rgba(52, 211, 153, 0.24);
+      --line-strong: rgba(163, 230, 53, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-deep: #e4ebf4;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --header-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 900px 480px at 85% 6%, color-mix(in srgb, var(--hot) 16%, transparent), transparent 60%),
+        radial-gradient(ellipse 760px 520px at 14% 38%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 62%),
+        radial-gradient(ellipse 720px 500px at 80% 82%, color-mix(in srgb, var(--violet) 16%, transparent), transparent 62%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hot) 55%, transparent); }
+      50% { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--hot) 32%, transparent); }
+    }
+    @keyframes airFlow {
+      from { stroke-dashoffset: 56; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .anim-rise { animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-float { animation: floatSoft 4.2s ease-in-out infinite; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 120;
+      background: linear-gradient(90deg, var(--accent-2), var(--gold), var(--hot), var(--mint));
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--header-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.4rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.72rem; text-decoration: none; }
+    .brand-gem {
+      width: 13px; height: 13px; border-radius: 3px; transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--gold), var(--hot));
+      box-shadow: 0 0 16px var(--hot);
+    }
+    .brand strong { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; display: block; line-height: 1.1; }
+    .brand span { font-size: 0.7rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+    .nav-right { display: flex; align-items: center; gap: 1.1rem; }
+    .area-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .area-tab {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      padding: 0.42rem 0.82rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .area-tab:hover { transform: translateY(-1px); color: var(--ink); }
+    .area-tab.active {
+      background: linear-gradient(135deg, var(--hot), var(--accent));
+      border-color: var(--gold); color: #fff;
+    }
+
+    .theme-switch { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px; height: 36px; }
+    .theme-btn { width: 32px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+    .theme-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+    /* Barra superior em F (Hero + faixas coloridas) */
+    .f-top { max-width: 1240px; margin: 0 auto; padding: 2.6rem 1.4rem 1.4rem; }
+    .f-banner {
+      background:
+        linear-gradient(115deg, color-mix(in srgb, var(--accent) 28%, transparent), color-mix(in srgb, var(--hot) 16%, transparent) 60%, color-mix(in srgb, var(--violet) 22%, transparent)),
+        var(--surface);
+      border: 1px solid var(--line-strong); border-radius: 24px; padding: 2.2rem 2.4rem;
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 1.5rem; align-items: center;
+    }
+    .kicker {
+      display: inline-flex; gap: 0.4rem; align-items: center; width: fit-content;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--hot)); color: #090b12;
+    }
+    .f-banner h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -0.03em; margin-top: 0.7rem; }
+    .f-banner p { color: var(--muted); margin-top: 0.6rem; max-width: 60ch; }
+    .cta-vibrant {
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+      padding: 0.95rem 1.5rem; border-radius: 14px; font-weight: 800; font-size: 0.96rem;
+      background: linear-gradient(135deg, var(--hot), #ff7a00); color: #fff;
+      animation: pulseGlow 2.8s infinite; transition: transform 0.16s ease;
+    }
+    .cta-vibrant:hover { transform: translateY(-2px) scale(1.02); }
+
+    /* Miolo em LAYOUT EM F (esquerda índice/destaques, direita varredura horizontal) */
+    .f-body {
+      max-width: 1240px; margin: 0 auto; padding: 1.2rem 1.4rem 2.6rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.8rem; align-items: start;
+    }
+
+    .f-rail {
+      position: sticky; top: 76px;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 20px; padding: 1.3rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .f-rail-title { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .f-rail a {
+      text-decoration: none; padding: 0.55rem 0.75rem; border-radius: 10px;
+      background: var(--surface-2); border-left: 3px solid var(--accent-2); font-size: 0.9rem; font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .f-rail a:hover { transform: translateX(4px); border-left-color: var(--hot); }
+    .rail-highlight {
+      margin-top: 0.3rem; padding: 0.85rem; border-radius: 14px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--mint) 22%, transparent), color-mix(in srgb, var(--accent) 22%, transparent));
+      border: 1px solid var(--mint);
+    }
+    .rail-highlight strong { display: block; font-size: 0.85rem; color: var(--gold); text-transform: uppercase; }
+    .rail-highlight span { font-size: 0.86rem; color: var(--ink); }
+
+    .f-content { display: flex; flex-direction: column; gap: 2.8rem; }
+
+    /* Braços horizontais do F (sem caixas verticais genéricas) */
+    .f-arm {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.7rem 1.9rem;
+      position: relative; overflow: hidden;
+    }
+    .f-arm::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: linear-gradient(180deg, var(--accent-2), var(--hot), var(--gold));
+    }
+    .f-arm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.1rem; }
+    .f-arm-head h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.65rem; letter-spacing: -0.025em; }
+    .badge-hot {
+      padding: 0.28rem 0.72rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      background: var(--hot); color: #fff;
+    }
+    .badge-gold {
+      padding: 0.28rem 0.72rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      background: var(--gold); color: #111;
+    }
+
+    .f-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.5rem; }
+    .f-row-item { padding: 0.55rem 0; border-bottom: 1px dashed var(--line); }
+    .f-row-item strong { color: var(--accent-2); font-size: 1rem; display: block; }
+    .f-row-item span { color: var(--muted); font-size: 0.92rem; }
+
+    .f-inline-strip { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    .f-chip {
+      padding: 0.45rem 0.85rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--line-strong);
+    }
+    .f-chip.priority { background: linear-gradient(90deg, var(--hot), var(--violet)); color: #fff; border-color: transparent; }
+
+    /* Comparador ↔ com ar-condicionado detalhado */
+    .compare-wrap { margin-top: 0.5rem; }
+    .compare-stage {
+      position: relative; width: 100%; height: clamp(360px, 48vw, 540px);
+      border-radius: 24px; overflow: hidden; border: 2px solid var(--line-strong);
+      user-select: none; touch-action: none; --split: 50%; cursor: ew-resize;
+    }
+    .layer { position: absolute; inset: 0; overflow: hidden; }
+    .layer-before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .layer svg { width: 100%; height: 100%; display: block; }
+    .air-pulse { stroke-dasharray: 14 12; animation: airFlow 1.4s linear infinite; }
+    .tag { position: absolute; top: 16px; z-index: 4; padding: 0.42rem 0.9rem; border-radius: 999px; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; pointer-events: none; }
+    .tag-before { left: 16px; background: rgba(40, 16, 10, 0.92); color: #ffb703; border: 1px solid #fb8500; }
+    .tag-after { right: 16px; background: rgba(6, 26, 42, 0.92); color: var(--gold); border: 1px solid var(--accent-2); }
+    .compare-stage.hide-after .tag-after, .compare-stage.hide-before .tag-before { opacity: 0; }
+    .divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; background: #fff; transform: translateX(-50%); z-index: 6; pointer-events: none; }
+    .handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 56px; height: 56px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--hot)); color: #090b12;
+      font-weight: 900; font-size: 1.15rem; display: grid; place-items: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Quarto interativo no final */
+    .room-panel {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 2px solid var(--accent-2); border-radius: 26px; padding: 1.9rem;
+    }
+    .room-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0 1.25rem; }
+    .room-btn {
+      padding: 0.72rem 1.15rem; border-radius: 12px; border: 1px solid var(--line-strong);
+      background: var(--bg); color: var(--ink); font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+    .room-btn:hover { transform: translateY(-2px); }
+    .room-btn.is-on { background: linear-gradient(135deg, var(--mint), var(--accent-2)); color: #051118; border-color: transparent; }
+    .room-btn.is-hot { background: linear-gradient(135deg, var(--hot), var(--gold)); color: #090b12; border-color: transparent; }
+    .room-stage { border-radius: 20px; overflow: hidden; border: 1px solid var(--line-strong); background: #08121f; }
+    .room-stage svg { width: 100%; height: auto; max-height: 440px; display: block; }
+    .room-status { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; color: var(--gold); font-weight: 700; }
+
+    /* Ajuda rápida */
+    .help-box { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 22px; padding: 1.9rem; }
+    .help-textarea { width: 100%; min-height: 105px; margin-top: 0.5rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-family: inherit; padding: 0.9rem; resize: vertical; }
+    .help-btn { margin-top: 0.75rem; padding: 0.82rem 1.35rem; border-radius: 11px; border: 0; background: linear-gradient(135deg, var(--hot), var(--violet)); color: #fff; font-weight: 800; cursor: pointer; }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin: 1.1rem 0; }
+    .quick-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.55rem; }
+    .chip { position: relative; cursor: pointer; }
+    .chip input { position: absolute; opacity: 0; }
+    .chip span { display: inline-block; padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+    .chip input:checked + span { background: var(--hot); color: #fff; border-color: var(--gold); }
+    .quick-btn { display: inline-flex; text-decoration: none; padding: 0.82rem 1.35rem; border-radius: 11px; background: var(--gold); color: #090b12; font-weight: 800; }
+
+    footer { border-top: 1px solid var(--line); text-align: center; padding: 1.6rem 1.25rem 5.4rem; color: var(--muted); font-size: 0.88rem; }
+    .whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 999; background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; padding: 0.9rem 1.35rem; border-radius: 999px; box-shadow: 0 12px 26px rgba(21, 128, 61, 0.4); }
+
+    @media (max-width: 980px) {
+      .f-banner, .f-body, .f-rows, .quick-grid { grid-template-columns: 1fr; }
+      .f-rail { position: static; }
+    }
+  </style>
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress"></div>
 
   <header>
     <nav class="nav" aria-label="Navegação principal">
-      <a class="brand" href="#topo">
-        <span class="brand-gem" aria-hidden="true"></span>
-        <span class="brand-text">
-          <strong>Eugênio Cruz</strong>
-          <span id="brand-area">Hub 2.0 • Nova Cruz</span>
-        </span>
-      </a>
-
+      <a class="brand" href="#topo"><span class="brand-gem"></span><span><strong>Eugênio Cruz</strong><span id="brand-sub">Nova Cruz • RN</span></span></a>
       <div class="nav-right">
-        <ul class="nav-links" id="area-nav"></ul>
-        <div class="theme-switch" role="group" aria-label="Alternar tema">
-          <button class="theme-btn" id="theme-light" type="button" aria-pressed="false" title="Tema claro">☀</button>
-          <button class="theme-btn" id="theme-dark" type="button" aria-pressed="true" title="Tema escuro">☾</button>
+        <div class="area-tabs" id="area-tabs">
+          <button class="area-tab active" data-area="refrigeracoes">Refrigerações</button>
+          <button class="area-tab" data-area="cameras">Câmeras</button>
+          <button class="area-tab" data-area="eletrica">Elétrica</button>
+          <button class="area-tab" data-area="placas-solares">Placas Solares</button>
+        </div>
+        <div class="theme-switch">
+          <button class="theme-btn" id="theme-light" type="button" aria-pressed="false">☀</button>
+          <button class="theme-btn" id="theme-dark" type="button" aria-pressed="true">☾</button>
         </div>
       </div>
     </nav>
   </header>
 
-  <section class="hero" id="topo">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div>
-          <div class="kicker" id="hero-kicker">Nova Cruz, RN</div>
-          <h1 id="hero-title">Serviços técnicos <span>sem improviso.</span></h1>
-          <p id="hero-desc">Alternância instantânea entre Refrigerações, Câmeras, Elétrica Residencial e Placas Solares com um único atendimento.</p>
-        </div>
-
-        <div class="hero-switcher" id="hero-switcher" role="tablist" aria-label="Áreas de serviço"></div>
-
-        <div class="hero-actions">
-          <a class="btn-accent" id="hero-wa-link" href="https://wa.me/558494291732" target="_blank" rel="noopener">Solicitar orçamento</a>
-          <a class="btn-ghost" href="#interativo">Ver comparador ↔</a>
-        </div>
+  <section class="f-top anim-rise" id="topo">
+    <div class="f-banner">
+      <div>
+        <div class="kicker" id="hero-kicker">Atendimento local • Nova Cruz, RN</div>
+        <h1 id="hero-title">Clima, segurança, rede e energia solar em um só lugar.</h1>
+        <p id="hero-desc">Escolha a frente no topo e acompanhe os serviços, o comparador detalhado e o quarto interativo.</p>
       </div>
-
-      <aside class="hero-widget" id="hero-widget" aria-live="polite"></aside>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;align-items:flex-start;">
+        <a class="cta-vibrant" id="hero-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Chamar Eugênio Cruz</a>
+        <span style="font-size:0.84rem;color:var(--gold);font-weight:700;" id="hero-highlight">Prioridade: Diagnóstico rápido</span>
+      </div>
     </div>
   </section>
 
-  <main>
-    <section id="specs">
-      <div class="specs-grid" id="specs-grid"></div>
-    </section>
-
-    <section id="servicos">
-      <div class="section-head">
-        <h2 id="services-title">Serviços da área</h2>
-        <p id="services-desc">Escopo completo, tags técnicas, etapas de execução e registros visuais.</p>
+  <div class="f-body">
+    <aside class="f-rail anim-rise">
+      <div class="f-rail-title">Mapa em F</div>
+      <a href="#servicos">1. Serviços da frente</a>
+      <a href="#comparador">2. Ar-condicionado ↔</a>
+      <a href="#ajuda">3. Ajuda rápida</a>
+      <a href="#quarto">4. Quarto interativo</a>
+      <div class="rail-highlight">
+        <strong>Destaque ativo</strong>
+        <span id="rail-note">Instalação, limpeza e recarga de gás</span>
       </div>
-      <div class="services-grid" id="services-grid"></div>
-    </section>
+    </aside>
 
-    <section id="etapas">
-      <div class="section-head">
-        <h2>Etapas e Checklist Técnico</h2>
-        <p>Sequência aplicada do diagnóstico à conferência final em Nova Cruz.</p>
-      </div>
-      <div class="steps-grid" id="steps-grid"></div>
-    </section>
-
-    <section id="galeria">
-      <div class="section-head">
-        <h2>Registros da Frente</h2>
-        <p>Molduras com suporte a foto real e fallback visual automático quando o arquivo ainda não existe.</p>
-      </div>
-      <div class="gallery-grid" id="gallery-grid"></div>
-    </section>
-  </main>
-
-  <section class="compare-section" id="interativo">
-    <div class="section-head">
-      <h2>Antes e Depois 2.0</h2>
-      <p>Arraste a seta ↔, use as setas do teclado ou alterne a frente para comparar os cenários.</p>
-      <div class="mode-pills" id="compare-modes" role="group" aria-label="Modo do comparador"></div>
-    </div>
-
-    <div class="compare-stage" id="compare-stage" style="--split:50%;" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparador antes e depois">
-      <div class="layer">
-        <span class="tag tag-after" id="tag-after">Depois</span>
-        <div class="svg-slot" id="scene-after"></div>
-      </div>
-      <div class="layer layer-before">
-        <span class="tag tag-before" id="tag-before">Antes</span>
-        <div class="svg-slot" id="scene-before"></div>
-      </div>
-      <div class="divider"><div class="handle" aria-hidden="true">↔</div></div>
-    </div>
-  </section>
-
-  <main>
-    <section id="duvidas">
-      <div class="section-head">
-        <h2>Perguntas Frequentes</h2>
-        <p id="faq-subtitle">Respostas objetivas para a área selecionada.</p>
-      </div>
-      <div class="faq-grid" id="faq-grid"></div>
-    </section>
-
-    <section id="mais-ajuda">
-      <div class="help-box">
-        <div class="help-header">
-          <h2>Precisa de mais ajuda?</h2>
-          <p>Envie sua mensagem personalizada ou monte o resumo na ajuda rápida para <strong id="help-area-label">Refrigerações</strong>.</p>
+    <main class="f-content">
+      <section class="f-arm anim-rise" id="servicos">
+        <div class="f-arm-head">
+          <h2 id="arm-title">Refrigerações</h2>
+          <span class="badge-hot" id="arm-badge">Alta procura</span>
         </div>
+        <div class="f-rows" id="arm-rows"></div>
+        <div class="f-inline-strip" id="arm-chips"></div>
+      </section>
 
-        <form class="help-form" id="custom-help-form">
-          <label class="help-label" for="mensagem-tecnico">Mensagem personalizada</label>
-          <textarea id="mensagem-tecnico" class="help-textarea" placeholder="Descreva o equipamento, o sintoma ou o bairro em Nova Cruz."></textarea>
-          <div class="help-row">
-            <button type="submit" class="help-btn">Enviar mensagem ao técnico</button>
-            <span class="help-note">Abre o WhatsApp já contextualizado na área ativa.</span>
+      <section class="f-arm anim-rise" id="comparador">
+        <div class="f-arm-head">
+          <h2>Antes e Depois • Ar-Condicionado Detalhado</h2>
+          <span class="badge-gold">Arraste ↔</span>
+        </div>
+        <div class="compare-wrap">
+          <div class="compare-stage" id="compare-stage" style="--split:50%;">
+            <div class="layer">
+              <span class="tag tag-after">Depois • Fluxo limpo &amp; gelando</span>
+              <svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="1200" height="540" fill="#071e33"/>
+                <circle cx="980" cy="120" r="140" fill="#38bdf8" opacity="0.14"/>
+                <!-- Evaporadora detalhada -->
+                <rect x="240" y="95" width="720" height="165" rx="28" fill="#e2e8f0" stroke="#38bdf8" stroke-width="5"/>
+                <rect x="285" y="130" width="230" height="44" rx="10" fill="#0f172a"/>
+                <text x="400" y="159" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">18°C ECO</text>
+                <circle cx="885" cy="152" r="8" fill="#10b981"/>
+                <rect x="280" y="216" width="640" height="24" rx="8" fill="#0284c7"/>
+                <path d="M295 228 H905" stroke="#bae6fd" stroke-width="3" stroke-dasharray="18 10"/>
+                <!-- Ondas de ar frio animadas -->
+                <g fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" class="air-pulse">
+                  <path d="M330 265 Q360 365 290 475"/>
+                  <path d="M475 265 Q505 375 455 485"/>
+                  <path d="M620 265 Q600 385 645 485"/>
+                  <path d="M765 265 Q805 375 760 485"/>
+                  <path d="M895 265 Q930 360 905 470"/>
+                </g>
+              </svg>
+            </div>
+            <div class="layer layer-before">
+              <span class="tag tag-before">Antes • Poeira &amp; bloqueio</span>
+              <svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="1200" height="540" fill="#26140c"/>
+                <!-- Evaporadora empoeirada -->
+                <rect x="240" y="95" width="720" height="165" rx="28" fill="#6b4c35" stroke="#fb8500" stroke-width="5"/>
+                <rect x="285" y="130" width="230" height="44" rx="10" fill="#29170f"/>
+                <text x="400" y="159" text-anchor="middle" fill="#ffbe0b" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">E4 / SUJO</text>
+                <circle cx="885" cy="152" r="8" fill="#ff3b8d"/>
+                <rect x="280" y="216" width="640" height="24" rx="8" fill="#432818"/>
+                <path d="M310 268 C330 315 300 345 320 390" fill="none" stroke="#fb8500" stroke-width="4" stroke-dasharray="6 14"/>
+                <path d="M600 268 C580 320 620 345 600 395" fill="none" stroke="#ff3b8d" stroke-width="4" stroke-dasharray="6 14"/>
+              </svg>
+            </div>
+            <div class="divider"><div class="handle">↔</div></div>
           </div>
+        </div>
+      </section>
+
+      <section class="help-box anim-rise" id="ajuda">
+        <div class="f-arm-head">
+          <h2>Ajuda Rápida &amp; Mensagem</h2>
+          <span class="badge-hot" id="help-badge">WhatsApp direto</span>
+        </div>
+        <form id="custom-help-form">
+          <textarea id="mensagem-tecnico" class="help-textarea" placeholder="Ex.: Preciso de manutenção em Nova Cruz."></textarea>
+          <button type="submit" class="help-btn">Enviar mensagem ao técnico</button>
         </form>
+        <div class="quick-grid" id="quick-grid"></div>
+        <a id="quick-wa" class="quick-btn" href="https://wa.me/558494291732" target="_blank" rel="noopener">Pedir ajuda ao técnico</a>
+      </section>
 
-        <div class="quick-help" id="ajuda-rapida">
-          <h3>Ajuda rápida</h3>
-          <div class="quick-steps" id="quick-steps"></div>
-          <div class="quick-footer">
-            <a id="quick-help-whatsapp" class="quick-btn" href="https://wa.me/558494291732" target="_blank" rel="noopener">Pedir ajuda ao técnico</a>
-            <span class="help-note" id="quick-preview">Resumo pronto para envio.</span>
-          </div>
+      <section class="room-panel anim-rise" id="quarto">
+        <div class="f-arm-head">
+          <h2>Quarto Interativo • Teste ao Vivo</h2>
+          <span class="badge-gold">Janela • Cama • Ar</span>
         </div>
-      </div>
-    </section>
+        <p style="color:var(--muted);">Simule o conforto do quarto alternando a janela, a arrumação da cama e o ar-condicionado.</p>
+        <div class="room-controls">
+          <button type="button" class="room-btn is-on" id="btn-window">Janela: Aberta</button>
+          <button type="button" class="room-btn" id="btn-bed">Cama: Forrada</button>
+          <button type="button" class="room-btn is-hot" id="btn-ac">Ar-condicionado: Ligado</button>
+        </div>
+        <div class="room-stage">
+          <svg viewBox="0 0 1100 440" aria-label="Simulador de quarto interativo">
+            <!-- Parede -->
+            <rect id="room-wall" width="1100" height="440" fill="#0d2238"/>
+            <rect y="330" width="1100" height="110" fill="#172536"/>
 
-    <section id="termos">
-      <div class="terms-box">
-        <h3>Termos do Site</h3>
-        <p>As informações apresentadas neste hub têm caráter informativo e orientativo para atendimento em Nova Cruz - RN. Prazos, peças e orçamentos finais dependem de vistoria técnica e confirmação direta com Eugênio Cruz.</p>
-      </div>
-    </section>
-  </main>
+            <!-- Janela -->
+            <g id="room-window-group">
+              <rect x="80" y="75" width="230" height="175" rx="14" fill="#38bdf8" opacity="0.22" stroke="#bae6fd" stroke-width="5"/>
+              <line x1="195" y1="75" x2="195" y2="250" stroke="#bae6fd" stroke-width="4"/>
+              <line x1="80" y1="162" x2="310" y2="162" stroke="#bae6fd" stroke-width="4"/>
+              <g id="window-open-leaf" opacity="1">
+                <polygon points="80,75 135,98 135,232 80,250" fill="#7dd3fc" opacity="0.35"/>
+              </g>
+            </g>
+
+            <!-- Ar-condicionado -->
+            <g id="room-ac-group" class="anim-float">
+              <rect x="650" y="65" width="350" height="96" rx="18" fill="#f1f5f9" stroke="#38bdf8" stroke-width="4"/>
+              <rect x="682" y="90" width="108" height="28" rx="6" fill="#0f172a"/>
+              <text id="ac-lcd" x="736" y="111" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">19°C ON</text>
+              <circle id="ac-led" cx="956" cy="96" r="7" fill="#10b981"/>
+              <path id="ac-breeze" d="M695 178 Q735 245 695 315 M815 178 Q855 250 815 320 M930 178 Q965 245 935 315" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="12 10" class="air-pulse"/>
+            </g>
+
+            <!-- Cama -->
+            <g id="room-bed-group">
+              <rect x="380" y="255" width="560" height="125" rx="18" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+              <!-- Travesseiros -->
+              <rect x="408" y="272" width="120" height="44" rx="10" fill="#f8fafc"/>
+              <rect x="542" y="272" width="120" height="44" rx="10" fill="#f8fafc"/>
+              <!-- Coberta (forrada vs desforrada) -->
+              <path id="bed-cover" d="M400 320 H922 V372 H400 Z" fill="#0284c7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="room-status" id="room-status">
+          <span>Janela aberta</span> • <span>Cama forrada</span> • <span>Ar ligado (19°C)</span>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <footer>
-    <p>Eugênio Cruz • Hub 2.0 de Serviços Técnicos • Nova Cruz, RN • <a href="#termos">Termos do Site</a></p>
+    <p>Eugênio Cruz • Nova Cruz, RN • <a href="#ajuda">Contato</a></p>
   </footer>
-
   <a class="whatsapp-float" id="float-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Contatar o profissional</a>
 
-  <script src="./js/areas.js?v=2.0"></script>
-  <script src="./js/main.js?v=2.0"></script>
+  <script>
+    (function () {
+      const PHONE = "558494291732";
+      const AREAS = {
+        refrigeracoes: {
+          label: "Refrigerações", badge: "Alta procura",
+          kicker: "Climatização & refrigeração • Nova Cruz, RN",
+          title: "Clima estável com manutenção técnica.",
+          desc: "Instalação, limpeza, higienização, recarga de gás, preventiva e reparos.",
+          highlight: "Prioridade: Fluxo limpo e economia",
+          railNote: "Instalação, limpeza e recarga de gás",
+          rows: [
+            ["Instalação de Ar-Condicionado", "Posicionamento técnico, vedação e teste."],
+            ["Limpeza e Higienização", "Remoção de poeira, mofo e odores."],
+            ["Recarga de Gás", "Conferência de pressão e estanqueidade."],
+            ["Manutenção e Reparos", "Dreno, ruído, sensores e partida."]
+          ],
+          chips: [["Split", false], ["Higienização", true], ["Carga de gás", false], ["Preventiva", true]],
+          quick: [["Serviço", ["Instalação", "Higienização", "Recarga de gás", "Reparos"]], ["Urgência", ["Urgente", "Na semana", "Orçamento"]]]
+        },
+        cameras: {
+          label: "Câmeras", badge: "Segurança 24h",
+          kicker: "Segurança eletrônica • Nova Cruz, RN",
+          title: "Monitoramento claro no seu celular.",
+          desc: "CFTV (DVR/NVR), câmeras IP e Wi-fi e acesso remoto.",
+          highlight: "Prioridade: Cobertura sem pontos cegos",
+          railNote: "DVR/NVR, IP/Wi-fi e acesso remoto",
+          rows: [
+            ["CFTV (DVR/NVR)", "Gravação centralizada e disco organizado."],
+            ["Câmeras IP e Wi-fi", "Pontos internos e externos calibrados."],
+            ["Acesso remoto", "Monitoramento ao vivo pelo celular."],
+            ["Revisão de canais", "Fontes, conectores e alinhamento."]
+          ],
+          chips: [["DVR/NVR", false], ["Acesso remoto", true], ["Wi-fi", false], ["Noturno", true]],
+          quick: [["Sistema", ["CFTV (DVR/NVR)", "Câmeras IP e Wi-fi", "Acesso remoto"]], ["Quantidade", ["1–2", "3–4", "5–8", "8+"]]]
+        },
+        eletrica: {
+          label: "Elétrica", badge: "Rede segura",
+          kicker: "Elétrica residencial • Nova Cruz, RN",
+          title: "Rede firme sem desarmes no pico.",
+          desc: "Instalação, manutenção, reparos, quadros de distribuição e aumento de carga.",
+          highlight: "Prioridade: Quadros e aumento de carga",
+          railNote: "Quadros, disjuntores e carga",
+          rows: [
+            ["Instalação e Manutenção", "Tomadas, iluminação, chuveiros e reaperto."],
+            ["Reparos", "Curto-circuito, aquecimento e desarmes."],
+            ["Quadros de distribuição", "Organização, proteção e identificação."],
+            ["Aumento de carga", "Dimensionamento para novos aparelhos."]
+          ],
+          chips: [["Quadros", false], ["Aumento de carga", true], ["Reparos", true], ["Manutenção", false]],
+          quick: [["Serviço", ["Instalação", "Manutenção", "Reparos", "Quadros de distribuição", "Aumento de carga"]], ["Urgência", ["Urgente", "Na semana", "Orçamento"]]]
+        },
+        "placas-solares": {
+          label: "Placas Solares", badge: "Mais geração",
+          kicker: "Energia fotovoltaica • Nova Cruz, RN",
+          title: "Módulos limpos, mais geração na conta.",
+          desc: "Remove poeira, aumenta a geração de energia e mais economia.",
+          highlight: "Prioridade: Remove poeira e economia",
+          railNote: "Lavagem sem abrasão",
+          rows: [
+            ["Remove poeira", "Limpeza técnica sem riscar o vidro."],
+            ["Aumenta a geração", "Mais incidência solar direta."],
+            ["Mais economia", "Preserva a compensação mensal."],
+            ["Rotina em área seca", "Janela alinhada ao clima local."]
+          ],
+          chips: [["Remove poeira", true], ["Mais geração", true], ["Mais economia", true], ["Sem abrasão", false]],
+          quick: [["Módulos", ["Até 12", "13–24", "25+"]], ["Foco", ["Remove poeira", "Mais geração", "Mais economia"]]]
+        }
+      };
+
+      let currentArea = "refrigeracoes";
+      const root = document.documentElement;
+      const wa = (txt) => `https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+
+      // Progresso de rolagem
+      const prog = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      }, { passive: true });
+
+      // Tema
+      const lBtn = document.getElementById("theme-light"), dBtn = document.getElementById("theme-dark");
+      const setTheme = (t) => {
+        const dark = t === "dark";
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+        lBtn.setAttribute("aria-pressed", String(!dark)); dBtn.setAttribute("aria-pressed", String(dark));
+      };
+      lBtn.addEventListener("click", () => setTheme("light"));
+      dBtn.addEventListener("click", () => setTheme("dark"));
+
+      // Render área
+      const quickGrid = document.getElementById("quick-grid");
+      const quickWa = document.getElementById("quick-wa");
+
+      function syncQuick() {
+        const area = AREAS[currentArea];
+        const lines = [`Olá, Eugênio Cruz! *${area.label}* (Nova Cruz).`];
+        quickGrid.querySelectorAll(".quick-card").forEach((card, i) => {
+          const val = card.querySelector("input:checked")?.value || "";
+          lines.push(`${i + 1}. ${card.dataset.label}: ${val}`);
+        });
+        quickWa.href = wa(lines.join("\n"));
+      }
+
+      function applyArea(key) {
+        currentArea = AREAS[key] ? key : "refrigeracoes";
+        const a = AREAS[currentArea];
+        root.setAttribute("data-area", currentArea);
+        document.getElementById("brand-sub").textContent = `${a.label} • Nova Cruz`;
+        document.getElementById("hero-kicker").textContent = a.kicker;
+        document.getElementById("hero-title").textContent = a.title;
+        document.getElementById("hero-desc").textContent = a.desc;
+        document.getElementById("hero-highlight").textContent = a.highlight;
+        document.getElementById("rail-note").textContent = a.railNote;
+        document.getElementById("arm-title").textContent = a.label;
+        document.getElementById("arm-badge").textContent = a.badge;
+        document.getElementById("help-badge").textContent = a.label;
+
+        const msg = `Olá, Eugênio Cruz! Quero atendimento em *${a.label}* em Nova Cruz.`;
+        document.getElementById("hero-wa").href = wa(msg);
+        document.getElementById("float-wa").href = wa(msg);
+
+        document.getElementById("arm-rows").innerHTML = a.rows.map(([t, d]) => `<div class="f-row-item"><strong>${t}</strong><span>${d}</span></div>`).join("");
+        document.getElementById("arm-chips").innerHTML = a.chips.map(([t, pri]) => `<span class="f-chip ${pri ? "priority" : ""}">${t}</span>`).join("");
+
+        quickGrid.innerHTML = a.quick.map(([label, opts], i) => `
+          <div class="quick-card" data-label="${label}">
+            <strong style="color:var(--gold);font-size:0.9rem;">${label}</strong>
+            <div class="chips">${opts.map((o, j) => `<label class="chip"><input type="radio" name="q_${i}" value="${o}" ${j === 0 ? "checked" : ""}><span>${o}</span></label>`).join("")}</div>
+          </div>
+        `).join("");
+        syncQuick();
+
+        document.querySelectorAll(".area-tab").forEach((b) => b.classList.toggle("active", b.dataset.area === currentArea));
+      }
+
+      document.getElementById("area-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-area]");
+        if (btn) applyArea(btn.dataset.area);
+      });
+      quickGrid.addEventListener("change", syncQuick);
+
+      document.getElementById("custom-help-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = document.getElementById("mensagem-tecnico").value.trim() || `Olá, Eugênio Cruz! Preciso de ajuda em *${AREAS[currentArea].label}*.`;
+        window.open(wa(txt), "_blank", "noopener");
+      });
+
+      // Comparador ↔
+      const stage = document.getElementById("compare-stage");
+      let drag = false, split = 50;
+      const setSplit = (p) => {
+        split = Math.max(0, Math.min(100, p));
+        stage.style.setProperty("--split", split.toFixed(2) + "%");
+        stage.classList.toggle("hide-after", split >= 98.5);
+        stage.classList.toggle("hide-before", split <= 1.5);
+      };
+      stage.addEventListener("pointerdown", (e) => { drag = true; stage.setPointerCapture(e.pointerId); const r = stage.getBoundingClientRect(); setSplit(((e.clientX - r.left) / r.width) * 100); });
+      stage.addEventListener("pointermove", (e) => { if (!drag) return; const r = stage.getBoundingClientRect(); setSplit(((e.clientX - r.left) / r.width) * 100); });
+      stage.addEventListener("pointerup", () => { drag = false; });
+      stage.addEventListener("pointercancel", () => { drag = false; });
+
+      // Quarto interativo
+      let winOpen = true, bedMade = true, acOn = true;
+      const btnWin = document.getElementById("btn-window");
+      const btnBed = document.getElementById("btn-bed");
+      const btnAc = document.getElementById("btn-ac");
+      const leaf = document.getElementById("window-open-leaf");
+      const cover = document.getElementById("bed-cover");
+      const breeze = document.getElementById("ac-breeze");
+      const lcd = document.getElementById("ac-lcd");
+      const led = document.getElementById("ac-led");
+      const statusEl = document.getElementById("room-status");
+
+      function renderRoom() {
+        btnWin.textContent = `Janela: ${winOpen ? "Aberta" : "Fechada"}`;
+        btnWin.classList.toggle("is-on", winOpen);
+        leaf.setAttribute("opacity", winOpen ? "1" : "0");
+
+        btnBed.textContent = `Cama: ${bedMade ? "Forrada" : "Desforrada"}`;
+        btnBed.classList.toggle("is-on", bedMade);
+        cover.setAttribute("d", bedMade ? "M400 320 H922 V372 H400 Z" : "M395 318 Q520 356 640 315 T865 358 L925 342 L920 374 H400 Z");
+        cover.setAttribute("fill", bedMade ? "#0284c7" : "#ff3b8d");
+
+        btnAc.textContent = `Ar-condicionado: ${acOn ? "Ligado" : "Desligado"}`;
+        btnAc.classList.toggle("is-hot", acOn);
+        breeze.setAttribute("opacity", acOn ? "1" : "0");
+        lcd.textContent = acOn ? "19°C ON" : "OFF";
+        led.setAttribute("fill", acOn ? "#10b981" : "#64748b");
+
+        statusEl.innerHTML = `<span>${winOpen ? "Janela aberta" : "Janela fechada"}</span> • <span>${bedMade ? "Cama forrada" : "Cama desforrada"}</span> • <span>${acOn ? "Ar ligado (19°C)" : "Ar desligado"}</span>`;
+      }
+
+      btnWin.addEventListener("click", () => { winOpen = !winOpen; renderRoom(); });
+      btnBed.addEventListener("click", () => { bedMade = !bedMade; renderRoom(); });
+      btnAc.addEventListener("click", () => { acOn = !acOn; renderRoom(); });
+
+      applyArea("refrigeracoes");
+      renderRoom();
+    })();
+  </script>
 </body>
 </html>
