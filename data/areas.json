@@ -4,188 +4,74 @@
     {
       "id": "refrigeracoes",
       "label": "Refrigerações",
-      "kicker": "Climatização & refrigeração • Nova Cruz, RN",
-      "titlePrefix": "Clima estável em",
-      "titleHighlight": "cada ambiente.",
-      "description": "Instalação de ar-condicionado, limpeza e higienização, recarga de gás, manutenção preventiva e reparos.",
-      "specs": [["Praça", "Nova Cruz, RN"], ["Equipamentos", "Split e refrigeração"], ["Foco", "Fluxo e limpeza"], ["Atendimento", "Agendamento direto"]],
-      "widget": {
-        "kind": "tabs",
-        "heading": "Frentes de refrigeração",
-        "tags": ["Split", "Higienização", "Estanqueidade", "Dreno"],
-        "items": [
-          ["Instalação", "Montagem com nivelamento, vácuo e teste de operação."],
-          ["Higienização", "Limpeza de serpentinas, filtros e bandeja de dreno."],
-          ["Carga de gás", "Conferência de pressão, estanqueidade e troca térmica."],
-          ["Reparos", "Diagnóstico de ruído, vazamento de água ou falha de partida."]
-        ]
-      },
-      "services": [
-        ["Instalação de Ar-Condicionado", "Posicionamento técnico e vedação para evitar perdas térmicas."],
-        ["Limpeza e Higienização", "Remoção de poeira e mofo para melhorar o ar e o consumo."],
-        ["Recarga de Gás", "Verificação de vazamentos antes de completar o fluido."],
-        ["Manutenção Preventiva", "Revisão periódica para prolongar compressor e ventiladores."],
-        ["Reparos Técnicos", "Correção de falhas elétricas e mecânicas no conjunto."],
-        ["Suporte Residencial e Comercial", "Atendimento adaptado a quartos, salas e lojas."]
+      "badge": "Climatização",
+      "kicker": "Refrigerações • Nova Cruz, RN",
+      "titlePrefix": "Clima estável com ",
+      "titleHighlight": "manutenção técnica.",
+      "description": "Instalação, limpeza, higienização, recarga de gás, manutenção preventiva e reparos.",
+      "tag": "Instalação, limpeza e recarga de gás",
+      "rows": [
+        ["Instalação de Ar-Condicionado", "Posicionamento técnico, vedação e teste operacional."],
+        ["Limpeza e Higienização", "Remoção de poeira, mofo e odores para melhor troca térmica."],
+        ["Recarga de Gás", "Conferência de pressão e estanqueidade antes do complemento."],
+        ["Manutenção e Reparos", "Dreno, ruído, sensores, ventilação e partida."]
       ],
-      "steps": [
-        ["01", "Avaliação", "Checagem do ambiente, carga térmica e histórico."],
-        ["02", "Intervenção", "Limpeza, reparo ou instalação com vedação."],
-        ["03", "Medição", "Teste de temperatura, dreno e ruído."],
-        ["04", "Entrega", "Orientação de uso e manutenção."]
-      ],
-      "gallery": [
-        ["img/split-instalacao.jpg", "Instalação Split", "Alinhamento e passagem limpa"],
-        ["img/higienizacao.jpg", "Higienização técnica", "Serpentinas e filtros livres"],
-        ["img/diagnostico-ac.jpg", "Diagnóstico e reparo", "Pressão, dreno e ruído"]
-      ],
-      "faq": [
-        ["De quanto em quanto tempo higienizar?", "Em uso frequente em Nova Cruz, a revisão semestral costuma evitar queda de rendimento."],
-        ["A recarga de gás resolve falta de frio?", "Nem sempre; primeiro é preciso checar filtros sujos, serpentina e possíveis vazamentos."]
-      ],
-      "quickSteps": [
-        ["Serviço", ["Instalação", "Higienização", "Recarga de gás", "Reparos"]],
-        ["Ambiente", ["Quarto / Sala", "Escritório", "Comércio"]]
-      ],
-      "compare": { "beforeTag": "Antes • Obstrução e ruído", "afterTag": "Depois • Fluxo limpo" }
+      "chips": [["Split", false], ["Higienização", true], ["Carga de gás", false], ["Preventiva", true]],
+      "quick": [["Serviço", ["Instalação", "Higienização", "Recarga de gás", "Reparos"]], ["Urgência", ["Urgente", "Na semana", "Orçamento"]]]
     },
     {
       "id": "cameras",
       "label": "Câmeras",
+      "badge": "Segurança",
       "kicker": "Segurança eletrônica • Nova Cruz, RN",
-      "titlePrefix": "Monitoramento claro no",
+      "titlePrefix": "Monitoramento claro no ",
       "titleHighlight": "seu celular.",
-      "description": "CFTV (DVR/NVR), câmeras IP e Wi-fi e acesso remoto com monitoramento pelo celular.",
-      "specs": [["Praça", "Nova Cruz, RN"], ["Gravação", "CFTV (DVR/NVR)"], ["Rede", "IP e Wi-fi"], ["Mobilidade", "Acesso remoto"]],
-      "widget": {
-        "kind": "tabs",
-        "heading": "Arquitetura de vigilância",
-        "tags": ["DVR/NVR", "IP & Wi-fi", "App ao vivo", "Histórico"],
-        "items": [
-          ["CFTV (DVR/NVR)", "Gravação centralizada, cabeamento organizado e disco."],
-          ["Câmeras IP e Wi-fi", "Pontos internos e externos com ajuste de enquadramento."],
-          ["Acesso remoto", "Visualização ao vivo, alertas e histórico no celular."],
-          ["Revisão de canais", "Recuperação de fontes, conectores e ângulos cegos."]
-        ]
-      },
-      "services": [
-        ["CFTV (DVR/NVR)", "Montagem de gravadores e cobertura contínua."],
-        ["Câmeras IP e Wi-fi", "Instalação com foco em estabilidade de sinal."],
-        ["Acesso remoto com monitoramento pelo celular", "Configuração de app e permissões."],
-        ["Alinhamento e Limpeza", "Correção de pontos cegos e lentes."],
-        ["Perímetro Residencial", "Fachadas, portões, garagens e corredores."],
-        ["Diagnóstico de Falhas", "Identificação de canais offline e quedas."]
+      "description": "CFTV (DVR/NVR), câmeras IP e Wi-fi e acesso remoto.",
+      "tag": "DVR/NVR, IP/Wi-fi e acesso remoto",
+      "rows": [
+        ["CFTV (DVR/NVR)", "Gravação centralizada, cabeamento e disco organizado."],
+        ["Câmeras IP e Wi-fi", "Pontos internos e externos calibrados."],
+        ["Acesso remoto", "Acompanhamento ao vivo e histórico pelo celular."],
+        ["Revisão de canais", "Fontes, conectores e alinhamento de lentes."]
       ],
-      "steps": [
-        ["01", "Mapeamento", "Definição de ângulos e iluminação."],
-        ["02", "Infraestrutura", "Passagem de cabos, fontes e suportes."],
-        ["03", "Configuração", "Gravação, rede e aplicativo no celular."],
-        ["04", "Conferência", "Teste diurno, noturno e histórico."]
-      ],
-      "gallery": [
-        ["img/cameras-dvr.jpg", "CFTV (DVR/NVR)", "Gravação local e rack"],
-        ["img/cameras-ip.jpg", "Câmeras IP e Wi-fi", "Ângulos calibrados"],
-        ["img/cameras-app.jpg", "Acesso remoto", "Monitoramento pelo celular"]
-      ],
-      "faq": [
-        ["Consigo acompanhar fora de casa?", "Sim, o acesso remoto permite monitorar ao vivo e consultar gravações pelo celular."],
-        ["DVR/NVR ou Wi-fi?", "DVR/NVR centraliza discos e cabos; Wi-fi atende bem pontos pontuais com bom sinal."]
-      ],
-      "quickSteps": [
-        ["Sistema", ["CFTV (DVR/NVR)", "Câmeras IP e Wi-fi", "Acesso remoto"]],
-        ["Quantidade", ["1–2", "3–4", "5–8", "8+"]]
-      ],
-      "compare": { "beforeTag": "Antes • Pontos cegos", "afterTag": "Depois • Cobertura ativa" }
+      "chips": [["DVR/NVR", false], ["Acesso remoto", true], ["Wi-fi", false], ["Noturno", true]],
+      "quick": [["Sistema", ["CFTV (DVR/NVR)", "Câmeras IP e Wi-fi", "Acesso remoto"]], ["Quantidade", ["1–2", "3–4", "5–8", "8+"]]]
     },
     {
       "id": "eletrica",
       "label": "Elétrica",
+      "badge": "Rede segura",
       "kicker": "Elétrica residencial • Nova Cruz, RN",
-      "titlePrefix": "Rede firme sem",
+      "titlePrefix": "Rede firme sem ",
       "titleHighlight": "desarmes no pico.",
       "description": "Instalação, manutenção, reparos, quadros de distribuição e aumento de carga.",
-      "specs": [["Praça", "Nova Cruz, RN"], ["Proteção", "Quadros e disjuntores"], ["Demanda", "Circuitos e carga"], ["Contato", "Direto com Eugênio"]],
-      "widget": {
-        "kind": "tabs",
-        "heading": "Console elétrico",
-        "tags": ["Tomadas & Luz", "Reaperto", "Curto-circuito", "Aumento de carga"],
-        "items": [
-          ["Instalação", "Tomadas, iluminação, chuveiros e linhas dedicadas."],
-          ["Manutenção", "Reaperto de bornes, inspeção e equilíbrio de fases."],
-          ["Reparos", "Curto-circuito, aquecimento e disjuntores desarmando."],
-          ["Quadros e carga", "Quadros de distribuição e aumento de carga."]
-        ]
-      },
-      "services": [
-        ["Instalação", "Circuitos limpos para uso residencial e comercial."],
-        ["Manutenção", "Prevenção de folgas e aquecimento em conexões."],
-        ["Reparos", "Diagnóstico e correção de quedas e curtos."],
-        ["Quadros de distribuição", "Organização, proteção e identificação."],
-        ["Aumento de carga", "Dimensionamento para novos aparelhos."],
-        ["Linhas dedicadas", "Apoio para ar-condicionado e equipamentos."]
+      "tag": "Quadros, disjuntores e aumento de carga",
+      "rows": [
+        ["Instalação e Manutenção", "Tomadas, iluminação, chuveiros e reaperto de bornes."],
+        ["Reparos", "Curto-circuito, aquecimento e disjuntores desarmando."],
+        ["Quadros de distribuição", "Organização, proteção e identificação de circuitos."],
+        ["Aumento de carga", "Dimensionamento para novos aparelhos."]
       ],
-      "steps": [
-        ["01", "Levantamento", "Mapeamento de cargas e desarmes."],
-        ["02", "Inspeção", "Checagem de quadro e bornes."],
-        ["03", "Execução", "Ajuste, reparo ou ampliação."],
-        ["04", "Teste", "Validação por circuito."]
-      ],
-      "gallery": [
-        ["img/quadro-distribuicao.jpg", "Quadros de distribuição", "Disjuntores identificados"],
-        ["img/aumento-carga.jpg", "Aumento de carga", "Dimensionamento de rede"],
-        ["img/reparos-instalacao.jpg", "Instalação e reparos", "Correção de falhas"]
-      ],
-      "faq": [
-        ["Quando pedir aumento de carga?", "Ao incluir aparelhos de maior potência com desarmes ou oscilações."],
-        ["Quadro antigo dá para organizar?", "Sim, com revisão de disjuntores, conexões e identificação de circuitos."]
-      ],
-      "quickSteps": [
-        ["Serviço", ["Instalação", "Manutenção", "Reparos", "Quadros de distribuição", "Aumento de carga"]],
-        ["Urgência", ["Urgente", "Na semana", "Orçamento"]]
-      ],
-      "compare": { "beforeTag": "Antes • Sobrecarga", "afterTag": "Depois • Carga equilibrada" }
+      "chips": [["Quadros", false], ["Aumento de carga", true], ["Reparos", true], ["Manutenção", false]],
+      "quick": [["Serviço", ["Instalação", "Manutenção", "Reparos", "Quadros de distribuição", "Aumento de carga"]], ["Urgência", ["Urgente", "Na semana", "Orçamento"]]]
     },
     {
       "id": "placas-solares",
       "label": "Placas Solares",
+      "badge": "Eficiência",
       "kicker": "Energia fotovoltaica • Nova Cruz, RN",
-      "titlePrefix": "Módulos limpos,",
+      "titlePrefix": "Módulos limpos, ",
       "titleHighlight": "mais geração.",
-      "description": "Remove poeira, aumenta a geração de energia e mais economia com lavagem técnica.",
-      "specs": [["Praça", "Nova Cruz, RN"], ["Limpeza", "Remove poeira"], ["Retorno", "Aumenta geração"], ["Fatura", "Mais economia"]],
-      "widget": {
-        "kind": "solar",
-        "heading": "Simulador de recuperação",
-        "tags": ["Sem abrasão", "Vidro antirreflexo", "Rotina seca"]
-      },
-      "services": [
-        ["Remove poeira", "Limpeza sem abrasão para preservar o vidro antirreflexo."],
-        ["Aumenta a geração de energia", "Melhora a incidência sobre os módulos."],
-        ["Mais economia", "Ajuda a sustentar a compensação na conta de luz."],
-        ["Inspeção visual", "Observação de sujeira localizada e pontos críticos."],
-        ["Rotina em área seca", "Periodicidade alinhada ao clima de Nova Cruz."],
-        ["Atendimento agendado", "Execução planejada para o imóvel."]
+      "description": "Remove poeira, aumenta a geração de energia e mais economia.",
+      "tag": "Remove poeira, aumenta geração e economia",
+      "rows": [
+        ["Remove poeira", "Limpeza técnica sem riscar o vidro antirreflexo."],
+        ["Aumenta a geração", "Mais incidência solar direta sobre as células."],
+        ["Mais economia", "Ajuda a sustentar a compensação mensal."],
+        ["Rotina em área seca", "Periodicidade alinhada ao clima de Nova Cruz."]
       ],
-      "steps": [
-        ["01", "Vistoria", "Avaliação do nível de poeira e acesso."],
-        ["02", "Lavagem", "Remoção controlada sem riscos."],
-        ["03", "Enxágue", "Acabamento limpo sem manchas."],
-        ["04", "Acompanhamento", "Registro para próxima janela."]
-      ],
-      "gallery": [
-        ["img/solar-limpeza.jpg", "Remove poeira", "Lavagem técnica sem riscos"],
-        ["img/solar-geracao.jpg", "Aumenta a geração", "Incidência direta"],
-        ["img/solar-economia.jpg", "Mais economia", "Eficiência na fatura"]
-      ],
-      "faq": [
-        ["De quanto em quanto tempo limpar?", "Em períodos secos ou com poeira, a avaliação costuma ocorrer a cada 3 a 6 meses."],
-        ["Prejudica os módulos?", "A limpeza técnica evita abrasão excessiva e choques térmicos inadequados."]
-      ],
-      "quickSteps": [
-        ["Módulos", ["Até 12", "13–24", "25+"]],
-        ["Foco", ["Remove poeira", "Mais geração", "Mais economia"]]
-      ],
-      "compare": { "beforeTag": "Antes • Poeira acumulada", "afterTag": "Depois • Geração recuperada" }
+      "chips": [["Remove poeira", true], ["Mais geração", true], ["Mais economia", true], ["Sem abrasão", false]],
+      "quick": [["Módulos", ["Até 12", "13–24", "25+"]], ["Foco", ["Remove poeira", "Mais geração", "Mais economia"]]]
     }
   ]
 }
