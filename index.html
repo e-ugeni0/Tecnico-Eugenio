@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eugênio Cruz | Serviços Técnicos em Nova Cruz - RN</title>
-  <meta name="description" content="Eugênio Cruz em Nova Cruz - RN: Refrigerações, Câmeras, Elétrica Residencial e Placas Solares.">
+  <title>Eugênio Cruz | Refrigerações em Nova Cruz - RN</title>
+  <meta name="description" content="Eugênio Cruz em Nova Cruz - RN: instalação, limpeza, higienização, recarga de gás e manutenção de ar-condicionado.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,6 @@
   <div class="ambient-orbs" aria-hidden="true">
     <span class="orb orb-a"></span>
     <span class="orb orb-b"></span>
-    <span class="orb orb-c"></span>
   </div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -24,10 +23,12 @@
     <nav class="nav" aria-label="Navegação principal">
       <a class="brand" href="#topo">
         <span class="brand-gem" aria-hidden="true"></span>
-        <span><strong>Eugênio Cruz</strong><span id="brand-sub">Nova Cruz • RN</span></span>
+        <span><strong>Eugênio Cruz</strong><span>Nova Cruz • RN</span></span>
       </a>
       <div class="nav-right">
-        <div class="area-tabs" id="area-tabs" role="tablist" aria-label="Áreas de serviço"></div>
+        <div class="area-tabs">
+          <button type="button" class="area-tab active" aria-current="page">Refrigerações</button>
+        </div>
         <div class="theme-switch" role="group" aria-label="Alternar tema">
           <button class="theme-btn" id="theme-light" type="button" aria-pressed="false" title="Tema claro">☀</button>
           <button class="theme-btn" id="theme-dark" type="button" aria-pressed="true" title="Tema escuro">☾</button>
@@ -38,216 +39,193 @@
 
   <section class="asym-hero reveal-item" id="topo">
     <div class="asym-top">
-      <h1 id="hero-title">O SUPORTE TÉCNICO CERTO PARA CADA AMBIENTE.</h1>
-      <p id="hero-desc">
-        Da instalação ao diagnóstico em Nova Cruz - RN: refrigeração, câmeras, elétrica residencial e placas solares
+      <h1>O SUPORTE TÉCNICO CERTO PARA CADA AMBIENTE.</h1>
+      <p>
+        Instalação, limpeza, higienização, recarga de gás e manutenção preventiva em Nova Cruz - RN,
         com execução limpa, leitura direta e atendimento sem rodeios.
       </p>
     </div>
 
     <div class="asym-grid">
-      <aside class="asym-index" aria-label="Serviços em destaque">
-        <button type="button" class="asym-index-item is-active" data-area="refrigeracoes">Refrigerações</button>
-        <button type="button" class="asym-index-item" data-area="cameras">Câmeras e CFTV</button>
-        <button type="button" class="asym-index-item" data-area="eletrica">Elétrica Residencial</button>
-        <button type="button" class="asym-index-item" data-area="placas-solares">Placas Solares</button>
+      <aside class="asym-index" aria-label="Frente de atendimento">
+        <span class="asym-index-item is-active">Refrigerações</span>
         <div class="asym-cta-row">
           <a class="cta-main" id="hero-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Chamar Eugênio Cruz</a>
         </div>
       </aside>
 
-      <div class="ac-stage-board" aria-label="Símbolos e operação de ar-condicionado">
-        <div class="board-card board-remote">
-          <span class="board-label">Controle</span>
-          <div class="remote-body">
-            <span class="remote-screen">18°C</span>
-            <span class="remote-btn"></span>
-            <span class="remote-btn"></span>
-            <span class="remote-btn"></span>
-          </div>
-        </div>
-
-        <div class="board-card board-unit">
-          <span class="board-label">Split</span>
-          <svg viewBox="0 0 260 110" aria-hidden="true">
-            <rect x="14" y="18" width="232" height="58" rx="14" fill="#d9e2ec" stroke="#486581" stroke-width="3"/>
-            <rect x="34" y="34" width="66" height="18" rx="4" fill="#102a43"/>
-            <circle cx="218" cy="43" r="5" fill="#2cb1bc"/>
-            <path class="breeze-lines" d="M36 86 Q64 104 44 108 M130 86 Q150 105 134 108 M218 86 Q234 103 222 108" fill="none" stroke="#62b0e8" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="board-card board-temp">
-          <span class="board-label">Clima</span>
-          <strong>24 → 18°C</strong>
-          <small>Fluxo e dreno</small>
-        </div>
-      </div>
+      <figure class="hero-media-frame">
+        <img src="./img/manutencao.jpg" alt="manutencao.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <div class="media-placeholder">manutencao.jpg</div>
+      </figure>
     </div>
   </section>
 
-  <section class="sequence-band reveal-item" id="sequencia" aria-label="Sequência visual de serviços">
+  <section class="sequence-band reveal-item" id="sequencia" aria-label="Galeria de serviços">
     <div class="sequence-stack">
       <figure class="seq-card seq-1">
-        <img src="./img/s1.jpg" alt="Serviço 1 — s1.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
-        <figcaption><strong>s1</strong><span>Preparação e leitura</span></figcaption>
+        <img src="./img/s1.jpg" alt="s1" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <div class="media-placeholder">s1.jpg</div>
       </figure>
       <figure class="seq-card seq-2">
-        <img src="./img/s2.jpg" alt="Serviço 2 — s2.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
-        <figcaption><strong>s2</strong><span>Execução técnica</span></figcaption>
+        <img src="./img/s2.jpg" alt="s2" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <div class="media-placeholder">s2.jpg</div>
       </figure>
       <figure class="seq-card seq-3">
-        <img src="./img/s3.jpg" alt="Serviço 3 — s3.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
-        <figcaption><strong>s3</strong><span>Entrega e teste</span></figcaption>
+        <img src="./img/s3.jpg" alt="s3" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <div class="media-placeholder">s3.jpg</div>
       </figure>
     </div>
   </section>
 
   <div class="f-layout">
-    <aside class="side-menu reveal-item" aria-label="Atalhos da página">
-      <a class="menu-link" href="#servicos"><span>Serviços da frente</span><small>01</small></a>
-      <a class="menu-link" href="#quarto"><span>Quarto interativo</span><small>02</small></a>
-      <a class="menu-link" href="#comparador"><span>Ar-condicionado ↔</span><small>03</small></a>
-      <a class="menu-link" href="#ajuda"><span>Ajuda rápida</span><small>04</small></a>
+    <aside class="side-menu reveal-item" aria-label="Destaque ativo">
       <div class="active-highlight">
         <span class="label">Destaque ativo</span>
         <strong id="highlight-text">Instalação, limpeza e recarga de gás</strong>
+        <p id="highlight-desc">Atendimento completo para split e climatização residencial com teste de troca térmica e dreno.</p>
       </div>
     </aside>
 
     <main class="content-stack">
       <section class="section-card reveal-item" id="servicos">
         <div class="section-head">
-          <h2 id="arm-title">REFRIGERAÇÕES</h2>
-          <span class="pill-soft" id="arm-badge">Destaque</span>
+          <h2>REFRIGERAÇÕES</h2>
+          <span class="pill-soft">Destaque</span>
         </div>
         <div class="services-f-grid" id="services-rows"></div>
         <div class="chips-bar" id="services-chips"></div>
       </section>
 
       <section class="section-card reveal-item" id="quarto">
-        <div class="section-head">
-          <h2>QUARTO INTERATIVO</h2>
-          <span class="pill-soft">Clique ou arraste</span>
-        </div>
-
         <div class="room-frame">
-          <svg id="room-svg" viewBox="0 0 1200 500" aria-label="Quarto interativo com limpeza.jpg">
+          <svg id="room-svg" viewBox="0 0 1400 620" shape-rendering="geometricPrecision" aria-label="Quarto interativo detalhado">
             <defs>
               <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1b222c"/>
-                <stop offset="100%" stop-color="#10141a"/>
+                <stop offset="0%" stop-color="#1b2330"/>
+                <stop offset="100%" stop-color="#0d1118"/>
               </linearGradient>
               <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#2b211c"/>
-                <stop offset="50%" stop-color="#3a2c25"/>
-                <stop offset="100%" stop-color="#231b17"/>
+                <stop offset="0%" stop-color="#2c201a"/>
+                <stop offset="50%" stop-color="#3d2d24"/>
+                <stop offset="100%" stop-color="#241a15"/>
               </linearGradient>
-              <linearGradient id="skySoft" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#5c768d"/>
-                <stop offset="100%" stop-color="#c9d6df"/>
+              <linearGradient id="skyGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5d7c94"/>
+                <stop offset="55%" stop-color="#9db8c9"/>
+                <stop offset="100%" stop-color="#dce7ee"/>
               </linearGradient>
               <linearGradient id="duvetMade" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3d6b78"/>
-                <stop offset="100%" stop-color="#233d47"/>
+                <stop offset="0%" stop-color="#4d6f8a"/>
+                <stop offset="100%" stop-color="#26394a"/>
               </linearGradient>
               <linearGradient id="duvetMessy" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#8c6d53"/>
-                <stop offset="100%" stop-color="#4d3b2d"/>
+                <stop offset="0%" stop-color="#9b785c"/>
+                <stop offset="100%" stop-color="#4e3b2d"/>
               </linearGradient>
               <linearGradient id="coolMist" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7cc4d4" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#7cc4d4" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#9fd0de" stop-opacity="0.26"/>
+                <stop offset="100%" stop-color="#9fd0de" stop-opacity="0"/>
               </linearGradient>
               <clipPath id="clipLimpeza">
-                <rect x="468" y="76" width="174" height="114" rx="8"/>
+                <rect x="546" y="84" width="236" height="148" rx="8"/>
               </clipPath>
             </defs>
 
-            <rect width="1200" height="360" fill="url(#wallGrad)"/>
-            <rect y="344" width="1200" height="18" fill="#28313d"/>
+            <!-- Parede, sancas e rodapé -->
+            <rect width="1400" height="432" fill="url(#wallGrad)"/>
+            <rect x="0" y="0" width="1400" height="16" fill="#283345"/>
+            <rect y="414" width="1400" height="22" fill="#2b3544"/>
+            <rect y="434" width="1400" height="6" fill="#131820"/>
 
-            <rect y="362" width="1200" height="138" fill="url(#floorGrad)"/>
-            <g stroke="#140f0c" stroke-width="1.5" opacity="0.5">
-              <line x1="0" y1="394" x2="1200" y2="394"/>
-              <line x1="0" y1="430" x2="1200" y2="430"/>
-              <line x1="0" y1="468" x2="1200" y2="468"/>
-              <line x1="220" y1="362" x2="170" y2="500"/>
-              <line x1="560" y1="362" x2="540" y2="500"/>
-              <line x1="910" y1="362" x2="960" y2="500"/>
+            <!-- Piso de madeira detalhado -->
+            <rect y="440" width="1400" height="180" fill="url(#floorGrad)"/>
+            <g stroke="#140d0a" stroke-width="1.6" opacity="0.6">
+              <line x1="0" y1="474" x2="1400" y2="474"/>
+              <line x1="0" y1="514" x2="1400" y2="514"/>
+              <line x1="0" y1="560" x2="1400" y2="560"/>
+              <line x1="250" y1="440" x2="195" y2="620"/>
+              <line x1="650" y1="440" x2="625" y2="620"/>
+              <line x1="1060" y1="440" x2="1125" y2="620"/>
             </g>
 
-            <!-- Quadro com limpeza.jpg -->
+            <!-- Tapete -->
+            <ellipse cx="770" cy="542" rx="340" ry="42" fill="#232c38" stroke="#47566b" stroke-width="2"/>
+
+            <!-- Quadro com limpeza.jpg em alta nitidez -->
             <g>
-              <rect x="460" y="68" width="190" height="130" rx="10" fill="#141920" stroke="#c89d66" stroke-width="3"/>
-              <image href="./img/limpeza.jpg" x="468" y="76" width="174" height="114" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipLimpeza)"/>
+              <rect x="534" y="72" width="260" height="172" rx="12" fill="#12171f" stroke="#c89d66" stroke-width="3.5"/>
+              <rect x="542" y="80" width="244" height="156" rx="9" fill="#0b0f14"/>
+              <image href="./img/limpeza.jpg" x="546" y="84" width="236" height="148" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipLimpeza)"/>
             </g>
 
             <!-- Janela interativa -->
-            <g id="zone-window" class="room-zone" transform="translate(88, 68)">
-              <rect x="-10" y="-8" width="286" height="236" rx="14" fill="#1e2733" stroke="#7c93a6" stroke-width="3.5"/>
-              <rect x="6" y="6" width="254" height="208" rx="8" fill="url(#skySoft)"/>
-              <polygon id="sun-beam" points="260,12 640,260 640,350 260,214" fill="#d9e6ee" opacity="0.12"/>
-              <line x1="133" y1="6" x2="133" y2="214" stroke="#dde6ec" stroke-width="3.5"/>
-              <line x1="6" y1="110" x2="260" y2="110" stroke="#dde6ec" stroke-width="3.5"/>
+            <g id="zone-window" class="room-zone" transform="translate(86, 72)">
+              <rect x="-12" y="-10" width="336" height="278" rx="16" fill="#1d2633" stroke="#859cb0" stroke-width="4"/>
+              <rect x="6" y="6" width="300" height="246" rx="10" fill="url(#skyGlass)"/>
+              <polygon id="sun-beam" points="306,14 780,310 780,435 306,252" fill="#dce9f2" opacity="0.14"/>
+              <line x1="156" y1="6" x2="156" y2="252" stroke="#e4edf3" stroke-width="4"/>
+              <line x1="6" y1="129" x2="306" y2="129" stroke="#e4edf3" stroke-width="4"/>
               <g id="window-leaf" transform="translate(0,0)">
-                <polygon points="6,6 98,28 98,194 6,214" fill="#9fb7c7" fill-opacity="0.32" stroke="#e6eef3" stroke-width="2"/>
+                <polygon points="6,6 116,32 116,226 6,252" fill="#b4cad9" fill-opacity="0.34" stroke="#f0f6fa" stroke-width="2.5"/>
+                <rect x="94" y="122" width="12" height="24" rx="3" fill="#c89d66"/>
               </g>
-              <path d="M-18 -14 H56 Q44 115 58 232 H-18 Z" fill="#324354"/>
-              <path d="M212 -14 H284 V232 H210 Q224 115 212 -14 Z" fill="#324354"/>
+              <path d="M-20 -16 H66 Q50 135 66 274 H-20 Z" fill="#324457"/>
+              <path d="M246 -16 H334 V274 H244 Q260 135 246 -16 Z" fill="#324457"/>
             </g>
 
-            <!-- Ar-condicionado interativo -->
-            <g id="zone-ac" class="room-zone ac-float" transform="translate(720, 62)">
-              <polygon id="cool-cone-poly" points="32,102 348,102 415,310 -35,310" fill="url(#coolMist)"/>
-              <rect width="380" height="106" rx="22" fill="#d6dde3" stroke="#8595a3" stroke-width="2.5"/>
-              <rect x="24" y="24" width="112" height="28" rx="6" fill="#0e141b"/>
-              <text id="ac-temp" x="80" y="44" text-anchor="middle" fill="#7cc4d4" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">18°C ON</text>
-              <circle id="ac-led" cx="344" cy="36" r="6" fill="#c89d66"/>
-              <rect x="20" y="76" width="340" height="18" rx="6" fill="#232c36"/>
-              <path id="ac-louver" d="M28 84 H352" stroke="#5ca4b8" stroke-width="4" stroke-linecap="round"/>
-              <g id="ac-streams" class="breeze-lines" fill="none" stroke="#b9dce6" stroke-width="3" stroke-linecap="round">
-                <path d="M68 112 Q88 192 56 276"/>
-                <path d="M190 112 Q205 202 186 286"/>
-                <path d="M312 112 Q335 192 318 276"/>
+            <!-- Ar-condicionado split detalhado -->
+            <g id="zone-ac" class="room-zone ac-float" transform="translate(855, 66)">
+              <polygon id="cool-cone-poly" points="34,116 410,116 490,378 -44,378" fill="url(#coolMist)"/>
+              <rect width="444" height="122" rx="24" fill="#e1e8ee" stroke="#7d90a1" stroke-width="3"/>
+              <rect x="14" y="14" width="416" height="12" rx="6" fill="#cfd8e0"/>
+              <rect x="30" y="32" width="126" height="32" rx="7" fill="#0d131a"/>
+              <text id="ac-temp" x="93" y="55" text-anchor="middle" fill="#8fd3e3" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">18°C ON</text>
+              <circle id="ac-led" cx="402" cy="46" r="7" fill="#c89d66"/>
+              <rect x="26" y="88" width="392" height="22" rx="7" fill="#1e2733"/>
+              <path id="ac-louver" d="M36 99 H408" stroke="#62b2c7" stroke-width="4.5" stroke-linecap="round"/>
+              <g id="ac-streams" class="breeze-lines" fill="none" stroke="#c3e3ec" stroke-width="3.8" stroke-linecap="round">
+                <path d="M84 128 Q108 232 68 342"/>
+                <path d="M222 128 Q242 246 216 356"/>
+                <path d="M360 128 Q390 232 368 342"/>
               </g>
             </g>
 
-            <!-- Criado-mudo -->
-            <g transform="translate(260, 294)">
-              <rect width="98" height="84" rx="8" fill="#3a2922" stroke="#5c4338" stroke-width="2"/>
-              <rect x="16" y="18" width="66" height="16" rx="4" fill="#241915"/>
-              <rect x="44" y="-34" width="10" height="34" fill="#c89d66"/>
-              <polygon points="18,-34 80,-34 68,-68 30,-68" fill="#7d6452"/>
+            <!-- Criado-mudo e abajur -->
+            <g transform="translate(278, 354)">
+              <rect width="118" height="106" rx="10" fill="#3a2821" stroke="#63483c" stroke-width="2.5"/>
+              <rect x="18" y="20" width="82" height="22" rx="5" fill="#231713"/>
+              <circle cx="59" cy="31" r="4" fill="#c89d66"/>
+              <rect x="18" y="56" width="82" height="28" rx="5" fill="#231713"/>
+              <rect x="53" y="-44" width="12" height="44" fill="#c89d66"/>
+              <polygon points="22,-44 96,-44 82,-86 36,-86" fill="#7d6758"/>
             </g>
 
-            <!-- Cama interativa -->
-            <g id="zone-bed" class="room-zone" transform="translate(382, 224)">
-              <rect x="0" y="0" width="640" height="122" rx="14" fill="#232b36" stroke="#6c8294" stroke-width="2"/>
-              <rect x="12" y="96" width="616" height="88" rx="12" fill="#191e26"/>
-              <rect x="48" y="64" width="164" height="52" rx="14" fill="#dce3e8" stroke="#9aa8b3" stroke-width="1.5"/>
-              <rect x="228" y="64" width="164" height="52" rx="14" fill="#dce3e8" stroke="#9aa8b3" stroke-width="1.5"/>
-              <path id="bed-duvet" d="M26 112 Q320 98 614 112 L620 182 Q320 190 20 182 Z" fill="url(#duvetMade)"/>
-              <path id="bed-fold" d="M40 124 H602" stroke="#b9dce6" stroke-width="2.5" opacity="0.45"/>
+            <!-- Cama detalhada -->
+            <g id="zone-bed" class="room-zone" transform="translate(424, 266)">
+              <rect x="0" y="0" width="760" height="148" rx="16" fill="#212a36" stroke="#748ba0" stroke-width="2.5"/>
+              <rect x="18" y="20" width="356" height="108" rx="10" fill="#2b3746"/>
+              <rect x="386" y="20" width="356" height="108" rx="10" fill="#2b3746"/>
+              <rect x="14" y="114" width="732" height="106" rx="14" fill="#181e27"/>
+              <rect x="56" y="76" width="196" height="62" rx="16" fill="#e2e8ee" stroke="#9aa9b5" stroke-width="2"/>
+              <rect x="270" y="76" width="196" height="62" rx="16" fill="#e2e8ee" stroke="#9aa9b5" stroke-width="2"/>
+              <path id="bed-duvet" d="M28 134 Q380 116 732 134 L738 216 Q380 226 22 216 Z" fill="url(#duvetMade)"/>
+              <path id="bed-fold" d="M46 148 H714" stroke="#c7dce6" stroke-width="3" opacity="0.5"/>
             </g>
           </svg>
         </div>
       </section>
 
       <section class="section-card reveal-item" id="comparador">
-        <div class="section-head">
-          <h2>ANTES E DEPOIS • AR-CONDICIONADO</h2>
-          <span class="pill-soft">Arraste ↔</span>
-        </div>
         <div class="compare-stage" id="compare-stage" style="--split:50%;" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparador antes e depois do ar-condicionado">
           <div class="layer">
-            <span class="tag tag-after">Depois • Revisado</span>
+            <span class="tag tag-after">Depois</span>
             <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <rect width="1200" height="500" fill="#101b24"/>
-              <rect x="210" y="76" width="780" height="170" rx="28" fill="#dce4ea" stroke="#5ca4b8" stroke-width="4"/>
+              <rect x="210" y="76" width="780" height="170" rx="28" fill="#e1e8ee" stroke="#62b2c7" stroke-width="4"/>
               <rect x="255" y="110" width="210" height="44" rx="10" fill="#0f1720"/>
-              <text x="360" y="139" text-anchor="middle" fill="#7cc4d4" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">18°C OK</text>
-              <circle cx="932" cy="132" r="8" fill="#38b2ac"/>
+              <text x="360" y="139" text-anchor="middle" fill="#8fd3e3" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">18°C OK</text>
+              <circle cx="932" cy="132" r="8" fill="#52b2a8"/>
               <rect x="250" y="198" width="700" height="24" rx="8" fill="#2c4c5e"/>
               <g class="breeze-lines" fill="none" stroke="#9ad0de" stroke-width="4.5" stroke-linecap="round">
                 <path d="M310 252 Q345 348 285 452"/>
@@ -259,7 +237,7 @@
             </svg>
           </div>
           <div class="layer layer-before">
-            <span class="tag tag-before">Antes • Sem revisão</span>
+            <span class="tag tag-before">Antes</span>
             <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <rect width="1200" height="500" fill="#231712"/>
               <rect x="210" y="76" width="780" height="170" rx="28" fill="#5c4738" stroke="#c89d66" stroke-width="4"/>
@@ -278,30 +256,20 @@
       <section class="section-card reveal-item" id="ajuda">
         <div class="section-head">
           <h2>AJUDA RÁPIDA</h2>
-          <span class="pill-soft" id="help-badge">Atendimento</span>
+          <span class="pill-soft">Refrigerações</span>
         </div>
         <form id="custom-help-form">
-          <textarea id="mensagem-tecnico" class="help-textarea" placeholder="Descreva o serviço, o equipamento ou o bairro em Nova Cruz."></textarea>
+          <textarea id="mensagem-tecnico" class="help-textarea" placeholder="Descreva o aparelho, defeito ou bairro em Nova Cruz."></textarea>
           <button type="submit" class="help-btn">Enviar mensagem ao técnico</button>
         </form>
         <div class="quick-grid" id="quick-grid"></div>
         <a id="quick-wa" class="quick-btn" href="https://wa.me/558494291732" target="_blank" rel="noopener">Pedir ajuda ao técnico</a>
       </section>
-
-      <section class="section-card reveal-item" id="termos">
-        <div class="section-head">
-          <h2>TERMOS DO SITE</h2>
-          <span class="pill-soft">45 cláusulas</span>
-        </div>
-        <div class="terms-scroll">
-          <ol class="terms-list" id="terms-list"></ol>
-        </div>
-      </section>
     </main>
   </div>
 
   <footer>
-    <p>Eugênio Cruz • Nova Cruz, RN • <a href="#termos">Termos do Site</a></p>
+    <p>Eugênio Cruz • Nova Cruz, RN</p>
   </footer>
   <a class="whatsapp-float" id="float-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Contatar o profissional</a>
 
@@ -310,4 +278,3 @@
   <script src="./js/app.js"></script>
 </body>
 </html>
-
