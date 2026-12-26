@@ -36,26 +36,79 @@
     </nav>
   </header>
 
-  <section class="hero-wrap reveal-item" id="topo">
-    <div class="hero-panel">
-      <div>
-        <div class="kicker" id="hero-kicker">Atendimento local • Nova Cruz, RN</div>
-        <h1 id="hero-title">Serviços técnicos com <span>precisão e acabamento.</span></h1>
-        <p id="hero-desc">Refrigerações, Câmeras, Elétrica Residencial e Placas Solares reunidos em um fluxo contínuo.</p>
+  <section class="asym-hero reveal-item" id="topo">
+    <div class="asym-top">
+      <h1 id="hero-title">O SUPORTE TÉCNICO CERTO PARA CADA AMBIENTE.</h1>
+      <p id="hero-desc">
+        Da instalação ao diagnóstico em Nova Cruz - RN: refrigeração, câmeras, elétrica residencial e placas solares
+        com execução limpa, leitura direta e atendimento sem rodeios.
+      </p>
+    </div>
+
+    <div class="asym-grid">
+      <aside class="asym-index" aria-label="Serviços em destaque">
+        <button type="button" class="asym-index-item is-active" data-area="refrigeracoes">Refrigerações</button>
+        <button type="button" class="asym-index-item" data-area="cameras">Câmeras e CFTV</button>
+        <button type="button" class="asym-index-item" data-area="eletrica">Elétrica Residencial</button>
+        <button type="button" class="asym-index-item" data-area="placas-solares">Placas Solares</button>
+        <div class="asym-cta-row">
+          <a class="cta-main" id="hero-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Chamar Eugênio Cruz</a>
+        </div>
+      </aside>
+
+      <div class="ac-stage-board" aria-label="Símbolos e operação de ar-condicionado">
+        <div class="board-card board-remote">
+          <span class="board-label">Controle</span>
+          <div class="remote-body">
+            <span class="remote-screen">18°C</span>
+            <span class="remote-btn"></span>
+            <span class="remote-btn"></span>
+            <span class="remote-btn"></span>
+          </div>
+        </div>
+
+        <div class="board-card board-unit">
+          <span class="board-label">Split</span>
+          <svg viewBox="0 0 260 110" aria-hidden="true">
+            <rect x="14" y="18" width="232" height="58" rx="14" fill="#d9e2ec" stroke="#486581" stroke-width="3"/>
+            <rect x="34" y="34" width="66" height="18" rx="4" fill="#102a43"/>
+            <circle cx="218" cy="43" r="5" fill="#2cb1bc"/>
+            <path class="breeze-lines" d="M36 86 Q64 104 44 108 M130 86 Q150 105 134 108 M218 86 Q234 103 222 108" fill="none" stroke="#62b0e8" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="board-card board-temp">
+          <span class="board-label">Clima</span>
+          <strong>24 → 18°C</strong>
+          <small>Fluxo e dreno</small>
+        </div>
       </div>
-      <div class="hero-cta-col">
-        <a class="cta-main" id="hero-wa" href="https://wa.me/558494291732" target="_blank" rel="noopener">Chamar Eugênio Cruz</a>
-        <span class="hero-tag" id="hero-tag">Diagnóstico direto em Nova Cruz</span>
-      </div>
+    </div>
+  </section>
+
+  <section class="sequence-band reveal-item" id="sequencia" aria-label="Sequência visual de serviços">
+    <div class="sequence-stack">
+      <figure class="seq-card seq-1">
+        <img src="./img/s1.jpg" alt="Serviço 1 — s1.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <figcaption><strong>s1</strong><span>Preparação e leitura</span></figcaption>
+      </figure>
+      <figure class="seq-card seq-2">
+        <img src="./img/s2.jpg" alt="Serviço 2 — s2.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <figcaption><strong>s2</strong><span>Execução técnica</span></figcaption>
+      </figure>
+      <figure class="seq-card seq-3">
+        <img src="./img/s3.jpg" alt="Serviço 3 — s3.jpg" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
+        <figcaption><strong>s3</strong><span>Entrega e teste</span></figcaption>
+      </figure>
     </div>
   </section>
 
   <div class="f-layout">
     <aside class="side-menu reveal-item" aria-label="Atalhos da página">
       <a class="menu-link" href="#servicos"><span>Serviços da frente</span><small>01</small></a>
-      <a class="menu-link" href="#comparador"><span>Ar-condicionado ↔</span><small>02</small></a>
-      <a class="menu-link" href="#ajuda"><span>Ajuda rápida</span><small>03</small></a>
-      <a class="menu-link" href="#quarto"><span>Quarto interativo</span><small>04</small></a>
+      <a class="menu-link" href="#quarto"><span>Quarto interativo</span><small>02</small></a>
+      <a class="menu-link" href="#comparador"><span>Ar-condicionado ↔</span><small>03</small></a>
+      <a class="menu-link" href="#ajuda"><span>Ajuda rápida</span><small>04</small></a>
       <div class="active-highlight">
         <span class="label">Destaque ativo</span>
         <strong id="highlight-text">Instalação, limpeza e recarga de gás</strong>
@@ -65,34 +118,158 @@
     <main class="content-stack">
       <section class="section-card reveal-item" id="servicos">
         <div class="section-head">
-          <h2 id="arm-title">Refrigerações</h2>
+          <h2 id="arm-title">REFRIGERAÇÕES</h2>
           <span class="pill-soft" id="arm-badge">Destaque</span>
         </div>
         <div class="services-f-grid" id="services-rows"></div>
         <div class="chips-bar" id="services-chips"></div>
       </section>
 
+      <section class="section-card reveal-item" id="quarto">
+        <div class="section-head">
+          <h2>QUARTO INTERATIVO</h2>
+          <span class="pill-soft">Clique ou arraste</span>
+        </div>
+
+        <div class="room-frame">
+          <svg id="room-svg" viewBox="0 0 1200 500" aria-label="Quarto interativo com limpeza.jpg">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b222c"/>
+                <stop offset="100%" stop-color="#10141a"/>
+              </linearGradient>
+              <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2b211c"/>
+                <stop offset="50%" stop-color="#3a2c25"/>
+                <stop offset="100%" stop-color="#231b17"/>
+              </linearGradient>
+              <linearGradient id="skySoft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5c768d"/>
+                <stop offset="100%" stop-color="#c9d6df"/>
+              </linearGradient>
+              <linearGradient id="duvetMade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3d6b78"/>
+                <stop offset="100%" stop-color="#233d47"/>
+              </linearGradient>
+              <linearGradient id="duvetMessy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8c6d53"/>
+                <stop offset="100%" stop-color="#4d3b2d"/>
+              </linearGradient>
+              <linearGradient id="coolMist" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7cc4d4" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#7cc4d4" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="clipLimpeza">
+                <rect x="468" y="76" width="174" height="114" rx="8"/>
+              </clipPath>
+            </defs>
+
+            <rect width="1200" height="360" fill="url(#wallGrad)"/>
+            <rect y="344" width="1200" height="18" fill="#28313d"/>
+
+            <rect y="362" width="1200" height="138" fill="url(#floorGrad)"/>
+            <g stroke="#140f0c" stroke-width="1.5" opacity="0.5">
+              <line x1="0" y1="394" x2="1200" y2="394"/>
+              <line x1="0" y1="430" x2="1200" y2="430"/>
+              <line x1="0" y1="468" x2="1200" y2="468"/>
+              <line x1="220" y1="362" x2="170" y2="500"/>
+              <line x1="560" y1="362" x2="540" y2="500"/>
+              <line x1="910" y1="362" x2="960" y2="500"/>
+            </g>
+
+            <!-- Quadro com limpeza.jpg -->
+            <g>
+              <rect x="460" y="68" width="190" height="130" rx="10" fill="#141920" stroke="#c89d66" stroke-width="3"/>
+              <image href="./img/limpeza.jpg" x="468" y="76" width="174" height="114" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipLimpeza)"/>
+            </g>
+
+            <!-- Janela interativa -->
+            <g id="zone-window" class="room-zone" transform="translate(88, 68)">
+              <rect x="-10" y="-8" width="286" height="236" rx="14" fill="#1e2733" stroke="#7c93a6" stroke-width="3.5"/>
+              <rect x="6" y="6" width="254" height="208" rx="8" fill="url(#skySoft)"/>
+              <polygon id="sun-beam" points="260,12 640,260 640,350 260,214" fill="#d9e6ee" opacity="0.12"/>
+              <line x1="133" y1="6" x2="133" y2="214" stroke="#dde6ec" stroke-width="3.5"/>
+              <line x1="6" y1="110" x2="260" y2="110" stroke="#dde6ec" stroke-width="3.5"/>
+              <g id="window-leaf" transform="translate(0,0)">
+                <polygon points="6,6 98,28 98,194 6,214" fill="#9fb7c7" fill-opacity="0.32" stroke="#e6eef3" stroke-width="2"/>
+              </g>
+              <path d="M-18 -14 H56 Q44 115 58 232 H-18 Z" fill="#324354"/>
+              <path d="M212 -14 H284 V232 H210 Q224 115 212 -14 Z" fill="#324354"/>
+            </g>
+
+            <!-- Ar-condicionado interativo -->
+            <g id="zone-ac" class="room-zone ac-float" transform="translate(720, 62)">
+              <polygon id="cool-cone-poly" points="32,102 348,102 415,310 -35,310" fill="url(#coolMist)"/>
+              <rect width="380" height="106" rx="22" fill="#d6dde3" stroke="#8595a3" stroke-width="2.5"/>
+              <rect x="24" y="24" width="112" height="28" rx="6" fill="#0e141b"/>
+              <text id="ac-temp" x="80" y="44" text-anchor="middle" fill="#7cc4d4" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">18°C ON</text>
+              <circle id="ac-led" cx="344" cy="36" r="6" fill="#c89d66"/>
+              <rect x="20" y="76" width="340" height="18" rx="6" fill="#232c36"/>
+              <path id="ac-louver" d="M28 84 H352" stroke="#5ca4b8" stroke-width="4" stroke-linecap="round"/>
+              <g id="ac-streams" class="breeze-lines" fill="none" stroke="#b9dce6" stroke-width="3" stroke-linecap="round">
+                <path d="M68 112 Q88 192 56 276"/>
+                <path d="M190 112 Q205 202 186 286"/>
+                <path d="M312 112 Q335 192 318 276"/>
+              </g>
+            </g>
+
+            <!-- Criado-mudo -->
+            <g transform="translate(260, 294)">
+              <rect width="98" height="84" rx="8" fill="#3a2922" stroke="#5c4338" stroke-width="2"/>
+              <rect x="16" y="18" width="66" height="16" rx="4" fill="#241915"/>
+              <rect x="44" y="-34" width="10" height="34" fill="#c89d66"/>
+              <polygon points="18,-34 80,-34 68,-68 30,-68" fill="#7d6452"/>
+            </g>
+
+            <!-- Cama interativa -->
+            <g id="zone-bed" class="room-zone" transform="translate(382, 224)">
+              <rect x="0" y="0" width="640" height="122" rx="14" fill="#232b36" stroke="#6c8294" stroke-width="2"/>
+              <rect x="12" y="96" width="616" height="88" rx="12" fill="#191e26"/>
+              <rect x="48" y="64" width="164" height="52" rx="14" fill="#dce3e8" stroke="#9aa8b3" stroke-width="1.5"/>
+              <rect x="228" y="64" width="164" height="52" rx="14" fill="#dce3e8" stroke="#9aa8b3" stroke-width="1.5"/>
+              <path id="bed-duvet" d="M26 112 Q320 98 614 112 L620 182 Q320 190 20 182 Z" fill="url(#duvetMade)"/>
+              <path id="bed-fold" d="M40 124 H602" stroke="#b9dce6" stroke-width="2.5" opacity="0.45"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
       <section class="section-card reveal-item" id="comparador">
         <div class="section-head">
-          <h2>Antes e Depois • Ar-Condicionado</h2>
-          <span class="pill-soft">manutencao.jpg ↔</span>
+          <h2>ANTES E DEPOIS • AR-CONDICIONADO</h2>
+          <span class="pill-soft">Arraste ↔</span>
         </div>
-        <div class="compare-stage" id="compare-stage" style="--split:50%;" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparador antes e depois">
-          <div class="layer photo-layer photo-after-tint">
-            <span class="tag tag-after">Depois • Revisão concluída</span>
-            <img src="manutencao.jpg" alt="Manutenção de ar-condicionado concluída" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
-            <div class="photo-fallback">
-              <strong>manutencao.jpg</strong>
-              <span>Imagem de manutenção aplicada no comparador ↔</span>
-            </div>
+        <div class="compare-stage" id="compare-stage" style="--split:50%;" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparador antes e depois do ar-condicionado">
+          <div class="layer">
+            <span class="tag tag-after">Depois • Revisado</span>
+            <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="1200" height="500" fill="#101b24"/>
+              <rect x="210" y="76" width="780" height="170" rx="28" fill="#dce4ea" stroke="#5ca4b8" stroke-width="4"/>
+              <rect x="255" y="110" width="210" height="44" rx="10" fill="#0f1720"/>
+              <text x="360" y="139" text-anchor="middle" fill="#7cc4d4" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">18°C OK</text>
+              <circle cx="932" cy="132" r="8" fill="#38b2ac"/>
+              <rect x="250" y="198" width="700" height="24" rx="8" fill="#2c4c5e"/>
+              <g class="breeze-lines" fill="none" stroke="#9ad0de" stroke-width="4.5" stroke-linecap="round">
+                <path d="M310 252 Q345 348 285 452"/>
+                <path d="M475 252 Q505 356 460 462"/>
+                <path d="M625 252 Q615 362 645 462"/>
+                <path d="M775 252 Q810 356 770 462"/>
+                <path d="M915 252 Q940 348 915 452"/>
+              </g>
+            </svg>
           </div>
-          <div class="layer layer-before photo-layer photo-before-tint">
+          <div class="layer layer-before">
             <span class="tag tag-before">Antes • Sem revisão</span>
-            <img src="manutencao.jpg" alt="Ar-condicionado antes da manutenção" data-missing="true" onload="this.dataset.missing='false'" onerror="this.dataset.missing='true'">
-            <div class="photo-fallback">
-              <strong>Antes da manutenção</strong>
-              <span>Arraste a seta ↔ para comparar</span>
-            </div>
+            <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="1200" height="500" fill="#231712"/>
+              <rect x="210" y="76" width="780" height="170" rx="28" fill="#5c4738" stroke="#c89d66" stroke-width="4"/>
+              <rect x="255" y="110" width="210" height="44" rx="10" fill="#221611"/>
+              <text x="360" y="139" text-anchor="middle" fill="#c89d66" font-family="Space Grotesk, sans-serif" font-size="21" font-weight="700">E4 / SUJO</text>
+              <circle cx="932" cy="132" r="8" fill="#b86b43"/>
+              <rect x="250" y="198" width="700" height="24" rx="8" fill="#3a281e"/>
+              <path d="M310 256 C332 308 298 338 320 390" fill="none" stroke="#9e744a" stroke-width="4" stroke-dasharray="6 14"/>
+              <path d="M625 256 C605 310 642 338 622 395" fill="none" stroke="#8a5a44" stroke-width="4" stroke-dasharray="6 14"/>
+            </svg>
           </div>
           <div class="divider"><div class="handle">↔</div></div>
         </div>
@@ -100,7 +277,7 @@
 
       <section class="section-card reveal-item" id="ajuda">
         <div class="section-head">
-          <h2>Ajuda Rápida</h2>
+          <h2>AJUDA RÁPIDA</h2>
           <span class="pill-soft" id="help-badge">Atendimento</span>
         </div>
         <form id="custom-help-form">
@@ -111,120 +288,9 @@
         <a id="quick-wa" class="quick-btn" href="https://wa.me/558494291732" target="_blank" rel="noopener">Pedir ajuda ao técnico</a>
       </section>
 
-      <section class="section-card reveal-item" id="quarto">
-        <div class="section-head">
-          <h2>Quarto Interativo em Tempo Real</h2>
-          <span class="pill-soft">Arraste ou clique</span>
-        </div>
-        <p class="room-hint">Clique ou arraste diretamente na janela, na cama ou no ar-condicionado — ou use os controles — para alterar o ambiente ao vivo.</p>
-        <div class="room-toolbar">
-          <button type="button" class="room-toggle active-state" id="toggle-window">Janela: Aberta</button>
-          <button type="button" class="room-toggle active-state" id="toggle-bed">Cama: Forrada</button>
-          <button type="button" class="room-toggle active-state" id="toggle-ac">Ar-condicionado: Ligado</button>
-        </div>
-        <div class="room-frame">
-          <svg id="room-svg" viewBox="0 0 1200 520" aria-label="Quarto interativo realista">
-            <defs>
-              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1a1329"/>
-                <stop offset="100%" stop-color="#0b0812"/>
-              </linearGradient>
-              <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#241916"/>
-                <stop offset="50%" stop-color="#31221d"/>
-                <stop offset="100%" stop-color="#1c1311"/>
-              </linearGradient>
-              <linearGradient id="skySoft" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7c6f9b"/>
-                <stop offset="100%" stop-color="#d6cce8"/>
-              </linearGradient>
-              <linearGradient id="duvetMade" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#6d4aff"/>
-                <stop offset="100%" stop-color="#331d6b"/>
-              </linearGradient>
-              <linearGradient id="duvetMessy" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#9e7bb5"/>
-                <stop offset="100%" stop-color="#48295e"/>
-              </linearGradient>
-              <linearGradient id="coolMist" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#b8a9e8" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#b8a9e8" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <rect width="1200" height="372" fill="url(#wallGrad)"/>
-            <rect y="356" width="1200" height="18" fill="#291f3d"/>
-
-            <rect y="374" width="1200" height="146" fill="url(#floorGrad)"/>
-            <g stroke="#140c0a" stroke-width="1.5" opacity="0.55">
-              <line x1="0" y1="406" x2="1200" y2="406"/>
-              <line x1="0" y1="442" x2="1200" y2="442"/>
-              <line x1="0" y1="482" x2="1200" y2="482"/>
-              <line x1="220" y1="374" x2="170" y2="520"/>
-              <line x1="560" y1="374" x2="540" y2="520"/>
-              <line x1="910" y1="374" x2="960" y2="520"/>
-            </g>
-
-            <g transform="translate(470, 82)">
-              <rect width="150" height="104" rx="8" fill="#181226" stroke="#9e87c9" stroke-width="2.5"/>
-              <rect x="14" y="14" width="122" height="76" rx="4" fill="#2a1d45"/>
-              <circle cx="102" cy="42" r="15" fill="#c7a98b" opacity="0.65"/>
-              <path d="M14 78 L58 50 L92 72 L136 46 V90 H14 Z" fill="#593c8f"/>
-            </g>
-
-            <g id="zone-window" class="room-zone" transform="translate(88, 72)">
-              <rect x="-10" y="-8" width="286" height="236" rx="14" fill="#201733" stroke="#8571b3" stroke-width="3.5"/>
-              <rect x="6" y="6" width="254" height="208" rx="8" fill="url(#skySoft)"/>
-              <polygon id="sun-beam" points="260,12 640,260 640,350 260,214" fill="#cbb9e8" opacity="0.12"/>
-              <line x1="133" y1="6" x2="133" y2="214" stroke="#cfc6e0" stroke-width="3.5"/>
-              <line x1="6" y1="110" x2="260" y2="110" stroke="#cfc6e0" stroke-width="3.5"/>
-              <g id="window-leaf" transform="translate(0,0)">
-                <polygon points="6,6 98,28 98,194 6,214" fill="#a898cc" fill-opacity="0.32" stroke="#dcd4eb" stroke-width="2"/>
-              </g>
-              <path d="M-18 -14 H56 Q44 115 58 232 H-18 Z" fill="#3a255e"/>
-              <path d="M212 -14 H284 V232 H210 Q224 115 212 -14 Z" fill="#3a255e"/>
-            </g>
-
-            <g id="zone-ac" class="room-zone ac-float" transform="translate(720, 62)">
-              <polygon id="cool-cone-poly" points="32,102 348,102 415,320 -35,320" fill="url(#coolMist)"/>
-              <rect width="380" height="106" rx="22" fill="#cfc9dc" stroke="#8e82a8" stroke-width="2.5"/>
-              <rect x="24" y="24" width="112" height="28" rx="6" fill="#0d0914"/>
-              <text id="ac-temp" x="80" y="44" text-anchor="middle" fill="#c4b2eb" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">18°C ON</text>
-              <circle id="ac-led" cx="344" cy="36" r="6" fill="#b89fd9"/>
-              <rect x="20" y="76" width="340" height="18" rx="6" fill="#231c33"/>
-              <path id="ac-louver" d="M28 84 H352" stroke="#8b6cd4" stroke-width="4" stroke-linecap="round"/>
-              <g id="ac-streams" class="breeze-lines" fill="none" stroke="#cfc4f0" stroke-width="3" stroke-linecap="round">
-                <path d="M68 112 Q88 198 56 286"/>
-                <path d="M190 112 Q205 208 186 296"/>
-                <path d="M312 112 Q335 198 318 286"/>
-              </g>
-            </g>
-
-            <g transform="translate(260, 304)">
-              <rect width="98" height="84" rx="8" fill="#2f201b" stroke="#4d362e" stroke-width="2"/>
-              <rect x="16" y="18" width="66" height="16" rx="4" fill="#1e1411"/>
-              <rect x="44" y="-34" width="10" height="34" fill="#bfa68a"/>
-              <polygon points="18,-34 80,-34 68,-68 30,-68" fill="#7a588a"/>
-            </g>
-
-            <g id="zone-bed" class="room-zone" transform="translate(382, 232)">
-              <rect x="0" y="0" width="640" height="122" rx="14" fill="#201533" stroke="#7c5eb5" stroke-width="2"/>
-              <rect x="12" y="96" width="616" height="88" rx="12" fill="#191624"/>
-              <rect x="48" y="64" width="164" height="52" rx="14" fill="#d8d1e3" stroke="#9e92b0" stroke-width="1.5"/>
-              <rect x="228" y="64" width="164" height="52" rx="14" fill="#d8d1e3" stroke="#9e92b0" stroke-width="1.5"/>
-              <path id="bed-duvet" d="M26 112 Q320 98 614 112 L620 182 Q320 190 20 182 Z" fill="url(#duvetMade)"/>
-              <path id="bed-fold" d="M40 124 H602" stroke="#d5c6f0" stroke-width="2.5" opacity="0.45"/>
-            </g>
-          </svg>
-        </div>
-        <div class="room-readout" id="room-readout">
-          <span>Janela aberta</span> • <span>Cama forrada</span> • <span>Ar ligado (18°C)</span>
-        </div>
-      </section>
-
       <section class="section-card reveal-item" id="termos">
         <div class="section-head">
-          <h2>Termos do Site</h2>
+          <h2>TERMOS DO SITE</h2>
           <span class="pill-soft">45 cláusulas</span>
         </div>
         <div class="terms-scroll">
@@ -244,3 +310,4 @@
   <script src="./js/app.js"></script>
 </body>
 </html>
+
