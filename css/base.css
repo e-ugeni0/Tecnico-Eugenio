@@ -1,34 +1,33 @@
 :root {
-  --bg: #07060b;
-  --bg-2: #0e0b16;
-  --surface: #141020;
-  --surface-2: #1d172e;
-  --ink: #e8e3f2;
-  --muted: #9f95b5;
-  --line: rgba(154, 128, 209, 0.2);
-  --line-strong: rgba(176, 148, 232, 0.45);
-  --plum: #6d4aff;
-  --plum-soft: #9779f2;
-  --bronze: #b89572;
-  --mauve: #8f679c;
-  --header-bg: rgba(7, 6, 11, 0.9);
-  --wa: #2b5945;
-  --wa-hover: #214535;
+  --bg: #0c0f14;
+  --bg-2: #141922;
+  --surface: #191f2a;
+  --surface-2: #222a38;
+  --ink: #e4e9ef;
+  --muted: #9aa6b5;
+  --line: rgba(169, 184, 201, 0.18);
+  --line-strong: rgba(200, 157, 102, 0.45);
+  --primary: #7c5cff;
+  --secondary: #4a90a4;
+  --warm: #c89d66;
+  --sage: #6b8f7b;
+  --header-bg: rgba(12, 15, 20, 0.9);
+  --wa: #2f5e4c;
+  --wa-hover: #24483a;
 }
 
-/* Variações contidas por área (sem ciano, azul escuro, vermelho, verde ou amarelo gritantes) */
-html[data-area="cameras"] { --plum: #9c6b43; --plum-soft: #c49266; --mauve: #7a586b; }
-html[data-area="eletrica"] { --plum: #7c4dff; --plum-soft: #b388ff; --mauve: #9c6ade; }
-html[data-area="placas-solares"] { --plum: #5b7c6d; --plum-soft: #88ab9a; --mauve: #a69876; }
+html[data-area="cameras"] { --primary: #b57c4c; --secondary: #7a6b8c; --warm: #cfa670; }
+html[data-area="eletrica"] { --primary: #8a63d2; --secondary: #b38867; --warm: #c9a27e; }
+html[data-area="placas-solares"] { --primary: #4f8a78; --secondary: #b8985a; --warm: #d4b475; }
 
 html[data-theme="light"] {
-  --bg: #e7e3ee;
-  --bg-2: #dcd6e6;
-  --surface: #f4f1f8;
-  --surface-2: #e6e1ef;
-  --ink: #181324;
-  --muted: #554c6b;
-  --header-bg: rgba(231, 227, 238, 0.94);
+  --bg: #e7e5df;
+  --bg-2: #dcd8cf;
+  --surface: #f2efe9;
+  --surface-2: #e5e0d6;
+  --ink: #1b2028;
+  --muted: #56606e;
+  --header-bg: rgba(231, 229, 223, 0.94);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,11 +35,11 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, #050408 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, #090b0f 100%);
   color: var(--ink);
   line-height: 1.65;
   overflow-x: hidden;
 }
 
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--plum-soft); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
