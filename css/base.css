@@ -1,0 +1,46 @@
+:root {
+  --bg: #07060b;
+  --bg-2: #0e0b16;
+  --surface: #141020;
+  --surface-2: #1d172e;
+  --ink: #e8e3f2;
+  --muted: #9f95b5;
+  --line: rgba(154, 128, 209, 0.2);
+  --line-strong: rgba(176, 148, 232, 0.45);
+  --plum: #6d4aff;
+  --plum-soft: #9779f2;
+  --bronze: #b89572;
+  --mauve: #8f679c;
+  --header-bg: rgba(7, 6, 11, 0.9);
+  --wa: #2b5945;
+  --wa-hover: #214535;
+}
+
+/* Variações contidas por área (sem ciano, azul escuro, vermelho, verde ou amarelo gritantes) */
+html[data-area="cameras"] { --plum: #9c6b43; --plum-soft: #c49266; --mauve: #7a586b; }
+html[data-area="eletrica"] { --plum: #7c4dff; --plum-soft: #b388ff; --mauve: #9c6ade; }
+html[data-area="placas-solares"] { --plum: #5b7c6d; --plum-soft: #88ab9a; --mauve: #a69876; }
+
+html[data-theme="light"] {
+  --bg: #e7e3ee;
+  --bg-2: #dcd6e6;
+  --surface: #f4f1f8;
+  --surface-2: #e6e1ef;
+  --ink: #181324;
+  --muted: #554c6b;
+  --header-bg: rgba(231, 227, 238, 0.94);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, #050408 100%);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--plum-soft); outline-offset: 2px; }
