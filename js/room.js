@@ -4,7 +4,6 @@
   var acOn = true;
 
   var leaf = document.getElementById("window-leaf");
-  var sunBeam = document.getElementById("sun-beam");
   var duvet = document.getElementById("bed-duvet");
   var fold = document.getElementById("bed-fold");
   var streams = document.getElementById("ac-streams");
@@ -14,19 +13,18 @@
   var louver = document.getElementById("ac-louver");
 
   function renderRoom() {
-    if (leaf) leaf.setAttribute("transform", winOpen ? "translate(0,0)" : "translate(150,0)");
-    if (sunBeam) sunBeam.setAttribute("opacity", winOpen ? "0.18" : "0.02");
+    if (leaf) leaf.setAttribute("transform", winOpen ? "translate(0,0)" : "translate(154,0)");
 
     if (duvet) {
       duvet.setAttribute(
         "d",
         bedMade
-          ? "M28 134 Q380 116 732 134 L738 216 Q380 226 22 216 Z"
-          : "M24 132 Q180 198 340 142 T632 194 L736 176 L728 220 Q380 230 20 220 Z"
+          ? "M28 132 Q370 114 712 132 L718 214 Q370 224 22 214 Z"
+          : "M24 130 Q180 196 340 140 T626 192 L716 174 L708 218 Q370 228 20 218 Z"
       );
       duvet.setAttribute("fill", bedMade ? "url(#duvetMade)" : "url(#duvetMessy)");
     }
-    if (fold) fold.setAttribute("opacity", bedMade ? "0.5" : "0.12");
+    if (fold) fold.setAttribute("opacity", bedMade ? "0.45" : "0.1");
 
     if (streams) streams.setAttribute("opacity", acOn ? "1" : "0");
     if (cone) cone.setAttribute("opacity", acOn ? "1" : "0");
