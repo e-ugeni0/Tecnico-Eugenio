@@ -6,7 +6,7 @@
         id: "refrigeracoes",
         label: "Refrigerações",
         badge: "Destaque",
-        title: "O SUPORTE TÉCNICO CERTO PARA CADA AMBIENTE.",
+        title: "suporte técnico para cada ambiente.",
         description: "Instalação, limpeza, higienização, recarga de gás e manutenção preventiva em Nova Cruz - RN.",
         tag: "Instalação, limpeza e recarga de gás",
         highlightDesc: "Atendimento completo para split e climatização residencial com teste de troca térmica e dreno.",
